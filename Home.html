@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KSR Executive Navigation Hub — Rakesh Sahu</title>
+  <style>
+    :root {
+      --bg-a: #e8f1f8;
+      --bg-b: #f1f6fb;
+      --bg-c: #e2edf6;
+      --sidebar-bg: rgba(255, 255, 255, 0.86);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent-primary: #0284c7;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px -10px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.4;
+      background:
+        radial-gradient(ellipse 75% 60% at 10% 8%, rgba(186, 230, 253, 0.55) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 55% at 92% 14%, rgba(224, 242, 254, 0.65) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 50% at 50% 96%, rgba(204, 251, 241, 0.42) 0%, transparent 65%),
+        linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 50%, var(--bg-c) 100%);
+      background-attachment: fixed;
+    }
+
+    /* ================= LAYOUT: LEFT SIDEBAR + MAIN ================= */
+    .workspace {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+      gap: 0;
+    }
+
+    /* LEFT SIDEBAR */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 18px 16px 24px;
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid rgba(148, 163, 184, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 20;
+      scrollbar-width: thin;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5, #0d9488);
+      padding: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.4);
+    }
+
+    .brand-emblem-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+
+    .profile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .profile-badge:hover { border-color: #0284c7; color: #0284c7; }
+    .profile-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+
+    .clock-card {
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(224, 242, 254, 0.75), rgba(240, 249, 255, 0.9));
+      border: 1px solid rgba(186, 230, 253, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .clock-main { font-size: 0.82rem; font-weight: 800; color: #0c4a6e; }
+    .clock-sub { font-size: 0.7rem; font-weight: 600; color: #0369a1; }
+
+    .search-box { position: relative; }
+    .search-box svg {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      width: 14px; height: 14px; color: #64748b; pointer-events: none;
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.94);
+      font-family: inherit;
+      font-size: 0.79rem;
+      color: #0f172a;
+      transition: all 0.15s ease;
+    }
+    .search-box .input-control { padding-left: 30px; }
+    .input-control:focus {
+      outline: none;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      background: #ffffff;
+    }
+
+    .sidebar-section-label {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      padding: 0 4px;
+      margin-bottom: -6px;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(203, 213, 225, 0.65);
+      color: #1e293b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .nav-pill-left {
+      display: flex; align-items: center; gap: 8px; min-width: 0;
+    }
+    .nav-pill-left span:last-child {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .pill-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+      background: var(--pill-color, #0284c7);
+    }
+    .pill-count {
+      font-size: 0.66rem; padding: 1px 6px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07); color: #334155; flex-shrink: 0;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      background: var(--pill-color, #0284c7);
+      color: #ffffff;
+      border-color: var(--pill-color, #0284c7);
+      transform: translateX(2px);
+    }
+    .nav-pill:hover .pill-dot, .nav-pill.active .pill-dot { background: #ffffff; }
+    .nav-pill:hover .pill-count, .nav-pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.25); color: #ffffff;
+    }
+
+    /* Sidebar Action Buttons */
+    .sidebar-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .sidebar-actions .full { grid-column: 1 / -1; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.94);
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .btn:hover { background: #ffffff; border-color: #94a3b8; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff; border-color: transparent;
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #ffffff; border-color: transparent;
+    }
+    .btn-indigo {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff; border-color: transparent;
+    }
+    .btn-manage-toggle.active {
+      background: #0f172a; color: #ffffff; border-color: #0f172a;
+    }
+    .btn-danger-soft {
+      background: #fff1f2; color: #be123c; border-color: #fecdd3;
+    }
+    .btn-danger-soft:hover { background: #ffe4e6; }
+
+    /* ================= MAIN CONTENT (TOP CENTER) ================= */
+    .main-area {
+      padding: 18px 22px 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .pillars-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pillar-card {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border-left: 5px solid var(--accent, #0284c7);
+      transition: box-shadow 0.2s ease, opacity 0.18s ease, transform 0.18s ease;
+    }
+    .pillar-card:hover { box-shadow: var(--shadow-lg); }
+    .pillar-card.dragging-pillar { opacity: 0.45; transform: scale(0.99); }
+    .pillar-card.drag-over-pillar {
+      outline: 2.5px dashed var(--accent, #0284c7);
+      outline-offset: 2px;
+    }
+
+    .pillar-header {
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.72) 100%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      cursor: grab;
+      user-select: none;
+    }
+    .pillar-header:active { cursor: grabbing; }
+    .pillar-card.collapsed .pillar-header { border-bottom-color: transparent; }
+
+    .pillar-title-group {
+      display: flex; align-items: center; gap: 11px; min-width: 180px;
+    }
+
+    .drag-grip {
+      color: #94a3b8;
+      display: flex; align-items: center;
+      cursor: grab;
+    }
+    .drag-grip svg { width: 15px; height: 15px; }
+
+    .pillar-logo {
+      width: 36px; height: 36px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; background: var(--accent, #0284c7);
+      box-shadow: 0 5px 12px -4px var(--accent, #0284c7);
+      flex-shrink: 0;
+    }
+    .pillar-logo svg { width: 18px; height: 18px; }
+
+    .pillar-name {
+      font-size: 0.98rem; font-weight: 800; color: #0f172a;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .pillar-count-badge {
+      font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06); color: var(--accent, #0284c7);
+    }
+    .pillar-subtitle { font-size: 0.72rem; color: var(--text-soft); }
+
+    .pillar-actions { display: flex; align-items: center; gap: 6px; }
+
+    .btn-pillar-add {
+      background: var(--accent, #0284c7); color: #ffffff; border: none;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn-pillar-add:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-toggle-collapse {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #334155; font-size: 0.72rem; font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-toggle-collapse svg { width: 12px; height: 12px; transition: transform 0.2s ease; }
+    .pillar-card.collapsed .btn-toggle-collapse svg { transform: rotate(-90deg); }
+
+    .icon-action-btn {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 1px solid #cbd5e1; background: #ffffff; color: #475569;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .icon-action-btn svg { width: 12px; height: 12px; }
+    .icon-action-btn.del:hover { background: #ffe4e6; border-color: #e11d48; color: #e11d48; }
+
+    .pillar-body-wrap {
+      display: grid; grid-template-rows: 1fr;
+      transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pillar-card.collapsed .pillar-body-wrap { grid-template-rows: 0fr; }
+    .pillar-body-inner { overflow: hidden; }
+
+    /* OVAL BUTTON GRID (DRAGGABLE LEFT/RIGHT & BETWEEN PILLARS) */
+    .links-grid {
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.35);
+      min-height: 76px;
+    }
+    .links-grid.drag-over-grid {
+      background: rgba(224, 242, 254, 0.5);
+    }
+
+    @media (max-width: 1280px) { .links-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 960px) { .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 820px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid rgba(148, 163, 184, 0.3); }
+    }
+    @media (max-width: 520px) { .links-grid { grid-template-columns: 1fr; } }
+
+    .link-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      padding: 15px 12px 13px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(203, 213, 225, 0.8);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      cursor: grab;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .link-box:active { cursor: grabbing; }
+    .link-box:hover {
+      background: #ffffff;
+      border-color: var(--item-accent, #0284c7);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px rgba(15, 23, 42, 0.14);
+    }
+    .link-box.dragging-link { opacity: 0.4; transform: scale(0.96); }
+    .link-box.drag-over-link {
+      border: 2px dashed var(--item-accent, #0284c7);
+      background: rgba(224, 242, 254, 0.55);
+    }
+
+    .oval-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 15px; max-width: 100%; border-radius: 999px;
+      background: linear-gradient(135deg, #ffffff, #f1f5f9);
+      border: 1.5px solid var(--item-accent, #0284c7);
+      color: #0f172a; text-decoration: none;
+      font-size: 0.8rem; font-weight: 700;
+      box-shadow: 0 2px 8px -3px var(--item-accent, #0284c7);
+      transition: all 0.16s ease;
+    }
+    .oval-btn:hover {
+      background: var(--item-accent, #0284c7); color: #ffffff;
+    }
+    .oval-btn-icon { font-size: 0.96rem; line-height: 1; flex-shrink: 0; }
+    .oval-btn-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .link-box-desc {
+      font-size: 0.7rem; color: #475569; line-height: 1.32;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    .card-secret-actions {
+      position: absolute; top: 6px; right: 6px;
+      display: flex; align-items: center; gap: 2px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.15s ease;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 2px; border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+    .link-box:hover .card-secret-actions,
+    body.manage-mode .card-secret-actions {
+      opacity: 1; pointer-events: auto;
+    }
+
+    .mini-act-btn {
+      width: 22px; height: 22px; border-radius: 50%; border: none;
+      background: transparent; color: #475569;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .mini-act-btn svg { width: 11px; height: 11px; }
+    .mini-act-btn.edit:hover { background: #e0f2fe; color: #0284c7; }
+    .mini-act-btn.copy:hover { background: #f1f5f9; color: #0f172a; }
+    .mini-act-btn.del:hover { background: #ffe4e6; color: #e11d48; }
+
+    .empty-pillar-msg {
+      grid-column: 1 / -1; padding: 16px; text-align: center; font-size: 0.78rem; color: #64748b;
+    }
+
+    /* ================= BOTTOM MOTIVATIONAL QUOTE TICKER ================= */
+    .quote-bar {
+      position: fixed;
+      bottom: 0;
+      left: 280px;
+      right: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+    }
+    @media (max-width: 820px) { .quote-bar { left: 0; } }
+
+    .quote-badge {
+      font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 3px 9px; border-radius: 999px;
+      background: #e0f2fe; color: #0369a1; flex-shrink: 0;
+    }
+    .quote-text-wrap {
+      flex: 1; overflow: hidden; white-space: nowrap;
+      font-size: 0.8rem; font-weight: 600; color: #0f172a;
+    }
+    .quote-marquee {
+      display: inline-block;
+      transition: opacity 0.4s ease;
+      animation: quotePulse 120s ease-in-out infinite;
+    }
+    @keyframes quotePulse {
+      0%, 96% { opacity: 1; }
+      98% { opacity: 0.25; }
+      100% { opacity: 1; }
+    }
+    .quote-author { color: #0284c7; font-weight: 700; margin-left: 6px; }
+    .quote-next-btn {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #ffffff; font-size: 0.7rem; font-weight: 700; color: #334155; cursor: pointer;
+      flex-shrink: 0;
+    }
+    .quote-next-btn:hover { border-color: #0284c7; color: #0284c7; }
+
+    /* ================= RAKESH CHAT (FLOATING BOTTOM-RIGHT) ================= */
+    .chat-fab {
+      position: fixed;
+      bottom: 54px;
+      right: 20px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -6px rgba(2, 132, 199, 0.55);
+      transition: all 0.2s ease;
+    }
+    .chat-fab:hover { transform: translateY(-2px) scale(1.03); }
+
+    .chat-window {
+      position: fixed;
+      bottom: 108px;
+      right: 20px;
+      width: 360px;
+      max-width: calc(100vw - 28px);
+      height: 460px;
+      max-height: calc(100vh - 140px);
+      z-index: 65;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.28);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-window.open { display: flex; }
+
+    .chat-header {
+      padding: 12px 15px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .chat-title { font-size: 0.92rem; font-weight: 800; }
+    .chat-sub { font-size: 0.68rem; opacity: 0.9; }
+    .chat-close {
+      background: rgba(255,255,255,0.2); border: none; color: #fff;
+      width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font-size: 1rem;
+    }
+
+    .chat-messages {
+      flex: 1; overflow-y: auto; padding: 12px;
+      background: #f8fafc;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .chat-msg {
+      max-width: 88%; padding: 9px 12px; border-radius: 14px;
+      font-size: 0.78rem; line-height: 1.4;
+    }
+    .chat-msg.user {
+      align-self: flex-end; background: #0284c7; color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-msg.bot {
+      align-self: flex-start; background: #ffffff; color: #0f172a;
+      border: 1px solid #e2e8f0; border-bottom-left-radius: 4px;
+    }
+    .chat-msg-meta {
+      margin-top: 6px; padding-top: 5px; border-top: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 0.68rem; color: #64748b;
+    }
+    .star-row { display: inline-flex; gap: 2px; }
+    .star-btn {
+      background: none; border: none; cursor: pointer; font-size: 0.85rem; color: #cbd5e1; padding: 0;
+    }
+    .star-btn.active { color: #f59e0b; }
+    .speak-btn {
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px;
+      padding: 2px 6px; font-size: 0.65rem; cursor: pointer; color: #334155; font-weight: 700;
+    }
+
+    .chat-input-bar {
+      padding: 10px; border-top: 1px solid #e2e8f0; background: #ffffff;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .chat-mic-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: #334155; cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .chat-mic-btn.listening {
+      background: #fee2e2; border-color: #ef4444; color: #dc2626;
+      animation: micPulse 1s infinite;
+    }
+    @keyframes micPulse { 50% { transform: scale(1.08); } }
+    .chat-send-btn {
+      padding: 7px 12px; border-radius: 10px; border: none;
+      background: #0284c7; color: #ffffff; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* ================= ICON PICKER IN MODAL ================= */
+    .icon-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 5px;
+      padding: 8px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      max-height: 112px;
+      overflow-y: auto;
+    }
+    .icon-pick-btn {
+      width: 32px; height: 32px; border-radius: 8px; border: 1px solid transparent;
+      background: #ffffff; font-size: 1.05rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-pick-btn:hover { background: #e0f2fe; border-color: #0284c7; }
+
+    /* ================= MODALS & TOAST ================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 500px; background: #ffffff; border-radius: 20px;
+      border: 1px solid #e2e8f0; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+    .modal-card.wide { max-width: 620px; }
+    .modal-header {
+      padding: 14px 18px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-title { font-size: 0.96rem; font-weight: 800; }
+    .modal-close {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid #e2e8f0;
+      background: #ffffff; font-size: 1.1rem; cursor: pointer;
+    }
+    .modal-body {
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;
+      max-height: 74vh; overflow-y: auto;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-label {
+      font-size: 0.7rem; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .color-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .color-swatch {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #cbd5e1; cursor: pointer;
+    }
+    .modal-footer {
+      padding: 12px 18px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+      display: flex; justify-content: flex-end; gap: 8px;
+    }
+    .guide-step {
+      padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.8rem;
+    }
+    .guide-code {
+      display: block; margin-top: 5px; padding: 7px 9px; border-radius: 8px;
+      background: #0f172a; color: #e2e8f0; font-family: ui-monospace, monospace; font-size: 0.72rem;
+    }
+
+    .toast {
+      position: fixed; bottom: 58px; left: 50%; transform: translateX(-50%) translateY(10px);
+      z-index: 200; padding: 9px 16px; border-radius: 12px;
+      background: #0f172a; color: #ffffff; font-size: 0.78rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div class="workspace">
+    <!-- ================= LEFT SIDE NAVIGATION PANEL ================= -->
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-emblem" title="KSR Executive Navigation Hub">
+          <div class="brand-emblem-inner">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ksrGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0284c7" />
+                  <stop offset="0.5" stop-color="#4f46e5" />
+                  <stop offset="1" stop-color="#0d9488" />
+                </linearGradient>
+              </defs>
+              <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="url(#ksrGrad)" fill-opacity="0.14" stroke="url(#ksrGrad)" stroke-width="2.8" stroke-linejoin="round" />
+              <text x="24" y="29" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="14" fill="url(#ksrGrad)">KSR</text>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title">KSR Executive Hub</div>
+          <button id="editProfileBtn" class="profile-badge" type="button">
+            <span class="profile-dot"></span>
+            <span id="profileNameLabel">Rakesh Sahu</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="clock-card">
+        <span id="liveClock" class="clock-main">Loading time...</span>
+        <span id="hubStats" class="clock-sub">7 Pillars • 0 Links</span>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="globalSearchInput" type="text" class="input-control" placeholder="Search buttons..." />
+      </div>
+
+      <div class="sidebar-section-label">Categories (Quick Jump)</div>
+      <nav id="quickNavBar" class="quick-nav" aria-label="Category Pillars Navigation"></nav>
+
+      <div class="sidebar-section-label">Hub Controls</div>
+      <div class="sidebar-actions">
+        <button id="manageModeBtn" type="button" class="btn btn-manage-toggle full">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span id="manageModeLabel">Manage Mode: Off</span>
+        </button>
+        <button id="addCategoryBtn" type="button" class="btn btn-primary full">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Add Category
+        </button>
+        <button id="exportJsonBtn" type="button" class="btn btn-emerald">Export JSON</button>
+        <button id="importJsonBtn" type="button" class="btn">Import JSON</button>
+        <input id="fallbackImportInput" type="file" accept=".json,application/json" style="display:none;" />
+        <button id="collapseAllBtn" type="button" class="btn">Collapse All</button>
+        <button id="expandAllBtn" type="button" class="btn">Expand All</button>
+        <button id="githubGuideBtn" type="button" class="btn btn-indigo full">GitHub Pages Guide</button>
+        <button id="resetDefaultsBtn" type="button" class="btn btn-danger-soft full">Reset Defaults</button>
+      </div>
+
+      <div class="form-field">
+        <span class="sidebar-section-label" style="margin-bottom:2px;">GitHub Base URL (Optional)</span>
+        <input id="githubBaseUrlInput" type="text" class="input-control" placeholder="https://user.github.io/repo/" style="font-size:0.72rem;" />
+      </div>
+    </aside>
+
+    <!-- ================= MAIN CENTERED CONTENT ================= -->
+    <main class="main-area">
+      <div id="pillarsContainer" class="pillars-container"></div>
+    </main>
+  </div>
+
+  <!-- ================= BOTTOM MOTIVATIONAL QUOTE TICKER (2 MIN AUTO) ================= -->
+  <div class="quote-bar" role="region" aria-label="Motivational Quote">
+    <span class="quote-badge">Daily Spark</span>
+    <div class="quote-text-wrap">
+      <span id="quoteText" class="quote-marquee">Loading inspiration...</span>
+    </div>
+    <button id="nextQuoteBtn" type="button" class="quote-next-btn" title="Fetch next quote">Next ↻</button>
+  </div>
+
+  <!-- ================= RAKESH CHAT (FLOATING AI ASSISTANT) ================= -->
+  <button id="chatFab" type="button" class="chat-fab">
+    <span>💬</span>
+    <span>Rakesh Chat</span>
+  </button>
+
+  <div id="chatWindow" class="chat-window" role="dialog" aria-label="Rakesh Chat AI Assistant">
+    <div class="chat-header">
+      <div>
+        <div class="chat-title">Rakesh Chat • Ask Me Anything</div>
+        <div class="chat-sub">Live web answers • Voice &amp; Text • Rate replies</div>
+      </div>
+      <button id="chatCloseBtn" type="button" class="chat-close">&times;</button>
+    </div>
+    <div id="chatMessages" class="chat-messages">
+      <div class="chat-msg bot">
+        Hi Rakesh! Ask me anything—Intune, ITIL, tech concepts, or general knowledge. I can search the web, listen to your voice, and read answers aloud.
+      </div>
+    </div>
+    <div class="chat-input-bar">
+      <button id="chatMicBtn" type="button" class="chat-mic-btn" title="Voice Input">🎤</button>
+      <input id="chatInput" type="text" class="input-control" placeholder="Ask me anything..." />
+      <button id="chatSendBtn" type="button" class="chat-send-btn">Ask</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD / EDIT BUTTON WITH ICON PICKER ================= -->
+  <div id="linkModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="linkModalTitle" class="modal-title">Add New Button</h3>
+        <button type="button" class="modal-close" data-close="linkModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label class="form-label" for="lmLabel">Button Label *</label>
+          <input id="lmLabel" type="text" class="input-control" placeholder="e.g., Intune BitLocker Guide" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lmUrl">URL or Relative HTML Path *</label>
+          <input id="lmUrl" type="text" class="input-control" placeholder="e.g., Microsoft-Intune-Classbook.html or https://..." />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lmDesc">Short Description</label>
+          <input id="lmDesc" type="text" class="input-control" placeholder="Brief 1-line summary shown below the button" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Select Icon (or type any emoji)</label>
+          <div id="iconPickerGrid" class="icon-picker-grid"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="lmIcon">Selected Icon</label>
+            <input id="lmIcon" type="text" class="input-control" maxlength="4" placeholder="🔗" style="font-size:1.1rem; text-align:center;" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lmColor">Accent Color</label>
+            <div class="color-row">
+              <input id="lmColor" type="color" value="#0284c7" style="width:36px; height:34px; border:none; border-radius:8px; cursor:pointer;" />
+              <div class="color-swatch" style="background:#2563eb;" data-target="lmColor" data-color="#2563eb"></div>
+              <div class="color-swatch" style="background:#0284c7;" data-target="lmColor" data-color="#0284c7"></div>
+              <div class="color-swatch" style="background:#059669;" data-target="lmColor" data-color="#059669"></div>
+              <div class="color-swatch" style="background:#4f46e5;" data-target="lmColor" data-color="#4f46e5"></div>
+              <div class="color-swatch" style="background:#7c3aed;" data-target="lmColor" data-color="#7c3aed"></div>
+              <div class="color-swatch" style="background:#d97706;" data-target="lmColor" data-color="#d97706"></div>
+              <div class="color-swatch" style="background:#0d9488;" data-target="lmColor" data-color="#0d9488"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close="linkModal">Cancel</button>
+        <button id="saveLinkBtn" type="button" class="btn btn-primary">Save Button</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Category Pillar -->
+  <div id="catModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Category Pillar</h3>
+        <button type="button" class="modal-close" data-close="catModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label class="form-label" for="cmTitle">Pillar Name *</label>
+          <input id="cmTitle" type="text" class="input-control" placeholder="e.g., PowerShell &amp; Automation" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="cmSubtitle">Short Subtitle</label>
+          <input id="cmSubtitle" type="text" class="input-control" placeholder="e.g., Scripts, runbooks &amp; tools" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="cmColor">Accent Color</label>
+          <div class="color-row">
+            <input id="cmColor" type="color" value="#2563eb" style="width:36px; height:34px; border:none; border-radius:8px; cursor:pointer;" />
+            <div class="color-swatch" style="background:#2563eb;" data-target="cmColor" data-color="#2563eb"></div>
+            <div class="color-swatch" style="background:#0284c7;" data-target="cmColor" data-color="#0284c7"></div>
+            <div class="color-swatch" style="background:#059669;" data-target="cmColor" data-color="#059669"></div>
+            <div class="color-swatch" style="background:#7c3aed;" data-target="cmColor" data-color="#7c3aed"></div>
+            <div class="color-swatch" style="background:#d97706;" data-target="cmColor" data-color="#d97706"></div>
+            <div class="color-swatch" style="background:#0d9488;" data-target="cmColor" data-color="#0d9488"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close="catModal">Cancel</button>
+        <button id="saveCatBtn" type="button" class="btn btn-primary">Create Pillar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Profile -->
+  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:360px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Profile Name</h3>
+        <button type="button" class="modal-close" data-close="profileModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input id="pmName" type="text" class="input-control" placeholder="Rakesh Sahu" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close="profileModal">Cancel</button>
+        <button id="saveProfileBtn" type="button" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GitHub Guide -->
+  <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3 class="modal-title">GitHub Pages Upload &amp; Sync Guide</h3>
+        <button type="button" class="modal-close" data-close="guideModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-step"><strong>1. Upload this file as <code>index.html</code></strong>Place it in your GitHub repo root alongside your HTML files.</div>
+        <div class="guide-step"><strong>2. Enable GitHub Pages</strong>Repo → Settings → Pages → Deploy from branch <code>main</code> / <code>/(root)</code>.</div>
+        <div class="guide-step"><strong>3. Drag &amp; Reorder Anything</strong>Drag any button left/right (even across sections!) and drag pillar headers up/down. All positions save automatically.</div>
+        <div class="guide-step"><strong>4. Back up anytime</strong>Click <strong>Export JSON</strong> to download <code>data.json</code> and import it on another laptop.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close="guideModal">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:380px;">
+      <div class="modal-header">
+        <h3 id="confirmTitle" class="modal-title">Confirm Action</h3>
+        <button type="button" class="modal-close" data-close="confirmModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="font-size:0.84rem; color:#334155;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close="confirmModal">Cancel</button>
+        <button id="confirmYesBtn" type="button" class="btn btn-danger-soft">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'ksr_executive_hub_v1';
+
+    const CURATED_ICONS = [
+      '🎙️','📓','🤖','📚','☁️','📱','🔐','✅','🛠️','💻','📀','🖥️','🚀','⏳','⚙️','📋',
+      '🪪','🛡️','🔑','👤','🚨','🔄','⏱️','🗂️','💰','📈','🧮','📊','🔗','📘','🌐','⚡',
+      '🧩','🎯','💡','📝'
+    ];
+
+    const FALLBACK_QUOTES = [
+      { q: 'Focus on what matters most, and let the rest be noise.', a: 'Darius Foroux' },
+      { q: 'Small daily improvements over time lead to stunning results.', a: 'Robin Sharma' },
+      { q: 'Quality is never an accident; it is always the result of intelligent effort.', a: 'John Ruskin' },
+      { q: 'Master the fundamentals, automate the routine, elevate the impact.', a: 'IT Leadership Maxim' },
+      { q: 'The expert in anything was once a beginner who refused to quit.', a: 'Helen Hayes' },
+      { q: 'Clarity precedes mastery. Simplify your tools so your mind stays sharp.', a: 'Executive Note' },
+      { q: 'Consistency beats intensity when building a world-class career.', a: 'Career Principle' }
+    ];
+
+    const PILLAR_ICONS = {
+      learning: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>`,
+      intune: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/><path d="M12 12l2 2 4-4"/></svg>`,
+      desktop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+      autopilot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/></svg>`,
+      iam: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>`,
+      itil: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a2 2 0 002 2h8a2 2 0 002-2V9M12 14v1"/></svg>`,
+      finance: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M6 8h12M6 12h6a4 4 0 000-8M6 12l8 8"/></svg>`,
+      custom: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>`
+    };
+
+    function getDefaultState() {
+      return {
+        profileName: 'Rakesh Sahu',
+        githubBaseUrl: '',
+        pillars: [
+          {
+            id: 'pillar_learning',
+            title: 'Personal Learning',
+            subtitle: 'Notebooks, AI tools, voice studio & study pages',
+            accent: '#2563eb',
+            iconKey: 'learning',
+            collapsed: false,
+            links: [
+              { id: 'l1', label: 'Voice Notes Studio', url: 'voice_notes_studio.html', desc: 'Speak, listen in Indian female voice & save JSON notes', icon: '🎙️', color: '#2563eb' },
+              { id: 'l2', label: 'Sample HTML Notebooks', url: 'notebooks/learning-notes.html', desc: 'Organized HTML study notebooks and quick references', icon: '📓', color: '#3b82f6' },
+              { id: 'l3', label: 'AI Tools Directory', url: 'https://www.futurepedia.io', desc: 'Curated directory of AI productivity & automation tools', icon: '🤖', color: '#1d4ed8' },
+              { id: 'l4', label: 'Daily Study Roadmap', url: 'notebooks/study-roadmap.html', desc: 'Structured daily learning checklist and progress tracker', icon: '📚', color: '#2563eb' }
+            ]
+          },
+          {
+            id: 'pillar_intune',
+            title: 'Microsoft Intune',
+            subtitle: 'MDM enrollment, BitLocker, compliance & troubleshooting',
+            accent: '#0284c7',
+            iconKey: 'intune',
+            collapsed: false,
+            links: [
+              { id: 'i1', label: 'Microsoft Intune Classbook', url: 'Microsoft-Intune-Classbook.html', desc: 'Complete interactive Intune lab & configuration reference', icon: '☁️', color: '#0284c7' },
+              { id: 'i2', label: 'Device Enrollment', url: 'https://learn.microsoft.com/en-us/mem/intune/enrollment/', desc: 'Windows, iOS, and Android enrollment guides & profiles', icon: '📱', color: '#0369a1' },
+              { id: 'i3', label: 'BitLocker Policies', url: 'https://learn.microsoft.com/en-us/mem/intune/protect/encrypt-devices', desc: 'Disk encryption baselines, recovery keys & silently enable', icon: '🔐', color: '#0284c7' },
+              { id: 'i4', label: 'Compliance & Event IDs', url: 'https://learn.microsoft.com/en-us/troubleshoot/mem/intune/', desc: 'Device compliance rules, IME logs & critical Event IDs', icon: '✅', color: '#0ea5e9' }
+            ]
+          },
+          {
+            id: 'pillar_desktop',
+            title: 'Desktop Support Role',
+            subtitle: 'L1/L2/L3 troubleshooting, AD, PowerShell & OS deployment',
+            accent: '#059669',
+            iconKey: 'desktop',
+            collapsed: false,
+            links: [
+              { id: 'd1', label: 'L1/L2/L3 Troubleshooting', url: 'desktop/troubleshooting-guide.html', desc: 'Step-by-step enterprise incident triage playbooks', icon: '🛠️', color: '#059669' },
+              { id: 'd2', label: 'Active Directory & PowerShell', url: 'desktop/ad-powershell.html', desc: 'Ready-to-run AD, GPO, and endpoint PowerShell scripts', icon: '💻', color: '#047857' },
+              { id: 'd3', label: 'OS Deployment (OSD)', url: 'desktop/os-deployment.html', desc: 'Imaging checklists, SCCM/MDT workflows & driver packs', icon: '📀', color: '#10b981' },
+              { id: 'd4', label: 'Hardware Diagnostics', url: 'desktop/hardware-diagnostics.html', desc: 'Laptop/desktop fault isolation, BIOS & peripheral checks', icon: '🖥️', color: '#059669' }
+            ]
+          },
+          {
+            id: 'pillar_autopilot',
+            title: 'Windows Autopilot',
+            subtitle: '3D classbook, ESP, OOBE provisioning & hash export',
+            accent: '#4f46e5',
+            iconKey: 'autopilot',
+            collapsed: false,
+            links: [
+              { id: 'a1', label: 'Autopilot 3D Classbook', url: 'Autopilot-3D-Classbook.html', desc: 'Interactive visual guide to Windows Autopilot lifecycle', icon: '🚀', color: '#4f46e5' },
+              { id: 'a2', label: 'ESP & Enrollment Status', url: 'https://learn.microsoft.com/en-us/autopilot/enrollment-status', desc: 'Track device & account setup phases during deployment', icon: '⏳', color: '#4338ca' },
+              { id: 'a3', label: 'OOBE Provisioning', url: 'https://learn.microsoft.com/en-us/autopilot/overview', desc: 'Zero-touch Out-of-Box Experience & White Glove profiles', icon: '⚙️', color: '#6366f1' },
+              { id: 'a4', label: 'Hash Export Scripts', url: 'autopilot/hash-export-scripts.html', desc: 'Get-WindowsAutopilotInfo commands & CSV upload guide', icon: '📋', color: '#4f46e5' }
+            ]
+          },
+          {
+            id: 'pillar_iam',
+            title: 'IAM Engineer',
+            subtitle: 'Entra ID, Conditional Access, SSO & privileged access',
+            accent: '#7c3aed',
+            iconKey: 'iam',
+            collapsed: false,
+            links: [
+              { id: 'm1', label: 'Microsoft Entra ID', url: 'https://entra.microsoft.com', desc: 'Users, groups, app registrations & identity portal', icon: '🪪', color: '#7c3aed' },
+              { id: 'm2', label: 'Conditional Access', url: 'https://learn.microsoft.com/en-us/entra/identity/conditional-access/', desc: 'Zero Trust policy design, MFA & device compliance rules', icon: '🛡️', color: '#6d28d9' },
+              { id: 'm3', label: 'SSO & SAML / OAuth', url: 'iam/sso-saml-oauth.html', desc: 'Enterprise SSO integration flows, claims & tokens', icon: '🔑', color: '#8b5cf6' },
+              { id: 'm4', label: 'RBAC & PIM Governance', url: 'iam/rbac-pim.html', desc: 'Role-based access control & Just-In-Time admin roles', icon: '👤', color: '#7c3aed' }
+            ]
+          },
+          {
+            id: 'pillar_itil',
+            title: 'ITIL & Service Management',
+            subtitle: 'Incidents, problem/change control, SLA & CMDB',
+            accent: '#d97706',
+            iconKey: 'itil',
+            collapsed: false,
+            links: [
+              { id: 't1', label: 'Incident Management', url: 'itil/incident-management.html', desc: 'Priority matrix, major incident bridge & escalation flow', icon: '🚨', color: '#d97706' },
+              { id: 't2', label: 'Problem & Change Control', url: 'itil/problem-change.html', desc: 'RCA templates, CAB approval workflow & change calendars', icon: '🔄', color: '#b45309' },
+              { id: 't3', label: 'SLA / OLA Tracker', url: 'itil/sla-tracker.html', desc: 'Service level targets, response times & breach prevention', icon: '⏱️', color: '#f59e0b' },
+              { id: 't4', label: 'CMDB & Asset Inventory', url: 'itil/cmdb-inventory.html', desc: 'Configuration items, lifecycle tracking & ownership map', icon: '🗂️', color: '#d97706' }
+            ]
+          },
+          {
+            id: 'pillar_finance',
+            title: 'Personal Finance',
+            subtitle: 'Monthly/yearly budget, investments, EMI & watchlist',
+            accent: '#0d9488',
+            iconKey: 'finance',
+            collapsed: false,
+            links: [
+              { id: 'f1', label: 'Personal Finance Dashboard', url: 'finance_dashboard.html', desc: 'Interactive Monthly/Yearly (×12) budget & sub-branch tree', icon: '💰', color: '#0d9488' },
+              { id: 'f2', label: 'Short / Long-Term Investments', url: 'finance/investments.html', desc: 'SIP allocation, FD/liquid funds & compounding targets', icon: '📈', color: '#0f766e' },
+              { id: 'f3', label: 'EMI & Tax Calculator', url: 'finance/emi-tax-calculator.html', desc: 'Loan prepayment planner & New Tax Regime estimator', icon: '🧮', color: '#14b8a6' },
+              { id: 'f4', label: 'Stock Watchlist', url: 'finance/stock-watchlist.html', desc: 'Track key equity picks, entry levels & dividend notes', icon: '📊', color: '#0d9488' }
+            ]
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.pillars)) return parsed;
+        }
+      } catch {}
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    let state = loadState();
+    let searchQuery = '';
+    let activePillarId = null;
+    let manageMode = false;
+    let fileHandle = null;
+    let linkModalCtx = { pillarId: null, linkId: null };
+    let confirmCallback = null;
+    let dragLinkCtx = null;   // { pillarId, linkId }
+    let dragPillarId = null;
+    let quoteIndex = 0;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function resolveUrl(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return '#';
+      if (/^(https?:|mailto:|file:|#)/i.test(trimmed)) return trimmed;
+      const base = String(state.githubBaseUrl || '').trim();
+      if (!base) return trimmed;
+      return (base.endsWith('/') ? base : base + '/') + trimmed.replace(/^\/+/, '');
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('liveClock').textContent = `${dateStr} • ${timeStr}`;
+    }
+
+    function renderIconPicker() {
+      const grid = document.getElementById('iconPickerGrid');
+      grid.innerHTML = CURATED_ICONS.map(ic =>
+        `<button type="button" class="icon-pick-btn" data-pick-icon="${ic}">${ic}</button>`
+      ).join('');
+      grid.addEventListener('click', e => {
+        const b = e.target.closest('[data-pick-icon]');
+        if (b) document.getElementById('lmIcon').value = b.dataset.pickIcon;
+      });
+    }
+
+    function renderQuickNav() {
+      const nav = document.getElementById('quickNavBar');
+      nav.innerHTML = state.pillars.map(p => `
+        <button type="button" class="nav-pill ${activePillarId === p.id ? 'active' : ''}" data-jump="${escapeHtml(p.id)}" style="--pill-color:${escapeHtml(p.accent)};">
+          <span class="nav-pill-left">
+            <span class="pill-dot"></span>
+            <span>${escapeHtml(p.title)}</span>
+          </span>
+          <span class="pill-count">${p.links.length}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderPillars() {
+      const container = document.getElementById('pillarsContainer');
+      const totalLinks = state.pillars.reduce((acc, p) => acc + p.links.length, 0);
+      document.getElementById('profileNameLabel').textContent = state.profileName || 'Rakesh Sahu';
+      document.getElementById('hubStats').textContent = `${state.pillars.length} Pillars • ${totalLinks} Links`;
+      renderQuickNav();
+
+      const q = searchQuery.trim().toLowerCase();
+
+      container.innerHTML = state.pillars.map(pillar => {
+        const filteredLinks = q
+          ? pillar.links.filter(l =>
+              (l.label || '').toLowerCase().includes(q) ||
+              (l.desc || '').toLowerCase().includes(q) ||
+              (l.url || '').toLowerCase().includes(q) ||
+              (pillar.title || '').toLowerCase().includes(q)
+            )
+          : pillar.links;
+
+        if (q && filteredLinks.length === 0) return '';
+        const isCollapsed = q ? false : !!pillar.collapsed;
+        const iconSvg = PILLAR_ICONS[pillar.iconKey] || PILLAR_ICONS.custom;
+
+        const cardsHtml = filteredLinks.length
+          ? filteredLinks.map(link => {
+              const targetHref = resolveUrl(link.url);
+              const accent = link.color || pillar.accent;
+              return `
+                <div class="link-box" draggable="true" data-drag-link="${escapeHtml(link.id)}" data-drag-pillar="${escapeHtml(pillar.id)}" style="--item-accent:${escapeHtml(accent)};">
+                  <div class="card-secret-actions">
+                    <button type="button" class="mini-act-btn edit" title="Edit Button & Icon" data-action="edit-link" data-pillar="${escapeHtml(pillar.id)}" data-link="${escapeHtml(link.id)}">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </button>
+                    <button type="button" class="mini-act-btn copy" title="Copy URL" data-action="copy-link" data-url="${escapeHtml(targetHref)}">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                    </button>
+                    <button type="button" class="mini-act-btn del" title="Delete Button" data-action="delete-link" data-pillar="${escapeHtml(pillar.id)}" data-link="${escapeHtml(link.id)}">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                    </button>
+                  </div>
+                  <a class="oval-btn" href="${escapeHtml(targetHref)}" target="_blank" rel="noopener noreferrer" draggable="false">
+                    <span class="oval-btn-icon">${escapeHtml(link.icon || '🔗')}</span>
+                    <span class="oval-btn-label">${escapeHtml(link.label)}</span>
+                  </a>
+                  <div class="link-box-desc">${escapeHtml(link.desc || 'Click to open')}</div>
+                </div>
+              `;
+            }).join('')
+          : `<div class="empty-pillar-msg">Drop a button here or click <strong>+ Add Button</strong>.</div>`;
+
+        return `
+          <section id="${escapeHtml(pillar.id)}" class="glass pillar-card ${isCollapsed ? 'collapsed' : ''}" draggable="true" data-pillar-card="${escapeHtml(pillar.id)}" style="--accent:${escapeHtml(pillar.accent)};">
+            <div class="pillar-header" data-toggle-pillar="${escapeHtml(pillar.id)}" title="Drag header to reorder pillar • Click to collapse">
+              <div class="pillar-title-group">
+                <span class="drag-grip" title="Drag to reorder">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>
+                </span>
+                <div class="pillar-logo">${iconSvg}</div>
+                <div>
+                  <div class="pillar-name">
+                    <span>${escapeHtml(pillar.title)}</span>
+                    <span class="pillar-count-badge">${filteredLinks.length}</span>
+                  </div>
+                  <div class="pillar-subtitle">${escapeHtml(pillar.subtitle || '')}</div>
+                </div>
+              </div>
+              <div class="pillar-actions">
+                <button type="button" class="btn-pillar-add" data-action="add-link" data-pillar="${escapeHtml(pillar.id)}">+ Add Button</button>
+                <button type="button" class="btn-toggle-collapse" data-action="toggle-collapse" data-pillar="${escapeHtml(pillar.id)}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                  <span>${isCollapsed ? 'Expand' : 'Min'}</span>
+                </button>
+                <button type="button" class="icon-action-btn del" title="Delete pillar" data-action="delete-pillar" data-pillar="${escapeHtml(pillar.id)}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="pillar-body-wrap">
+              <div class="pillar-body-inner">
+                <div class="links-grid" data-drop-grid="${escapeHtml(pillar.id)}">
+                  ${cardsHtml}
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('') || `<div class="glass" style="padding:36px; border-radius:20px; text-align:center; color:#475569;">No buttons matched "<strong>${escapeHtml(searchQuery)}</strong>".</div>`;
+    }
+
+    /* ================= DRAG & DROP (LINKS & PILLARS) ================= */
+    function bindDragAndDrop() {
+      const container = document.getElementById('pillarsContainer');
+
+      container.addEventListener('dragstart', e => {
+        const linkCard = e.target.closest('[data-drag-link]');
+        if (linkCard) {
+          dragLinkCtx = { pillarId: linkCard.dataset.dragPillar, linkId: linkCard.dataset.dragLink };
+          dragPillarId = null;
+          linkCard.classList.add('dragging-link');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', 'link:' + dragLinkCtx.linkId);
+          e.stopPropagation();
+          return;
+        }
+        const pillarCard = e.target.closest('[data-pillar-card]');
+        if (pillarCard) {
+          dragPillarId = pillarCard.dataset.pillarCard;
+          dragLinkCtx = null;
+          pillarCard.classList.add('dragging-pillar');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', 'pillar:' + dragPillarId);
+        }
+      });
+
+      container.addEventListener('dragend', () => {
+        document.querySelectorAll('.dragging-link, .drag-over-link, .dragging-pillar, .drag-over-pillar, .drag-over-grid')
+          .forEach(el => el.classList.remove('dragging-link', 'drag-over-link', 'dragging-pillar', 'drag-over-pillar', 'drag-over-grid'));
+        dragLinkCtx = null;
+        dragPillarId = null;
+      });
+
+      container.addEventListener('dragover', e => {
+        if (dragLinkCtx) {
+          const targetLink = e.target.closest('[data-drag-link]');
+          const targetGrid = e.target.closest('[data-drop-grid]');
+          if (targetLink || targetGrid) {
+            e.preventDefault();
+            document.querySelectorAll('.drag-over-link, .drag-over-grid').forEach(el => el.classList.remove('drag-over-link', 'drag-over-grid'));
+            if (targetLink) targetLink.classList.add('drag-over-link');
+            else if (targetGrid) targetGrid.classList.add('drag-over-grid');
+          }
+        } else if (dragPillarId) {
+          const targetPillar = e.target.closest('[data-pillar-card]');
+          if (targetPillar && targetPillar.dataset.pillarCard !== dragPillarId) {
+            e.preventDefault();
+            document.querySelectorAll('.drag-over-pillar').forEach(el => el.classList.remove('drag-over-pillar'));
+            targetPillar.classList.add('drag-over-pillar');
+          }
+        }
+      });
+
+      container.addEventListener('drop', e => {
+        e.preventDefault();
+        if (dragLinkCtx) {
+          const srcPillar = state.pillars.find(p => p.id === dragLinkCtx.pillarId);
+          if (!srcPillar) return;
+          const srcIdx = srcPillar.links.findIndex(l => l.id === dragLinkCtx.linkId);
+          if (srcIdx === -1) return;
+
+          const targetLink = e.target.closest('[data-drag-link]');
+          const targetGrid = e.target.closest('[data-drop-grid]');
+
+          if (targetLink) {
+            const dstPillar = state.pillars.find(p => p.id === targetLink.dataset.dragPillar);
+            if (!dstPillar) return;
+            const [moved] = srcPillar.links.splice(srcIdx, 1);
+            const dstIdx = dstPillar.links.findIndex(l => l.id === targetLink.dataset.dragLink);
+            dstPillar.links.splice(dstIdx >= 0 ? dstIdx : dstPillar.links.length, 0, moved);
+            saveState(); renderPillars();
+            showToast(`Moved "${moved.label}"`);
+          } else if (targetGrid) {
+            const dstPillar = state.pillars.find(p => p.id === targetGrid.dataset.dropGrid);
+            if (!dstPillar) return;
+            const [moved] = srcPillar.links.splice(srcIdx, 1);
+            dstPillar.links.push(moved);
+            saveState(); renderPillars();
+            showToast(`Moved "${moved.label}" to ${dstPillar.title}`);
+          }
+        } else if (dragPillarId) {
+          const targetPillar = e.target.closest('[data-pillar-card]');
+          if (!targetPillar || targetPillar.dataset.pillarCard === dragPillarId) return;
+          const fromIdx = state.pillars.findIndex(p => p.id === dragPillarId);
+          const toIdx = state.pillars.findIndex(p => p.id === targetPillar.dataset.pillarCard);
+          if (fromIdx === -1 || toIdx === -1) return;
+          const [movedPillar] = state.pillars.splice(fromIdx, 1);
+          state.pillars.splice(toIdx, 0, movedPillar);
+          saveState(); renderPillars();
+          showToast(`Reordered "${movedPillar.title}"`);
+        }
+      });
+    }
+
+    /* ================= LIVE MOTIVATIONAL QUOTES (2-MIN AUTO) ================= */
+    async function loadQuote() {
+      const el = document.getElementById('quoteText');
+      try {
+        const res = await fetch('https://api.quotable.io/random?tags=inspirational|technology|success');
+        if (!res.ok) throw new Error('offline');
+        const data = await res.json();
+        el.innerHTML = `"${escapeHtml(data.content)}" <span class="quote-author">— ${escapeHtml(data.author)}</span>`;
+      } catch {
+        const item = FALLBACK_QUOTES[quoteIndex % FALLBACK_QUOTES.length];
+        quoteIndex++;
+        el.innerHTML = `"${escapeHtml(item.q)}" <span class="quote-author">— ${escapeHtml(item.a)}</span>`;
+      }
+    }
+
+    /* ================= RAKESH CHAT (VOICE + WEB SEARCH + RATING) ================= */
+    function initRakeshChat() {
+      const fab = document.getElementById('chatFab');
+      const win = document.getElementById('chatWindow');
+      const closeBtn = document.getElementById('chatCloseBtn');
+      const input = document.getElementById('chatInput');
+      const sendBtn = document.getElementById('chatSendBtn');
+      const micBtn = document.getElementById('chatMicBtn');
+      const msgs = document.getElementById('chatMessages');
+
+      fab.addEventListener('click', () => win.classList.toggle('open'));
+      closeBtn.addEventListener('click', () => win.classList.remove('open'));
+
+      function appendMsg(role, text, isBot) {
+        const div = document.createElement('div');
+        div.className = `chat-msg ${role}`;
+        div.textContent = text;
+
+        if (isBot) {
+          const meta = document.createElement('div');
+          meta.className = 'chat-msg-meta';
+          const speak = document.createElement('button');
+          speak.type = 'button';
+          speak.className = 'speak-btn';
+          speak.textContent = '🔊 Speak';
+          speak.onclick = () => {
+            if ('speechSynthesis' in window) {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(text);
+              u.lang = 'en-IN';
+              window.speechSynthesis.speak(u);
+            }
+          };
+
+          const stars = document.createElement('span');
+          stars.className = 'star-row';
+          for (let i = 1; i <= 5; i++) {
+            const s = document.createElement('button');
+            s.type = 'button';
+            s.className = 'star-btn';
+            s.textContent = '★';
+            s.title = `Rate ${i}/5`;
+            s.onclick = () => {
+              stars.querySelectorAll('.star-btn').forEach((b, idx) => b.classList.toggle('active', idx < i));
+              showToast(`Thanks! Rated ${i}/5 stars.`);
+            };
+            stars.appendChild(s);
+          }
+          meta.appendChild(speak);
+          meta.appendChild(stars);
+          div.appendChild(meta);
+        }
+
+        msgs.appendChild(div);
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+
+      async function askQuestion() {
+        const q = input.value.trim();
+        if (!q) return;
+        input.value = '';
+        appendMsg('user', q, false);
+
+        // First check if query matches a hub button
+        const ql = q.toLowerCase();
+        const foundLinks = [];
+        state.pillars.forEach(p => {
+          p.links.forEach(l => {
+            if ((l.label || '').toLowerCase().includes(ql) || (l.desc || '').toLowerCase().includes(ql)) {
+              foundLinks.push(`${l.label} (${p.title})`);
+            }
+          });
+        });
+
+        try {
+          const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(q)}`);
+          if (wikiRes.ok) {
+            const w = await wikiRes.json();
+            if (w.extract) {
+              appendMsg('bot', w.extract, true);
+              return;
+            }
+          }
+        } catch {}
+
+        try {
+          const ddgRes = await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(q)}&format=json&no_html=1`);
+          if (ddgRes.ok) {
+            const d = await ddgRes.json();
+            if (d.AbstractText) {
+              appendMsg('bot', d.AbstractText, true);
+              return;
+            }
+          }
+        } catch {}
+
+        if (foundLinks.length) {
+          appendMsg('bot', `I found these in your hub: ${foundLinks.join(', ')}.`, true);
+        } else {
+          appendMsg('bot', `I couldn't fetch a direct summary for "${q}" right now. Try asking with a key topic word like "Microsoft Intune", "ITIL", or "Zero Trust".`, true);
+        }
+      }
+
+      sendBtn.addEventListener('click', askQuestion);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') askQuestion(); });
+
+      // Voice Support (Speech-to-Text)
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRec) {
+        const rec = new SpeechRec();
+        rec.lang = 'en-IN';
+        rec.interimResults = false;
+        micBtn.addEventListener('click', () => {
+          micBtn.classList.add('listening');
+          rec.start();
+        });
+        rec.onresult = e => {
+          input.value = e.results[0][0].transcript;
+          micBtn.classList.remove('listening');
+          askQuestion();
+        };
+        rec.onerror = () => micBtn.classList.remove('listening');
+        rec.onend = () => micBtn.classList.remove('listening');
+      } else {
+        micBtn.title = 'Voice input not supported in this browser';
+        micBtn.onclick = () => showToast('Voice input works best in Chrome/Edge.');
+      }
+    }
+
+    /* ================= EXPORT / IMPORT / INIT ================= */
+    function downloadJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'data.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported data.json backup!');
+    }
+
+    async function exportJson() {
+      const payload = JSON.stringify(state, null, 2);
+      if ('showSaveFilePicker' in window) {
+        try {
+          if (!fileHandle) {
+            fileHandle = await window.showSaveFilePicker({
+              suggestedName: 'data.json',
+              types: [{ description: 'JSON Files', accept: { 'application/json': ['.json'] } }]
+            });
+          }
+          const writable = await fileHandle.createWritable();
+          await writable.write(payload); await writable.close();
+          showToast(`Saved directly to ${fileHandle.name}`); return;
+        } catch (err) { if (err.name === 'AbortError') return; }
+      }
+      downloadJson();
+    }
+
+    async function importJson() {
+      if ('showOpenFilePicker' in window) {
+        try {
+          const [handle] = await window.showOpenFilePicker({
+            types: [{ description: 'JSON Files', accept: { 'application/json': ['.json'] } }]
+          });
+          fileHandle = handle;
+          applyImportedJson(await (await handle.getFile()).text(), handle.name);
+          return;
+        } catch (err) { if (err.name === 'AbortError') return; }
+      }
+      document.getElementById('fallbackImportInput').click();
+    }
+
+    function applyImportedJson(text, fileName) {
+      try {
+        const parsed = JSON.parse(text);
+        if (parsed && Array.isArray(parsed.pillars)) {
+          state = parsed;
+          document.getElementById('githubBaseUrlInput').value = state.githubBaseUrl || '';
+          saveState(); renderPillars();
+          showToast(`Loaded ${state.pillars.length} pillars from ${fileName}`);
+        } else showToast('Invalid hub JSON format.');
+      } catch { showToast('Could not read JSON file.'); }
+    }
+
+    function showConfirm(title, message, onYes) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onYes;
+      openModal('confirmModal');
+    }
+
+    window.onload = function () {
+      updateClock(); setInterval(updateClock, 1000);
+      renderIconPicker();
+      bindDragAndDrop();
+      initRakeshChat();
+      loadQuote(); setInterval(loadQuote, 120000); // Every 2 minutes
+
+      document.getElementById('nextQuoteBtn').addEventListener('click', loadQuote);
+
+      const ghInput = document.getElementById('githubBaseUrlInput');
+      ghInput.value = state.githubBaseUrl || '';
+      renderPillars();
+
+      const manageBtn = document.getElementById('manageModeBtn');
+      const manageLabel = document.getElementById('manageModeLabel');
+      manageBtn.addEventListener('click', () => {
+        manageMode = !manageMode;
+        document.body.classList.toggle('manage-mode', manageMode);
+        manageBtn.classList.toggle('active', manageMode);
+        manageLabel.textContent = manageMode ? 'Manage Mode: On' : 'Manage Mode: Off';
+        showToast(manageMode ? 'Edit/Copy/Delete icons visible.' : 'Clean mode active.');
+      });
+
+      document.getElementById('globalSearchInput').addEventListener('input', e => {
+        searchQuery = e.target.value; renderPillars();
+      });
+
+      ghInput.addEventListener('input', e => {
+        state.githubBaseUrl = e.target.value.trim(); saveState(); renderPillars();
+      });
+
+      document.getElementById('collapseAllBtn').addEventListener('click', () => {
+        state.pillars.forEach(p => p.collapsed = true); saveState(); renderPillars();
+      });
+      document.getElementById('expandAllBtn').addEventListener('click', () => {
+        state.pillars.forEach(p => p.collapsed = false); saveState(); renderPillars();
+      });
+
+      document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+        showConfirm('Reset Hub to Defaults?', 'Restore all 7 default pillars and starter buttons?', () => {
+          state = getDefaultState();
+          ghInput.value = ''; searchQuery = '';
+          document.getElementById('globalSearchInput').value = '';
+          saveState(); renderPillars(); showToast('Hub reset to defaults.');
+        });
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
+      document.getElementById('importJsonBtn').addEventListener('click', importJson);
+      document.getElementById('fallbackImportInput').addEventListener('change', e => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => applyImportedJson(r.result, file.name);
+        r.readAsText(file); e.target.value = '';
+      });
+
+      document.getElementById('githubGuideBtn').addEventListener('click', () => openModal('guideModal'));
+      document.getElementById('editProfileBtn').addEventListener('click', () => {
+        document.getElementById('pmName').value = state.profileName || ''; openModal('profileModal');
+      });
+      document.getElementById('saveProfileBtn').addEventListener('click', () => {
+        state.profileName = document.getElementById('pmName').value.trim() || 'Rakesh Sahu';
+        saveState(); renderPillars(); closeModal('profileModal');
+      });
+
+      document.getElementById('addCategoryBtn').addEventListener('click', () => {
+        document.getElementById('cmTitle').value = '';
+        document.getElementById('cmSubtitle').value = '';
+        document.getElementById('cmColor').value = '#2563eb';
+        openModal('catModal');
+      });
+
+      document.getElementById('saveCatBtn').addEventListener('click', () => {
+        const title = document.getElementById('cmTitle').value.trim();
+        if (!title) return showToast('Enter a pillar name.');
+        state.pillars.push({
+          id: 'pillar_' + Date.now(),
+          title,
+          subtitle: document.getElementById('cmSubtitle').value.trim() || 'Custom linked HTML resources',
+          accent: document.getElementById('cmColor').value || '#2563eb',
+          iconKey: 'custom', collapsed: false, links: []
+        });
+        saveState(); renderPillars(); closeModal('catModal');
+        showToast(`Created "${title}" pillar.`);
+      });
+
+      document.getElementById('saveLinkBtn').addEventListener('click', () => {
+        const label = document.getElementById('lmLabel').value.trim();
+        const url = document.getElementById('lmUrl').value.trim();
+        if (!label || !url) return showToast('Label and URL/path are required.');
+        const pillar = state.pillars.find(p => p.id === linkModalCtx.pillarId);
+        if (!pillar) return;
+
+        const payload = {
+          label, url,
+          desc: document.getElementById('lmDesc').value.trim(),
+          icon: document.getElementById('lmIcon').value.trim() || '🔗',
+          color: document.getElementById('lmColor').value || pillar.accent
+        };
+
+        if (linkModalCtx.linkId) {
+          const existing = pillar.links.find(l => l.id === linkModalCtx.linkId);
+          if (existing) Object.assign(existing, payload);
+          showToast('Button updated.');
+        } else {
+          pillar.links.push({ id: 'lnk_' + Date.now(), ...payload });
+          pillar.collapsed = false;
+          showToast(`Added "${label}"`);
+        }
+        saveState(); renderPillars(); closeModal('linkModal');
+      });
+
+      document.getElementById('quickNavBar').addEventListener('click', e => {
+        const btn = e.target.closest('[data-jump]'); if (!btn) return;
+        const id = btn.dataset.jump; activePillarId = id;
+        const pillar = state.pillars.find(p => p.id === id);
+        if (pillar && pillar.collapsed) { pillar.collapsed = false; saveState(); }
+        renderPillars();
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('pillarsContainer').addEventListener('click', e => {
+        const actionBtn = e.target.closest('[data-action]');
+        if (actionBtn) {
+          e.preventDefault(); e.stopPropagation();
+          const { action, pillar: pillarId, link: linkId } = actionBtn.dataset;
+          const pillar = state.pillars.find(p => p.id === pillarId);
+          if (!pillar) return;
+
+          if (action === 'toggle-collapse') {
+            pillar.collapsed = !pillar.collapsed; saveState(); renderPillars();
+          } else if (action === 'copy-link') {
+            const temp = document.createElement('textarea');
+            temp.value = actionBtn.dataset.url || '';
+            temp.style.position = 'fixed'; temp.style.opacity = '0';
+            document.body.appendChild(temp); temp.select();
+            try { document.execCommand('copy'); showToast('Copied URL!'); } catch {}
+            document.body.removeChild(temp);
+          } else if (action === 'add-link') {
+            linkModalCtx = { pillarId, linkId: null };
+            document.getElementById('linkModalTitle').textContent = `Add Button — ${pillar.title}`;
+            document.getElementById('lmLabel').value = '';
+            document.getElementById('lmUrl').value = '';
+            document.getElementById('lmDesc').value = '';
+            document.getElementById('lmIcon').value = '🔗';
+            document.getElementById('lmColor').value = pillar.accent;
+            openModal('linkModal');
+          } else if (action === 'edit-link') {
+            const link = pillar.links.find(l => l.id === linkId); if (!link) return;
+            linkModalCtx = { pillarId, linkId };
+            document.getElementById('linkModalTitle').textContent = `Edit Button — ${pillar.title}`;
+            document.getElementById('lmLabel').value = link.label || '';
+            document.getElementById('lmUrl').value = link.url || '';
+            document.getElementById('lmDesc').value = link.desc || '';
+            document.getElementById('lmIcon').value = link.icon || '🔗';
+            document.getElementById('lmColor').value = link.color || pillar.accent;
+            openModal('linkModal');
+          } else if (action === 'delete-link') {
+            const link = pillar.links.find(l => l.id === linkId);
+            showConfirm('Delete Button?', `Remove "${link ? link.label : 'this button'}"?`, () => {
+              pillar.links = pillar.links.filter(l => l.id !== linkId);
+              saveState(); renderPillars(); showToast('Button removed.');
+            });
+          } else if (action === 'delete-pillar') {
+            showConfirm('Delete Pillar?', `Remove "${pillar.title}" and all buttons inside?`, () => {
+              state.pillars = state.pillars.filter(p => p.id !== pillarId);
+              saveState(); renderPillars(); showToast('Pillar deleted.');
+            });
+          }
+          return;
+        }
+        const header = e.target.closest('[data-toggle-pillar]');
+        if (header) {
+          const pillar = state.pillars.find(p => p.id === header.dataset.togglePillar);
+          if (pillar) { pillar.collapsed = !pillar.collapsed; saveState(); renderPillars(); }
+        }
+      });
+
+      document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
+      document.querySelectorAll('.modal-backdrop').forEach(b => b.addEventListener('click', e => { if (e.target === b) b.classList.remove('open'); }));
+      document.querySelectorAll('.color-swatch').forEach(sw => sw.addEventListener('click', () => {
+        const t = document.getElementById(sw.dataset.target); if (t) t.value = sw.dataset.color;
+      }));
+      document.getElementById('confirmYesBtn').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') confirmCallback();
+        confirmCallback = null; closeModal('confirmModal');
+      });
+    };
+  </script>
+</body>
+</html>
