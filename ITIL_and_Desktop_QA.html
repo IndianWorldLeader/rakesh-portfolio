@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITIL &amp; Desktop Support Hub (L1/L2/L3, Apple &amp; Mac, AVD)</title>
+<style>
+  :root {
+    --sky-50: #f0f9ff;
+    --sky-100: #e0f2fe;
+    --sky-200: #bae6fd;
+    --sky-500: #0ea5e9;
+    --sky-600: #0284c7;
+    --navy-700: #0f3d6e;
+    --navy-800: #0b2d52;
+    --navy-900: #071e38;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --slate-800: #1e293b;
+    --emerald-bg: #ecfdf5;
+    --emerald-text: #065f46;
+    --glass-bg: rgba(255, 255, 255, 0.90);
+    --glass-border: rgba(14, 165, 233, 0.25);
+    --shadow-sm: 0 2px 8px rgba(7, 30, 56, 0.06);
+    --shadow-md: 0 8px 24px rgba(7, 30, 56, 0.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 45%, #dbeafe 100%);
+    color: var(--slate-800);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding: 20px 16px 48px;
+  }
+  .container { max-width: 980px; margin: 0 auto; }
+  .hero {
+    background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-700) 55%, var(--sky-600) 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 26px 30px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #e0f2fe;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 { font-size: 1.7rem; font-weight: 800; margin-bottom: 6px; }
+  .hero p { font-size: 0.95rem; color: #e0f2fe; }
+  .stats-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .stat-pill {
+    background: rgba(255,255,255,0.15);
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .controls-bar {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+  }
+  .tabs, .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn, .sub-tab-btn {
+    border: 1px solid var(--sky-200);
+    background: #fff;
+    color: var(--navy-800);
+    font-weight: 700;
+    font-size: 0.86rem;
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .tab-btn:hover, .sub-tab-btn:hover { background: var(--sky-50); border-color: var(--sky-500); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--navy-700), var(--sky-600));
+    color: #fff;
+    border-color: transparent;
+  }
+  .sub-tabs {
+    margin: 8px 0 16px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid var(--sky-200);
+    border-radius: 12px;
+  }
+  .sub-tab-btn.active { background: var(--navy-700); color: #fff; border-color: transparent; }
+  .search-wrap { flex: 1; min-width: 220px; max-width: 320px; }
+  .search-input {
+    width: 100%;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--sky-200);
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--sky-500); box-shadow: 0 0 0 3px rgba(14,165,233,0.16); }
+  .section-panel, .sub-panel { display: none; }
+  .section-panel.active, .sub-panel.active { display: block; }
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--navy-800);
+    margin: 6px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--sky-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .section-ref {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--sky-600);
+    background: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--sky-200);
+  }
+  .sub-head {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--navy-800);
+    margin: 18px 0 10px;
+    padding: 7px 14px;
+    background: rgba(255,255,255,0.8);
+    border-left: 4px solid var(--sky-600);
+    border-radius: 8px;
+  }
+  .qa-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-left: 5px solid var(--sky-600);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .qa-card.itil { border-left-color: #7c3aed; }
+  .qa-card.macos { border-left-color: #0d9488; }
+  .qa-card.avd { border-left-color: #ea580c; }
+  .q-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .q-num {
+    background: var(--sky-100);
+    color: var(--navy-800);
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .itil .q-num { background: #ede9fe; color: #5b21b6; }
+  .macos .q-num { background: #ccfbf1; color: #115e59; }
+  .avd .q-num { background: #ffedd5; color: #9a3412; }
+  .q-title { font-size: 1.01rem; font-weight: 700; color: var(--navy-900); }
+  .a-body { font-size: 0.94rem; color: var(--slate-700); }
+  .a-body p { margin-bottom: 8px; }
+  .a-body p:last-child { margin-bottom: 0; }
+  .a-body ul, .a-body ol { margin: 6px 0 8px 20px; }
+  .a-body li { margin-bottom: 4px; }
+  code {
+    font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+    background: #f1f5f9;
+    color: #0f3d6e;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.86em;
+    border: 1px solid #cbd5e1;
+  }
+  .hl-blue { background: #e0f2fe; color: #0c4a6e; font-weight: 600; padding: 1px 5px; border-radius: 4px; }
+  .hl-green { background: var(--emerald-bg); color: var(--emerald-text); font-weight: 600; padding: 1px 5px; border-radius: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 0.88rem; background: #fff; border: 1px solid var(--sky-200); border-radius: 8px; overflow: hidden; }
+  th { background: var(--navy-700); color: #fff; text-align: left; padding: 9px 12px; }
+  td { padding: 8px 12px; border-top: 1px solid #e2e8f0; color: var(--slate-700); vertical-align: top; }
+  .no-results { display: none; text-align: center; padding: 30px; background: var(--glass-bg); border: 1px dashed var(--sky-500); border-radius: 12px; font-weight: 600; color: var(--slate-600); }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .controls-bar, .sub-tabs { display: none; }
+    .section-panel, .sub-panel { display: block !important; }
+    .qa-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="hero-badge">IT Support &amp; Service Management Study Hub</div>
+    <h1>ITIL &amp; Desktop Support Q&amp;A (L1 / L2 / L3, Apple &amp; Mac, AVD)</h1>
+    <p>Complete offline-friendly study notebook with dedicated <strong>ITIL</strong> tab and <strong>Desktop</strong> sub-tabs for Intro/HR, L1, L2, L3, Apple &amp; Mac, and AVD/VDI.</p>
+    <div class="stats-row">
+      <div class="stat-pill">ITIL: 8 Q&amp;As</div>
+      <div class="stat-pill">Intro/HR: 4</div>
+      <div class="stat-pill">L1: 50 | L2: 50 | L3: 50</div>
+      <div class="stat-pill">Apple &amp; Mac: 50</div>
+      <div class="stat-pill">AVD / VDI: 30</div>
+    </div>
+  </header>
+
+  <nav class="controls-bar">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('all', this)">All Tabs</button>
+      <button class="tab-btn" onclick="switchTab('itil', this)">ITIL (8)</button>
+      <button class="tab-btn" onclick="switchTab('desktop', this)">Desktop (L1/L2/L3/Mac/AVD)</button>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search questions, commands, ITIL..." oninput="filterCards()">
+    </div>
+  </nav>
+
+  <div id="noResults" class="no-results">No matching questions found. Try another keyword.</div>
+
+  <section id="sec-itil" class="section-panel active">
+    <div class="section-title">
+      <span>ITIL: Service Management Interview Q&amp;A (Q1–Q8)</span>
+      <span class="section-ref">Core ITSM Framework</span>
+    </div>
+
+    <div class="qa-card itil">
+      <div class="q-header"><span class="q-num">Que. 01</span><div class="q-title">What is Incident Management, Change Management, and Problem Management?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Incident Management:</strong> Restores normal service operation as quickly as possible to minimize business impact and downtime (focuses on speed and workarounds).</li>
+          <li><strong>Problem Management:</strong> Identifies the root cause of recurring or major incidents to prevent them from happening again (focuses on permanent fixes and RCA).</li>
+          <li><strong>Change Management (Change Enablement):</strong> Assesses risks, approves, and schedules system changes to ensure smooth deployment without causing new disruptions.</li>
+        </ul>
+        <p><span class="hl-blue">Quick Summary:</span> <em>"Incident Management asks 'How do we fix it now?', Problem Management asks 'Why did it happen?', and Change Management asks 'How do we deploy the fix safely?'"</em></p>
+      </div>
+    </div>
+
+    <div class="qa-card itil">
+      <div class="q-header"><span class="q-num">Que. 02</span><div class="q-title">How do Incident, Problem, and Change Management work together in a real-world scenario?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Incident:</strong> Focuses on restoration &amp; speed (workarounds, triage, MTTR).</li>
+          <li><strong>Problem:</strong> Focuses on root cause &amp; prevention (RCA, known errors, stability).</li>
+          <li><strong>Change:</strong> Focuses on risk &amp; enablement (approvals, rollbacks, non-disruptive deployment).</li>
+        </ul>
+        <p><strong>3-Step Loop Example:</strong> <em>"If a critical server crashes, <strong>Incident Management</strong> immediately applies a reboot to get users back online. <strong>Problem Management</strong> then investigates the memory leak to find the root cause and develop a permanent patch. Finally, <strong>Change Management</strong> assesses the risks and schedules that patch for deployment during a planned maintenance window."</em></p>
+      </div>
+    </div>
+
+    <div class="qa-card itil">
+      <div class="q-header"><span class="q-num">Que. 03</span><div class="q-title">What is ITIL?</div></div>
+      <div class="a-body">
+        <p><strong>ITIL (Information Technology Infrastructure Library)</strong> is the globally recognized framework of best practices for IT Service Management (ITSM). It standardizes how IT services are planned, designed, delivered, and supported across their entire lifecycle.</p>
+        <p><span class="hl-green">Punchy Takeaway:</span> <em>"ITIL aligns IT services with business outcomes, ensuring IT acts as a strategic business partner rather than just a cost center or technical utility."</em></p>
+      </div>
+    </div>
+
+    <div class="qa-card itil">
+      <div class="q-header"><span class="q-num">Que. 04</span><div class="q-title">Why is ITIL Required?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Business-IT Alignment:</strong> Focuses IT deliverables on customer value and core business goals.</li>
+          <li><strong>Service Quality &amp; Consistency:</strong> Standardizes incident, problem, and change workflows to reduce downtime and accelerate Mean Time to Recovery (MTTR).</li>
+          <li><strong>Cost &amp; Resource Optimization:</strong> Improves resource utilization, controls operational overhead, and eliminates redundant IT assets.</li>
+          <li><strong>Risk &amp; Governance Control:</strong> Minimizes operational risk when rolling out new technology through structured change enablement.</li>
+        </ul>
+        <p><span class="hl-green">Punchy Takeaway:</span> <em>"ITIL gives organizations a predictable, scalable operating model that delivers high-quality services while managing risk and operational cost."</em></p>
+      </div>
+    </div>
+
+    <div class="qa-card itil">
+      <div class="q-header"><span class="q-num">Que. 05</span><div class="q-title">ITIL v3 vs. ITIL 4 vs. ITIL Version 5</div></div>
+      <div class="a-body">
+        <table>
+          <thead>
+            <tr><th>Dimension</th><th>ITIL v3 (2007, updated 2011)</th><th>ITIL 4 (2019 – Present)</th><th>ITIL Version 5</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Architecture / Focus</strong></td><td>Service Lifecycle Model (Linear, 5 stages: Strategy, Design, Transition, Operation, CSI)</td><td>Service Value System (SVS) &amp; Service Value Chain</td><td>Does Not Exist</td></tr>
+            <tr><td><strong>Key Characteristics</strong></td><td>&bull; Defines 26 Processes.<br>&bull; Linear, sequential, often siloed.<br>&bull; Harder to adapt to high-velocity delivery.</td><td>&bull; Evolves processes into 34 Practices.<br>&bull; Value co-creation &amp; 4 Dimensions.<br>&bull; Integrates with Agile, DevOps, Lean, Cloud.</td><td>&bull; AXELOS / PeopleCert have not released an ITIL 5.<br>&bull; Evolved to ITIL 4 for the Fourth Industrial Revolution.<br>&bull; AIOps, GenAI &amp; automation are added via ITIL 4 extension modules.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="qa-card itil">
+      <div class="q-header"><span class="q-num">Que. 06</span><div class="q-title">Which Certification is Better: ITIL Foundation v3 or ITIL 4?</div></div>
+      <div class="a-body">
+        <p><strong>The Verdict:</strong> <span class="hl-green">ITIL 4 Foundation</span> is the only practical and recognized choice.</p>
+        <ol>
+          <li><strong>Commercial Status:</strong> ITIL v3 was officially retired by AXELOS/PeopleCert in 2021–2022. You can no longer take accredited ITIL v3 exams.</li>
+          <li><strong>Market Expectation:</strong> Hiring managers look for ITIL 4 because it demonstrates familiarity with the Service Value Chain, iterative delivery, and agile service governance.</li>
+          <li><strong>Career Pathway:</strong> All advanced designations (ITIL Managing Professional, ITIL Strategic Leader, Practice Manager) require ITIL 4 Foundation as a mandatory prerequisite.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="qa-card itil">
+      <div class="q-header"><span class="q-num">Que. 07</span><div class="q-title">Is ITIL v3 Still Relevant Compared to ITIL 4?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Operationally (The Principles):</strong> Yes, the underlying mechanics remain relevant. Core workflows like Incident triage, Root Cause Analysis (RCA) in Problem Management, and Configuration Management (CMDB) originated or matured in v3 and are still heavily used in production today.</li>
+          <li><strong>Architecturally (The Strategy):</strong> No, it is superseded. Modern enterprise environments rely on CI/CD, multi-cloud infrastructure, and rapid changes. ITIL 4’s adaptive practices and Change Enablement are required for hybrid environments.</li>
+        </ul>
+        <p><span class="hl-blue">Punchy Takeaway:</span> <em>"ITIL v3 taught the industry how to stabilize operational processes, but ITIL 4 is necessary to make those processes fast, flexible, and integrated with modern DevOps and cloud pipelines."</em></p>
+      </div>
+    </div>
+
+    <div class="qa-card itil">
+      <div class="q-header"><span class="q-num">Que. 08</span><div class="q-title">What are the five Service Lifecycle stages to manage IT services effectively in ITIL?</div></div>
+      <div class="a-body">
+        <ol>
+          <li><strong>Service Strategy:</strong> Defines business goals, customer needs, and market requirements to align IT with overall business strategy.</li>
+          <li><strong>Service Design:</strong> Designs new or changed services, architectures, processes, and policies to meet business requirements.</li>
+          <li><strong>Service Transition:</strong> Builds, tests, and safely deploys new or modified services into the live production environment.</li>
+          <li><strong>Service Operation:</strong> Delivers and manages live services day-to-day while ensuring stability, availability, and fast incident recovery.</li>
+          <li><strong>Continual Service Improvement (CSI):</strong> Constantly analyzes service performance to identify and implement incremental quality and efficiency enhancements.</li>
+        </ol>
+        <p><span class="hl-green">One-line Summary:</span> <em>"Strategy defines the vision, Design architectures the solution, Transition safely deploys it, Operation runs it daily, and CSI continuously improves it."</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-desktop" class="section-panel active">
+    <div class="section-title">
+      <span>Desktop Support Hub: L1, L2, L3, Apple &amp; Mac, and AVD/VDI</span>
+      <span class="section-ref">234 Interview Q&amp;As</span>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-tab-btn active" onclick="switchSubTab('intro', this)">Intro / HR (4)</button>
+      <button class="sub-tab-btn" onclick="switchSubTab('l1', this)">L1 (50)</button>
+      <button class="sub-tab-btn" onclick="switchSubTab('l2', this)">L2 (50)</button>
+      <button class="sub-tab-btn" onclick="switchSubTab('l3', this)">L3 (50)</button>
+      <button class="sub-tab-btn" onclick="switchSubTab('applemac', this)">Apple &amp; Mac (50)</button>
+      <button class="sub-tab-btn" onclick="switchSubTab('avd', this)">AVD / VDI (30)</button>
+    </div>
+
+    <div id="sub-intro" class="sub-panel active">
+      <div class="sub-head">Career Story &amp; HR Pitch</div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">HR-1</span><div class="q-title">What have you done so far?</div></div>
+        <div class="a-body"><p>I started in desktop support handling incidents, assets, and SLA compliance. I also supported IT operations lead tasks. For the past three years, I worked as Training Support Coordinator Lead managing LMS operations and automating processes with Power Apps and Power Automate. Currently, I'm strengthening my skills in Intune and Entra ID, aiming for a modern workplace support role.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">HR-2</span><div class="q-title">You transitioned from desktop support to training support. What motivated that career move, and why do you now want to return to a modern workplace role?</div></div>
+        <div class="a-body"><p>My move into training support was a growth opportunity. I gained stakeholder management and process automation skills. But my core background is IT support. Now I'm intentionally strengthening my skills in Intune and Entra ID to return to a modern workplace role. My desktop support experience gives me a strong technical foundation, and my training support experience adds stakeholder and process strengths, helping me contribute more broadly.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">HR-3</span><div class="q-title">Tell me about yourself (Elevator Pitch)</div></div>
+        <div class="a-body"><p>I'm Rakesh Sahu, an IT support and operations professional with 10 years of enterprise IT experience. My core expertise is in desktop support and IT service operations, including incident management, troubleshooting, Active Directory, asset lifecycle management, software deployment, and SLA compliance. Over the years, I've worked through different operational roles—7 years focused on desktop support and 3 years as a training support coordinator lead, where I managed LMS operations and improved processes with Power Apps and Power Automate. Throughout my career, I've focused on maintaining service quality, minimizing business disruption, and supporting global end users across multiple regions while continuously adapting to new business needs. Now, I'm strengthening my skills in Microsoft Intune, Entra ID, and Microsoft 365 to grow in the modern workplace domain. I'm also exploring how AI and automation can make IT operations better.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">HR-4</span><div class="q-title">Why should we hire you for this Modern Workplace Support Engineer position?</div></div>
+        <div class="a-body"><p>You should hire me because I bring 7 years of hands-on desktop support experience, strong incident management, and asset lifecycle skills. Add to that 3 years leading training support operations, where I worked with stakeholders and automated processes using Power Apps and Power Automate. I'm now deepening my expertise in Intune and Entra ID to contribute effectively in a modern workplace role.</p></div>
+      </div>
+    </div>
+
+    <div id="sub-l1" class="sub-panel">
+      <div class="sub-head">Level 1 (L1) Support: End-User Support, Basic Hardware &amp; OS (1–50)</div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-1</span><div class="q-title">How do you check the current version of Windows installed on a PC?</div></div>
+        <div class="a-body"><p>Press <code>Win + R</code>, type <code>winver</code>, and press Enter to see the exact OS build and version.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-2</span><div class="q-title">What is a VPN?</div></div>
+        <div class="a-body"><p>A Virtual Private Network creates an encrypted tunnel over the internet to securely connect a remote user to the corporate network.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-3</span><div class="q-title">What does clearing browser cache do?</div></div>
+        <div class="a-body"><p>It deletes locally stored website data, images, and scripts, which often resolves display or login issues on web applications. (<code>Ctrl + Shift + Delete</code> on Windows / <code>Cmd + Shift + Delete</code> on Mac.)</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-4</span><div class="q-title">A user’s monitor says "No Signal". What is the first check?</div></div>
+        <div class="a-body"><p>Ensure the monitor is powered on, the display cable is securely seated on both ends, and the correct input source is selected.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-5</span><div class="q-title">How do you boot a Windows PC to Advanced Startup Options?</div></div>
+        <div class="a-body"><p>Hold the <code>Shift</code> key while clicking "Restart" from the Windows Start menu power options. From this menu you can boot into Safe Mode, open Command Prompt, run System Restore, uninstall updates, or access UEFI/BIOS.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-6</span><div class="q-title">What is the shortcut to lock a Windows computer?</div></div>
+        <div class="a-body"><p>Press <code>Windows Key + L</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-7</span><div class="q-title">How do you quickly open the System Properties window?</div></div>
+        <div class="a-body"><p>Press <code>Windows Key + Pause/Break</code> (or <code>Win + X</code> then System).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-8</span><div class="q-title">What does "run as administrator" mean?</div></div>
+        <div class="a-body"><p>It elevates the application's execution privileges to allow it to make system-level changes that a standard user account cannot.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-9</span><div class="q-title">A user cannot print to a network printer. What is the easiest local fix?</div></div>
+        <div class="a-body"><p>Restart the local Print Spooler service via <code>services.msc</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-10</span><div class="q-title">What is phishing?</div></div>
+        <div class="a-body"><p>A social engineering attack where malicious emails trick users into revealing credentials or clicking malicious links.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-11</span><div class="q-title">How do you find a computer's hostname?</div></div>
+        <div class="a-body"><p>Open Command Prompt and type <code>hostname</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-12</span><div class="q-title">What is the default port for HTTPS?</div></div>
+        <div class="a-body"><p>Port <code>443</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-13</span><div class="q-title">What is the default port for HTTP?</div></div>
+        <div class="a-body"><p>Port <code>80</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-14</span><div class="q-title">What is a PST file in Outlook?</div></div>
+        <div class="a-body"><p>A Personal Storage Table file used to store email, calendar, and contacts locally on a user's hard drive.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-15</span><div class="q-title">How do you recreate an Outlook profile?</div></div>
+        <div class="a-body"><p>Open Control Panel, search for "Mail", click "Show Profiles", add a new profile, and set it as the default.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-16</span><div class="q-title">What does an IP address starting with 169.254.x.x indicate?</div></div>
+        <div class="a-body"><p>It is an APIPA (Automatic Private IP Addressing) address, meaning the computer cannot reach or receive an address from the DHCP server.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-17</span><div class="q-title">How do you quickly access the Device Manager?</div></div>
+        <div class="a-body"><p>Right-click the Start button and select Device Manager (or run <code>devmgmt.msc</code>).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-18</span><div class="q-title">What is the purpose of the Windows Registry?</div></div>
+        <div class="a-body"><p>It is a hierarchical database that stores low-level settings for the operating system and applications.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-19</span><div class="q-title">A user deleted a file from a shared network drive. Is it in their Recycle Bin?</div></div>
+        <div class="a-body"><p>No, network deletions bypass the local Recycle Bin and must be restored from server shadow copies or backups.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-20</span><div class="q-title">What does USB stand for?</div></div>
+        <div class="a-body"><p>Universal Serial Bus.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-21</span><div class="q-title">How do you check disk space in Windows using the command line?</div></div>
+        <div class="a-body"><p>Run <code>wmic logicaldisk get size,freespace,caption</code> in Command Prompt.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-22</span><div class="q-title">What is an SSD, and why is it better than an HDD?</div></div>
+        <div class="a-body"><p>A Solid State Drive uses flash memory with no moving parts, making it significantly faster and more durable than a mechanical Hard Disk Drive.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-23</span><div class="q-title">What is the shortcut to open File Explorer?</div></div>
+        <div class="a-body"><p><code>Windows Key + E</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-24</span><div class="q-title">How do you reset a forgotten local Windows password without third-party tools?</div></div>
+        <div class="a-body"><p>Use Windows installation media to boot to Command Prompt, replace <code>utilman.exe</code> with <code>cmd.exe</code>, and use <code>net user</code> to reset it at the login screen.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-25</span><div class="q-title">What is two-factor authentication (2FA)?</div></div>
+        <div class="a-body"><p>A security process requiring two different forms of identification (e.g., a password and a mobile app code) to access an account.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-26</span><div class="q-title">How do you show hidden files in Windows?</div></div>
+        <div class="a-body"><p>In File Explorer, click the "View" tab and check the "Hidden items" box.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-27</span><div class="q-title">A laptop is plugged in but not charging. What is a common physical cause?</div></div>
+        <div class="a-body"><p>A damaged charging port, a faulty AC adapter, or a degraded battery that has reached its lifecycle end.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-28</span><div class="q-title">What is the difference between CC and BCC in an email?</div></div>
+        <div class="a-body"><p>CC (Carbon Copy) is visible to all recipients, while BCC (Blind Carbon Copy) hides the recipient's email address from others.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-29</span><div class="q-title">How do you manually update Windows Defender definitions?</div></div>
+        <div class="a-body"><p>Open Windows Security, navigate to Virus &amp; Threat Protection, and click "Check for updates."</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-30</span><div class="q-title">What is a UPS?</div></div>
+        <div class="a-body"><p>An Uninterruptible Power Supply provides emergency battery backup power during an electrical outage.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-31</span><div class="q-title">How do you clear the print queue manually if it's stuck?</div></div>
+        <div class="a-body"><p>Stop the Print Spooler service, delete files in <code>C:\Windows\System32\spool\PRINTERS</code>, and restart the service.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-32</span><div class="q-title">What command shows active network connections and listening ports?</div></div>
+        <div class="a-body"><p><code>netstat -an</code></p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-33</span><div class="q-title">What is the purpose of the hosts file?</div></div>
+        <div class="a-body"><p>It maps hostnames to IP addresses locally, overriding DNS resolution.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-34</span><div class="q-title">Where is the hosts file located in Windows?</div></div>
+        <div class="a-body"><p><code>C:\Windows\System32\drivers\etc\hosts</code></p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-35</span><div class="q-title">A user's keyboard is typing numbers instead of letters (e.g., J=1, K=2). What is wrong?</div></div>
+        <div class="a-body"><p>NumLock is turned on for a laptop keyboard that shares number pad functions with letter keys.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-36</span><div class="q-title">How do you connect a Bluetooth mouse?</div></div>
+        <div class="a-body"><p>Put the mouse in pairing mode, go to Windows Settings &gt; Devices &gt; Bluetooth, and click "Add Bluetooth or other device."</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-37</span><div class="q-title">What does the <code>nslookup</code> command do?</div></div>
+        <div class="a-body"><p>It queries DNS servers to find the IP address associated with a domain name or vice versa.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-38</span><div class="q-title">A user is getting a "NTLDR is missing" or "Bootmgr is missing" error. What does this mean?</div></div>
+        <div class="a-body"><p>The system cannot find the bootloader files, usually due to a corrupted boot sector, failing drive, or incorrect boot order in BIOS.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-39</span><div class="q-title">How do you join a computer to a Wi-Fi network via command line?</div></div>
+        <div class="a-body"><p>Use <code>netsh wlan connect name="ProfileName"</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-40</span><div class="q-title">What is a KVM switch?</div></div>
+        <div class="a-body"><p>A hardware device that allows you to control multiple computers using a single Keyboard, Video monitor, and Mouse.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-41</span><div class="q-title">Why would you clear the temporary files in Windows?</div></div>
+        <div class="a-body"><p>To free up disk space and resolve issues with software installations or application glitches by deleting <code>%temp%</code> contents.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-42</span><div class="q-title">How do you find the MAC address of a device without using the command line?</div></div>
+        <div class="a-body"><p>Go to Settings &gt; Network &amp; Internet, select the active connection (Wi-Fi or Ethernet), and look for the "Physical address" under properties.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-43</span><div class="q-title">A user states their PC is extremely slow. What is the first tool you open?</div></div>
+        <div class="a-body"><p>Task Manager, to check for high CPU, Memory, or Disk utilization.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-44</span><div class="q-title">What does formatting a drive do?</div></div>
+        <div class="a-body"><p>It prepares the storage medium for reading and writing by creating a new file system, erasing all previous data pointers.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-45</span><div class="q-title">How do you stop a program from running at startup?</div></div>
+        <div class="a-body"><p>Open Task Manager, go to the Startup tab, right-click the application, and select Disable.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-46</span><div class="q-title">What is the difference between a switch and a router?</div></div>
+        <div class="a-body"><p>A switch connects devices within a single local network, while a router connects different networks (like a local network to the internet).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-47</span><div class="q-title">What is single sign-on (SSO)?</div></div>
+        <div class="a-body"><p>An authentication method that allows users to log in with one set of credentials to access multiple independent software systems.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-48</span><div class="q-title">How do you reset Edge/browser settings to default?</div></div>
+        <div class="a-body"><p>Go to Settings &gt; Reset Settings, and select "Restore settings to their default values."</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-49</span><div class="q-title">What is a MAC address?</div></div>
+        <div class="a-body"><p>A Media Access Control address is a unique, hardcoded 48-bit physical identifier assigned to a network interface controller.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L1-50</span><div class="q-title">What is the shortcut to open the Run dialog box?</div></div>
+        <div class="a-body"><p><code>Windows Key + R</code>.</p></div>
+      </div>
+    </div>
+
+    <div id="sub-l2" class="sub-panel">
+      <div class="sub-head">Level 2 (L2) Support: Systems Administration, Networking &amp; Domain Services (1–50)</div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-1</span><div class="q-title">What is the purpose of DNS?</div></div>
+        <div class="a-body"><p>The Domain Name System translates human-readable domain names (like google.com) into IP addresses that computers use to route traffic.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-2</span><div class="q-title">What is a GPO (Group Policy Object)?</div></div>
+        <div class="a-body"><p>A collection of settings configured in Active Directory that defines what a system will look like and how it will behave for a defined group of users or computers.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-3</span><div class="q-title">How do you force Active Directory replication manually?</div></div>
+        <div class="a-body"><p>Open Active Directory Sites and Services, expand the sites, right-click the NTDS Settings connection object, and select "Replicate Now" (or use <code>repadmin /syncall</code> in CMD).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-4</span><div class="q-title">What is the difference between a Security Group and a Distribution Group in AD?</div></div>
+        <div class="a-body"><p>Security groups assign file and resource permissions, whereas Distribution groups are only used for email distribution lists.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-5</span><div class="q-title">How do you reset the TCP/IP stack in Windows?</div></div>
+        <div class="a-body"><p>Run <code>netsh int ip reset</code> in an elevated command prompt.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-6</span><div class="q-title">What is the difference between NTFS and FAT32?</div></div>
+        <div class="a-body"><p>NTFS supports file-level security permissions, larger file sizes (over 4GB), and journaling, which FAT32 does not.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-7</span><div class="q-title">What is a VLAN?</div></div>
+        <div class="a-body"><p>A Virtual Local Area Network logically segments a physical network into multiple isolated broadcast domains at the switch level.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-8</span><div class="q-title">What does <code>chkdsk /f /r</code> do?</div></div>
+        <div class="a-body"><p>It scans the file system for errors, fixes logical file system corruption (<code>/f</code>), and recovers readable information from bad physical disk sectors (<code>/r</code>).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-9</span><div class="q-title">How do you track who locked out an AD user account?</div></div>
+        <div class="a-body"><p>Check the Security event logs on the Primary Domain Controller emulator for <strong>Event ID 4740</strong>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-10</span><div class="q-title">What is an FSMO role?</div></div>
+        <div class="a-body"><p>Flexible Single Master Operations are five specialized Active Directory roles assigned to Domain Controllers to prevent conflicts in directory updates.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-11</span><div class="q-title">Name the five FSMO roles.</div></div>
+        <div class="a-body"><p>Schema Master, Domain Naming Master, RID Master, PDC Emulator, and Infrastructure Master.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-12</span><div class="q-title">What is SCCM (MECM) primarily used for?</div></div>
+        <div class="a-body"><p>Microsoft Endpoint Configuration Manager is used for large-scale software deployment, patch management, OS deployment (OSD), and hardware/software inventory.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-13</span><div class="q-title">How do you trigger an SCCM hardware inventory cycle manually on a client?</div></div>
+        <div class="a-body"><p>Open the Configuration Manager applet in Control Panel, go to the Actions tab, select "Hardware Inventory Cycle," and click Run Now.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-14</span><div class="q-title">What is a Hypervisor?</div></div>
+        <div class="a-body"><p>Software (like Hyper-V or VMware ESXi) that creates and runs virtual machines by abstracting and distributing physical hardware resources.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-15</span><div class="q-title">What is the difference between Type 1 and Type 2 hypervisors?</div></div>
+        <div class="a-body"><p>Type 1 runs directly on bare-metal hardware (ESXi), while Type 2 runs as an application on top of a host operating system (VirtualBox).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-16</span><div class="q-title">How do you view applied Group Policies on a computer?</div></div>
+        <div class="a-body"><p>Run <code>rsop.msc</code> for a GUI representation or <code>gpresult /h report.html</code> to generate a detailed HTML report.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-17</span><div class="q-title">What port does RDP (Remote Desktop Protocol) use by default?</div></div>
+        <div class="a-body"><p>Port <code>3389</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-18</span><div class="q-title">What port does LDAP use?</div></div>
+        <div class="a-body"><p>Port <code>389</code> for unencrypted, and Port <code>636</code> for LDAPS (Secure).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-19</span><div class="q-title">What is a subnet mask used for?</div></div>
+        <div class="a-body"><p>It distinguishes which portion of an IP address represents the network ID and which portion represents the host ID.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-20</span><div class="q-title">How do you recover a deleted Active Directory object?</div></div>
+        <div class="a-body"><p>Use the Active Directory Administrative Center to restore it from the AD Recycle Bin (if enabled).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-21</span><div class="q-title">What is the difference between an Incremental and a Differential backup?</div></div>
+        <div class="a-body"><p>Incremental backs up data changed since the last backup of any kind, while Differential backs up data changed since the last full backup.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-22</span><div class="q-title">What is WMI (Windows Management Instrumentation)?</div></div>
+        <div class="a-body"><p>Microsoft's implementation of Web-Based Enterprise Management used for querying system metrics, configuring settings, and automating administrative tasks.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-23</span><div class="q-title">How do you rebuild a corrupted WMI repository?</div></div>
+        <div class="a-body"><p>Run <code>winmgmt /salvagerepository</code> or <code>winmgmt /resetrepository</code> in an elevated command prompt.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-24</span><div class="q-title">What is PowerShell Execution Policy?</div></div>
+        <div class="a-body"><p>A safety feature that controls the conditions under which PowerShell loads configuration files and runs scripts to prevent malicious execution.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-25</span><div class="q-title">How do you bypass PowerShell Execution Policy temporarily to run a script?</div></div>
+        <div class="a-body"><p>Run <code>powershell.exe -ExecutionPolicy Bypass -File .\script.ps1</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-26</span><div class="q-title">What is a proxy server?</div></div>
+        <div class="a-body"><p>An intermediary server that forwards client requests to other servers, often used for content filtering, caching, and masking internal IP addresses.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-27</span><div class="q-title">What is PXE boot?</div></div>
+        <div class="a-body"><p>Preboot Execution Environment allows a computer to boot and load an operating system directly from a network server (like SCCM/WDS) rather than a local drive.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-28</span><div class="q-title">How do you clear the DNS cache on a Windows DNS Server?</div></div>
+        <div class="a-body"><p>Open the DNS Manager console, right-click the server name, and select "Clear Cache," or run <code>Clear-DnsServerCache</code> in PowerShell.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-29</span><div class="q-title">What is port forwarding?</div></div>
+        <div class="a-body"><p>Configuring a router to direct inbound internet traffic on a specific port to a specific internal IP address on the local network.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-30</span><div class="q-title">What is an SSL/TLS certificate?</div></div>
+        <div class="a-body"><p>A digital certificate that authenticates a website's identity and enables an encrypted connection between a web server and a browser.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-31</span><div class="q-title">How do you check if a specific port is open on a remote server?</div></div>
+        <div class="a-body"><p>Use PowerShell: <code>Test-NetConnection -ComputerName [IP/Hostname] -Port [PortNumber]</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-32</span><div class="q-title">What is the difference between a Forest and a Tree in Active Directory?</div></div>
+        <div class="a-body"><p>A Tree is a collection of domains sharing a contiguous namespace, while a Forest is a collection of Trees sharing a common schema and global catalog.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-33</span><div class="q-title">What is a Default Gateway?</div></div>
+        <div class="a-body"><p>The IP address of the router interface that allows traffic to exit the local subnet and reach external networks or the internet.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-34</span><div class="q-title">How do you migrate a user profile to a new PC using built-in Windows tools?</div></div>
+        <div class="a-body"><p>Use the User State Migration Tool (USMT) to capture (<code>ScanState</code>) and restore (<code>LoadState</code>) user settings and data.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-35</span><div class="q-title">What is the Sysvol folder in AD?</div></div>
+        <div class="a-body"><p>A shared directory on all Domain Controllers that replicates GPOs and logon scripts across the domain.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-36</span><div class="q-title">What happens when a user’s Kerberos ticket expires?</div></div>
+        <div class="a-body"><p>They must re-authenticate with the Key Distribution Center (Domain Controller) to obtain a new Ticket Granting Ticket (TGT).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-37</span><div class="q-title">How do you forcefully dismount a stuck ISO file in Windows?</div></div>
+        <div class="a-body"><p>Run <code>Dismount-DiskImage -ImagePath "C:\path\to\file.iso"</code> in PowerShell.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-38</span><div class="q-title">What is the Windows Registry Hive where system-wide software settings are stored?</div></div>
+        <div class="a-body"><p><code>HKEY_LOCAL_MACHINE (HKLM)</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-39</span><div class="q-title">How do you find which process is locking a file in Windows?</div></div>
+        <div class="a-body"><p>Use Resource Monitor (<code>resmon.exe</code>), go to the CPU tab, and search for the file name under "Associated Handles".</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-40</span><div class="q-title">What is a loopback address?</div></div>
+        <div class="a-body"><p>The IP address <code>127.0.0.1</code>, used to route traffic back to the same machine for network stack testing.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-41</span><div class="q-title">What is Wake-on-LAN (WoL)?</div></div>
+        <div class="a-body"><p>A network standard that allows a computer to be turned on or awakened from sleep by a network message called a "magic packet."</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-42</span><div class="q-title">How do you fix a corrupted OST file in Outlook?</div></div>
+        <div class="a-body"><p>Close Outlook, delete or rename the <code>.ost</code> file in <code>%localappdata%\Microsoft\Outlook</code>, and restart Outlook to force it to rebuild from the Exchange server.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-43</span><div class="q-title">What is Shadow Copy (VSS)?</div></div>
+        <div class="a-body"><p>A Windows technology that captures manual or automatic backup copies (snapshots) of computer files or volumes while they are in use.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-44</span><div class="q-title">What command is used to manage local user accounts from the command line?</div></div>
+        <div class="a-body"><p><code>net user</code> (e.g., <code>net user username password /add</code>).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-45</span><div class="q-title">What is an MX record in DNS?</div></div>
+        <div class="a-body"><p>A Mail Exchanger record specifies the mail server responsible for accepting email messages on behalf of a domain.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-46</span><div class="q-title">How do you check system uptime in Windows?</div></div>
+        <div class="a-body"><p>Open Task Manager, go to the Performance tab, and look at the "Up time" value under the CPU section.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-47</span><div class="q-title">What is DFS (Distributed File System)?</div></div>
+        <div class="a-body"><p>A Windows Server role that groups shared folders located on different servers into one or more logically structured namespaces.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-48</span><div class="q-title">How do you edit the local Group Policy?</div></div>
+        <div class="a-body"><p>Run <code>gpedit.msc</code> to open the Local Group Policy Editor.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-49</span><div class="q-title">What is a rogue DHCP server?</div></div>
+        <div class="a-body"><p>An unauthorized DHCP server on a network that distributes incorrect IP addresses, causing network conflicts and routing failures.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L2-50</span><div class="q-title">How do you block a specific IP address in Windows Firewall?</div></div>
+        <div class="a-body"><p>Open Windows Defender Firewall with Advanced Security, create a new Inbound Rule, select Custom, specify the remote IP, and select "Block the connection."</p></div>
+      </div>
+    </div>
+
+    <div id="sub-l3" class="sub-panel">
+      <div class="sub-head">Level 3 (L3) Support: Architecture, Automation, Cloud Identity &amp; Escalations (1–50)</div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-1</span><div class="q-title">What is Azure AD Connect (now Entra Connect)?</div></div>
+        <div class="a-body"><p>A sync engine that replicates on-premises Active Directory users, groups, and password hashes to Microsoft Entra ID for hybrid identity management.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-2</span><div class="q-title">How do you troubleshoot an Autopilot deployment that fails at the ESP (Enrollment Status Page)?</div></div>
+        <div class="a-body"><p>Press <code>Shift + F10</code> to open CMD, navigate to <code>C:\ProgramData\Microsoft\IntuneManagementExtension\Logs</code>, and analyze the logs for application timeouts or policy conflicts. Identify the failing phase, check profile assignments, collect logs with <code>mdmdiagnosticstool</code>, fix the conflict, and retry.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-3</span><div class="q-title">What is a Conditional Access Policy in Entra ID?</div></div>
+        <div class="a-body"><p>An if-then framework that enforces organizational security controls (like requiring MFA or a compliant device) before granting access to cloud resources.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-4</span><div class="q-title">How do you gather Windows Autopilot diagnostic logs locally?</div></div>
+        <div class="a-body"><p>Run <code>mdmdiagnosticstool.exe -area Autopilot -cab c:\autopilot.cab</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-5</span><div class="q-title">What is an Intune Compliance Policy?</div></div>
+        <div class="a-body"><p>A set of rules defining baseline requirements (like minimum OS version or active BitLocker) a device must meet to be marked as compliant and access corporate data.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-6</span><div class="q-title">How do you completely remove a stale machine from a Hybrid Entra environment?</div></div>
+        <div class="a-body"><p>Delete the object from on-premises AD, force Entra Connect sync, delete the device record in Intune, and delete the Autopilot hash from the Endpoint Manager portal.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-7</span><div class="q-title">What is the difference between SAML and OAuth 2.0?</div></div>
+        <div class="a-body"><p>SAML is an XML-based framework primarily used for enterprise Single Sign-On (authentication), while OAuth 2.0 is a token-based framework used for delegated authorization.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-8</span><div class="q-title">How do you execute a PowerShell script against multiple remote computers simultaneously?</div></div>
+        <div class="a-body"><p>Use <code>Invoke-Command -ComputerName PC1, PC2 -ScriptBlock { &lt;commands&gt; }</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-9</span><div class="q-title">What is a Windows Autopilot Hardware Hash? (Plus Manual Fallback)</div></div>
+        <div class="a-body"><p>A unique hardware identifier containing details like manufacturer, model, and SMBIOS UUID, required to register a device to an organization's Autopilot tenant. Manual fallback: run <code>Get-WindowsAutopilotInfo.ps1 -OutputFile C:\hwid.csv</code>, copy to USB, and import in Intune under <em>Devices &gt; Enrollment &gt; Windows Autopilot devices</em>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-10</span><div class="q-title">How do you deploy a custom registry key via Intune?</div></div>
+        <div class="a-body"><p>Wrap a PowerShell script containing the registry modifications into an <code>.intunewin</code> file or deploy it via Intune Proactive Remediations.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-11</span><div class="q-title">What is LAPS (Local Administrator Password Solution)?</div></div>
+        <div class="a-body"><p>A Microsoft feature that manages, randomizes, and securely stores unique local administrator passwords for domain-joined or Entra-joined computers.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-12</span><div class="q-title">How do you troubleshoot an IPsec VPN tunnel failure?</div></div>
+        <div class="a-body"><p>Verify Phase 1 (IKE proposals, pre-shared keys) and Phase 2 (ESP/AH transform sets, proxy IDs/subnets) configurations on both endpoint firewalls.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-13</span><div class="q-title">What is the difference between an Intune App Protection Policy (MAM) and Mobile Device Management (MDM)?</div></div>
+        <div class="a-body"><p>MAM controls and secures corporate data within specific apps regardless of device enrollment, while MDM manages and secures the entire physical device.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-14</span><div class="q-title">How do you analyze a memory dump file (.dmp) for kernel-level crashes?</div></div>
+        <div class="a-body"><p>Load the dump file into the Windows Debugger (WinDbg), set the symbol path, and run <code>!analyze -v</code> to pinpoint the faulting driver.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-15</span><div class="q-title">What is the purpose of Microsoft Defender for Endpoint?</div></div>
+        <div class="a-body"><p>It is an enterprise Endpoint Detection and Response (EDR) platform designed to prevent, detect, investigate, and respond to advanced threats.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-16</span><div class="q-title">How do you sync on-premises AD with Entra ID manually via PowerShell?</div></div>
+        <div class="a-body"><p>Open PowerShell on the AD Connect server and run <code>Start-ADSyncSyncCycle -PolicyType Delta</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-17</span><div class="q-title">What is an SPN (Service Principal Name)?</div></div>
+        <div class="a-body"><p>A unique identifier for a service instance, used by Kerberos authentication to associate a service instance with a domain service account.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-18</span><div class="q-title">How do you bypass a malfunctioning proxy server at the system level via CMD?</div></div>
+        <div class="a-body"><p>Run <code>netsh winhttp reset proxy</code> to clear the system-wide proxy configuration.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-19</span><div class="q-title">What is the purpose of a PKI (Public Key Infrastructure)?</div></div>
+        <div class="a-body"><p>It is a framework of policies, servers, and software that manages the creation, distribution, and revocation of digital certificates for secure communication.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-20</span><div class="q-title">How do you package an .exe file for Intune deployment?</div></div>
+        <div class="a-body"><p>Use the Microsoft Win32 Content Prep Tool (<code>IntuneWinAppUtil.exe</code>) to convert the <code>.exe</code> and its dependencies into an <code>.intunewin</code> package format.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-21</span><div class="q-title">What is an Entra ID App Registration?</div></div>
+        <div class="a-body"><p>The process of establishing a trust relationship between a web application and Microsoft Entra ID to allow secure identity provisioning and API access.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-22</span><div class="q-title">How do you implement Zero Trust architecture at the endpoint level?</div></div>
+        <div class="a-body"><p>Enforce MFA, require device compliance via Intune, deploy EDR tools, remove local admin rights, and apply micro-segmentation for network access.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-23</span><div class="q-title">What is BGP (Border Gateway Protocol)?</div></div>
+        <div class="a-body"><p>The core routing protocol of the internet that makes routing decisions based on paths, network policies, and rule-sets configured by network administrators.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-24</span><div class="q-title">How do you trace a script execution failure in MECM (SCCM)?</div></div>
+        <div class="a-body"><p>Review <code>Scripts.log</code> and <code>execmgr.log</code> on the client to check execution status and exit codes.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-25</span><div class="q-title">What is the difference between Intune dynamic and assigned groups?</div></div>
+        <div class="a-body"><p>Assigned groups require manual addition of members, while dynamic groups automatically populate based on rule queries (e.g., all devices running Windows 11).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-26</span><div class="q-title">How do you detect lateral movement in a compromised Windows domain?</div></div>
+        <div class="a-body"><p>Monitor event logs for Pass-the-Hash attacks (Event ID 4624 Type 3), excessive PsExec usage, and unexpected RDP sessions from non-admin jump boxes.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-27</span><div class="q-title">What is WMI filtering in Group Policy?</div></div>
+        <div class="a-body"><p>A method of dynamically applying GPOs based on specific hardware or OS attributes queried on the target machine (e.g., apply only to Lenovo laptops).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-28</span><div class="q-title">How do you resolve a "Trust relationship" error on an Entra-Joined (not Hybrid) device?</div></div>
+        <div class="a-body"><p>Remove the device from Entra via <em>Settings &gt; Accounts &gt; Access work or school</em>, then re-authenticate and re-enroll it.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-29</span><div class="q-title">What is Pass-the-Hash?</div></div>
+        <div class="a-body"><p>A hacking technique where an attacker captures a hashed password credential and uses it to authenticate and create a new session without needing the plaintext password.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-30</span><div class="q-title">How do you update BIOS/UEFI firmware remotely across 1,000 devices?</div></div>
+        <div class="a-body"><p>Package the OEM’s silent BIOS update utility into an Intune Win32 app or SCCM Task Sequence and deploy it with a forced reboot parameter.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-31</span><div class="q-title">What is the difference between an A record and a CNAME record in DNS?</div></div>
+        <div class="a-body"><p>An A record maps a hostname directly to an IPv4 address, while a CNAME maps a hostname to another hostname (an alias).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-32</span><div class="q-title">How do you identify which Domain Controller a client is currently authenticating against?</div></div>
+        <div class="a-body"><p>Open Command Prompt and run <code>echo %logonserver%</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-33</span><div class="q-title">What is a Windows Management Instrumentation (WMI) leak?</div></div>
+        <div class="a-body"><p>A situation where WMI queries or provider processes consume excessive memory over time without releasing it, eventually crashing the <code>WmiPrvSE.exe</code> process.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-34</span><div class="q-title">How do you configure Windows 11 Kiosk mode via Intune?</div></div>
+        <div class="a-body"><p>Create a Device Configuration profile, select the Kiosk template, assign the specific application (e.g., Edge in full screen), and deploy it to a device group.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-35</span><div class="q-title">What does the <code>Test-NetConnection</code> PowerShell cmdlet do better than ping?</div></div>
+        <div class="a-body"><p>It tests TCP port connectivity, traces network routes, and provides detailed boolean objects for automation, whereas ping only uses ICMP.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-36</span><div class="q-title">How do you revoke an Entra ID user's active sessions immediately?</div></div>
+        <div class="a-body"><p>Navigate to the user in the Entra ID admin center and click "Revoke sessions," or use PowerShell: <code>Revoke-MgUserSignInSession</code>.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-37</span><div class="q-title">What is Microsoft Graph API?</div></div>
+        <div class="a-body"><p>A unified RESTful API endpoint that provides programmable access to data across Microsoft 365, Windows, and Enterprise Mobility + Security services.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-38</span><div class="q-title">How do you handle a scenario where an Autopilot device prompts for a personal Microsoft account instead of a corporate login?</div></div>
+        <div class="a-body"><p>The hardware hash was likely not uploaded to the tenant, or the device was not assigned an Autopilot deployment profile; verify the hash in Intune and trigger a sync.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-39</span><div class="q-title">What is a Root CA vs. a Subordinate CA?</div></div>
+        <div class="a-body"><p>A Root CA is the highly secured, often offline top-level certificate authority, while Subordinate CAs issue the actual day-to-day certificates to end entities.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-40</span><div class="q-title">How do you retrieve deleted emails for a user in Exchange Online after the 14-day retention period?</div></div>
+        <div class="a-body"><p>Perform an eDiscovery search in the Microsoft Purview compliance portal if Litigation Hold or an archiving policy was previously enabled.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-41</span><div class="q-title">What is the Windows Sandbox?</div></div>
+        <div class="a-body"><p>An isolated, temporary, lightweight desktop environment to safely run untrusted software without impacting the host machine.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-42</span><div class="q-title">How do you implement a scripted backup of network switch configurations?</div></div>
+        <div class="a-body"><p>Write a Python or PowerShell script utilizing SSH/Telnet modules (like Netmiko or Posh-SSH) to connect, dump the config, and save it to a secure server.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-43</span><div class="q-title">What is Co-management in Microsoft endpoint management?</div></div>
+        <div class="a-body"><p>The concurrent management of Windows 10/11 devices by both Configuration Manager (on-premises) and Microsoft Intune (cloud) simultaneously.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-44</span><div class="q-title">How do you perform a packet capture in Windows natively without Wireshark?</div></div>
+        <div class="a-body"><p>Run <code>netsh trace start capture=yes</code> in an elevated command prompt to generate an <code>.etl</code> file.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-45</span><div class="q-title">What is an AD Tombstone?</div></div>
+        <div class="a-body"><p>A deleted Active Directory object that has been logically marked for deletion but is retained for a specified period (Tombstone Lifetime) to ensure the deletion replicates across all domain controllers.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-46</span><div class="q-title">How do you fix an Intune device stuck in a "Pending" state for app installation?</div></div>
+        <div class="a-body"><p>Restart the "Microsoft Intune Management Extension" service on the client and force an immediate sync from the Company Portal or Settings menu.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-47</span><div class="q-title">What is OAuth 2.0 Grant Type?</div></div>
+        <div class="a-body"><p>The specific method a client application uses to obtain an access token, such as Authorization Code (for web apps) or Client Credentials (for server-to-server).</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-48</span><div class="q-title">How do you track administrative changes made in Entra ID?</div></div>
+        <div class="a-body"><p>Review the Entra ID Audit Logs, which record user and group management, app registrations, and policy modifications.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-49</span><div class="q-title">What is a Split-Brain DNS configuration?</div></div>
+        <div class="a-body"><p>A setup where two different DNS zones exist for the same domain—one for internal corporate resolution and one for external internet resolution.</p></div>
+      </div>
+      <div class="qa-card desktop">
+        <div class="q-header"><span class="q-num">L3-50</span><div class="q-title">How do you gracefully restart a critical Windows Server without forcibly disconnecting current users?</div></div>
+        <div class="a-body"><p>Use <code>msg *</code> to broadcast an alert to logged-in RDP users, wait for confirmation or a set timer, then execute <code>shutdown /r /t 300 /c "Scheduled maintenance"</code>.</p></div>
+      </div>
+    </div>
+
+    <div id="sub-applemac" class="sub-panel">
+      <div class="sub-head">macOS Level 2 (L2) Support: Administration, Troubleshooting &amp; Hardware (1–25)</div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-1</span><div class="q-title">How do you find the macOS version and build number via Terminal?</div></div>
+        <div class="a-body"><p>Run <code>sw_vers</code> to display the product name, version, and specific build number.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-2</span><div class="q-title">What is the macOS equivalent of Windows Task Manager to force quit apps?</div></div>
+        <div class="a-body"><p>Press <code>Command + Option + Escape</code> to open the Force Quit Applications window.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-3</span><div class="q-title">How do you boot an Apple Silicon (M1/M2/M3) Mac into Recovery Mode?</div></div>
+        <div class="a-body"><p>Shut down the Mac, then press and hold the power button until you see "Loading startup options."</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-4</span><div class="q-title">How do you boot an Intel Mac into Recovery Mode?</div></div>
+        <div class="a-body"><p>Restart the Mac and immediately press and hold <code>Command + R</code> until the Apple logo appears.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-5</span><div class="q-title">What is FileVault?</div></div>
+        <div class="a-body"><p>Apple’s native full-disk encryption feature that secures all data on the startup disk using XTS-AES-128 encryption.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-6</span><div class="q-title">How do you flush the DNS cache in macOS?</div></div>
+        <div class="a-body"><p>Run <code>sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder</code> in Terminal.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-7</span><div class="q-title">How do you find the IP address of the active Wi-Fi adapter via Terminal?</div></div>
+        <div class="a-body"><p>Run <code>ipconfig getifaddr en0</code> (<code>en0</code> is typically the default Wi-Fi interface).</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-8</span><div class="q-title">What is the Keychain in macOS?</div></div>
+        <div class="a-body"><p>The built-in password management system that securely stores passwords, certificates, and private keys.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-9</span><div class="q-title">How do you reveal the hidden User Library (<code>~/Library</code>) folder in Finder?</div></div>
+        <div class="a-body"><p>Hold the <code>Option</code> key while clicking the "Go" menu in the Finder menu bar.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-10</span><div class="q-title">What is APFS?</div></div>
+        <div class="a-body"><p>Apple File System is the default, highly optimized, and flash-friendly file system used in macOS High Sierra and later.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-11</span><div class="q-title">How do you install a <code>.pkg</code> software package silently via Terminal?</div></div>
+        <div class="a-body"><p>Run <code>sudo installer -pkg /path/to/package.pkg -target /</code>.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-12</span><div class="q-title">What is Time Machine?</div></div>
+        <div class="a-body"><p>The native backup utility in macOS that keeps hourly, daily, and weekly snapshots of files to an external or network drive.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-13</span><div class="q-title">How do you reset the NVRAM/PRAM on an Intel Mac?</div></div>
+        <div class="a-body"><p>Restart and immediately hold <code>Option + Command + P + R</code> for about 20 seconds.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-14</span><div class="q-title">What is Rosetta 2?</div></div>
+        <div class="a-body"><p>A background translation layer that allows applications built for older Intel processors to run seamlessly on newer Apple Silicon chips.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-15</span><div class="q-title">What tool is used to check disk health and repair file system permissions?</div></div>
+        <div class="a-body"><p>Disk Utility, specifically using the "First Aid" button.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-16</span><div class="q-title">How do you rebuild a corrupted Spotlight search index?</div></div>
+        <div class="a-body"><p>Run <code>sudo mdutil -E /</code> in Terminal to erase and force a rebuild of the index on the root drive.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-17</span><div class="q-title">What is Target Disk Mode (Intel) or Share Disk (Apple Silicon)?</div></div>
+        <div class="a-body"><p>A feature that allows a Mac to act as an external hard drive for another computer for fast, direct data transfer.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-18</span><div class="q-title">How do you view active system processes and memory usage?</div></div>
+        <div class="a-body"><p>Open Activity Monitor located in <code>/Applications/Utilities</code>.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-19</span><div class="q-title">What is System Integrity Protection (SIP)?</div></div>
+        <div class="a-body"><p>A security feature that restricts the root user account and prevents unauthorized modifications to core macOS system files and directories.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-20</span><div class="q-title">How do you bypass Gatekeeper to open an app from an unidentified developer?</div></div>
+        <div class="a-body"><p>Control-click (or right-click) the application icon and select "Open" from the context menu.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-21</span><div class="q-title">Where are the user-level startup applications located?</div></div>
+        <div class="a-body"><p>In <em>System Settings &gt; General &gt; Login Items</em>, or in the <code>~/Library/LaunchAgents</code> directory.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-22</span><div class="q-title">How do you quickly find the MAC address of the Wi-Fi card?</div></div>
+        <div class="a-body"><p>Hold the <code>Option</code> key and click the Wi-Fi icon in the top menu bar.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-23</span><div class="q-title">What command do you use to view system logs in real-time?</div></div>
+        <div class="a-body"><p>Run <code>log stream</code> or <code>log show</code> in Terminal, or use the Console application.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-24</span><div class="q-title">How do you boot a Mac into Safe Mode?</div></div>
+        <div class="a-body"><p>Hold the <code>Shift</code> key during startup (Intel) or hold <code>Shift</code> while selecting the startup disk in startup options (Apple Silicon).</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L2-25</span><div class="q-title">How do you check the FileVault encryption status via command line?</div></div>
+        <div class="a-body"><p>Run <code>fdesetup status</code> in Terminal.</p></div>
+      </div>
+      <div class="sub-head">macOS Level 3 (L3) Support: MDM, Identity, Scripting &amp; Security (1–25)</div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-1</span><div class="q-title">What is Apple Business Manager (ABM)?</div></div>
+        <div class="a-body"><p>A centralized web portal used by IT to automate device enrollment (ADE) and manage Volume Purchase Program (VPP) app licenses.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-2</span><div class="q-title">What is Automated Device Enrollment (ADE), formerly DEP?</div></div>
+        <div class="a-body"><p>A program that ties Apple hardware to an organization's MDM server for zero-touch, mandatory configuration right out of the box.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-3</span><div class="q-title">What is the difference between a LaunchDaemon and a LaunchAgent?</div></div>
+        <div class="a-body"><p>Daemons run in the background as root independently of user logins, while Agents execute per-user when that specific user logs in.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-4</span><div class="q-title">What is the default command-line shell in modern macOS?</div></div>
+        <div class="a-body"><p>Zsh (Z shell), which replaced Bash starting in macOS Catalina.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-5</span><div class="q-title">What is a <code>.plist</code> file?</div></div>
+        <div class="a-body"><p>A Property List is an XML-formatted file used by macOS and applications to store configurations and user preferences.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-6</span><div class="q-title">How do you read a specific <code>.plist</code> preference value via Terminal?</div></div>
+        <div class="a-body"><p>Run <code>defaults read com.developer.appname [key]</code> (e.g., <code>defaults read com.apple.finder AppleShowAllFiles</code>).</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-7</span><div class="q-title">What is APNs and why is it critical for Mac management?</div></div>
+        <div class="a-body"><p>Apple Push Notification service is the required secure gateway that MDM servers use to wake up devices and push commands or profiles.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-8</span><div class="q-title">Where are kernel panic logs stored in macOS?</div></div>
+        <div class="a-body"><p>They are saved as <code>.panic</code> files in <code>/Library/Logs/DiagnosticReports</code>.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-9</span><div class="q-title">How do you identify which application is listening on a specific network port (e.g., port 80)?</div></div>
+        <div class="a-body"><p>Run <code>sudo lsof -i :80</code> in Terminal.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-10</span><div class="q-title">What is Platform SSO (Single Sign-On)?</div></div>
+        <div class="a-body"><p>A macOS architecture extension that allows users to seamlessly sign in to their Mac and applications using cloud Identity Provider (IdP) credentials like Entra ID or Okta.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-11</span><div class="q-title">How do you clear the macOS local directory cache to resolve Active Directory sync issues?</div></div>
+        <div class="a-body"><p>Run <code>sudo killall opendirectoryd</code> in Terminal.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-12</span><div class="q-title">What is a <code>.mobileconfig</code> file?</div></div>
+        <div class="a-body"><p>An XML-based configuration profile pushed via MDM to enforce device restrictions, VPN settings, certificates, and system policies.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-13</span><div class="q-title">How do you force a Jamf Pro MDM check-in via command line?</div></div>
+        <div class="a-body"><p>Run <code>sudo jamf policy</code> in Terminal.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-14</span><div class="q-title">What is the "Erase All Content and Settings" feature?</div></div>
+        <div class="a-body"><p>It cryptographically destroys the user data volume and settings instantly on T2 or Apple Silicon Macs without needing to reinstall the operating system.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-15</span><div class="q-title">How do you create a bootable macOS installer on a USB drive?</div></div>
+        <div class="a-body"><p>Use the <code>createinstallmedia</code> binary inside the macOS installer app (e.g., <code>sudo /Applications/Install\ macOS\ Sonoma.app/Contents/Resources/createinstallmedia --volume /Volumes/USB</code>).</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-16</span><div class="q-title">How do you temporarily disable SIP for advanced kernel testing?</div></div>
+        <div class="a-body"><p>Boot into Recovery Mode, open Terminal, run <code>csrutil disable</code>, and reboot.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-17</span><div class="q-title">What command removes the quarantine attribute from a downloaded app blocked by Gatekeeper?</div></div>
+        <div class="a-body"><p>Run <code>sudo xattr -cr /path/to/Application.app</code>.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-18</span><div class="q-title">How do you check if a Mac is bound to Active Directory via CLI?</div></div>
+        <div class="a-body"><p>Run <code>dsconfigad -show</code>.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-19</span><div class="q-title">How do you forcefully unbind a Mac from Active Directory via Terminal?</div></div>
+        <div class="a-body"><p>Run <code>sudo dsconfigad -remove -force -u username -p password</code>.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-20</span><div class="q-title">What is a System Extension?</div></div>
+        <div class="a-body"><p>A modern, user-space replacement for kernel extensions (kexts) that allows security and network tools to operate deeply within macOS without risking kernel panics.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-21</span><div class="q-title">How do you deploy a custom bash/zsh script via MDM?</div></div>
+        <div class="a-body"><p>Either use the MDM's native script payload (like Jamf scripts) or wrap the script in a <code>.pkg</code> file to execute during the post-install phase.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-22</span><div class="q-title">How do you manually renew a Kerberos ticket for SSO?</div></div>
+        <div class="a-body"><p>Run <code>kinit username</code> in Terminal and enter the directory password.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-23</span><div class="q-title">What does the <code>profiles</code> command do?</div></div>
+        <div class="a-body"><p>It allows administrators to view, install, or remove MDM configuration profiles locally via Terminal (e.g., <code>sudo profiles show</code>).</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-24</span><div class="q-title">What is the Secure Enclave?</div></div>
+        <div class="a-body"><p>A dedicated hardware subsystem in Apple Silicon and T2 chips that handles biometric data (Touch ID) and cryptographic key management independent of the main processor.</p></div>
+      </div>
+      <div class="qa-card macos">
+        <div class="q-header"><span class="q-num">MAC-L3-25</span><div class="q-title">How do you trigger an immediate macOS software update download and installation via Terminal?</div></div>
+        <div class="a-body"><p>Run <code>softwareupdate -i -a -R</code> to install all available updates and automatically restart if required.</p></div>
+      </div>
+    </div>
+
+    <div id="sub-avd" class="sub-panel">
+      <div class="sub-head">Virtual Desktop (AVD / VDI) Level 1 (1–10)</div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L1-1</span><div class="q-title">What is VDI (Virtual Desktop Infrastructure)?</div></div>
+        <div class="a-body"><p>A technology that hosts desktop operating systems on centralized servers and securely streams them to users' local devices over a network.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L1-2</span><div class="q-title">What is the difference between "Disconnect" and "Logoff" in a VDI session?</div></div>
+        <div class="a-body"><p>Disconnecting closes the window but leaves the session and apps running in the background, while logging off closes all applications and completely terminates the session.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L1-3</span><div class="q-title">What is the first step when a user reports a "Desktop Unavailable" error?</div></div>
+        <div class="a-body"><p>Verify internet connectivity, check if their VPN is connected (if required), and ensure their local VDI client (Citrix Workspace/VMware Horizon) is updated.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L1-4</span><div class="q-title">How do you resolve a completely frozen or hung virtual desktop for a user?</div></div>
+        <div class="a-body"><p>Log into the VDI management console (Citrix Director or VMware Horizon Administrator) and perform a session logoff or forcefully reset the virtual machine.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L1-5</span><div class="q-title">What is the purpose of the Citrix Workspace app or VMware Horizon Client?</div></div>
+        <div class="a-body"><p>Endpoint software installed on a user's local device that establishes and renders the secure connection to the virtual desktop.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L1-6</span><div class="q-title">A user states their VDI is lagging and mouse movements are delayed. What is the most likely cause?</div></div>
+        <div class="a-body"><p>High network latency, packet loss, or poor bandwidth on the user’s local internet connection (ISP).</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L1-7</span><div class="q-title">How do you clear the local cache on the Citrix Workspace app?</div></div>
+        <div class="a-body"><p>Right-click the Workspace icon in the system tray, select Advanced Preferences, and click "Reset Workspace."</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L1-8</span><div class="q-title">What is a Non-Persistent (Pooled) desktop?</div></div>
+        <div class="a-body"><p>A virtual desktop that reverts to a clean, original state and erases all local user changes every time the user logs off or the machine restarts.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L1-9</span><div class="q-title">What is a Persistent (Dedicated) desktop?</div></div>
+        <div class="a-body"><p>A virtual desktop permanently assigned to a single user that retains their installed applications, files, and settings across reboots.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L1-10</span><div class="q-title">What does the error "No resources available" mean?</div></div>
+        <div class="a-body"><p>All virtual machines in the assigned pool are currently in use by other users, powered off, or in an unregistered/maintenance state.</p></div>
+      </div>
+      <div class="sub-head">Virtual Desktop (AVD / VDI) Level 2 (1–10)</div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L2-1</span><div class="q-title">What is the role of a Citrix Delivery Controller or VMware Connection Server?</div></div>
+        <div class="a-body"><p>Acts as the central "broker" that authenticates users, manages VM power states, and routes user connections to the best available desktop.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L2-2</span><div class="q-title">What is a Golden Image (Master Image)?</div></div>
+        <div class="a-body"><p>The highly optimized, fully configured virtual machine template used to clone and deploy hundreds of identical virtual desktops.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L2-3</span><div class="q-title">What is FSLogix, and why is it essential for non-persistent VDI?</div></div>
+        <div class="a-body"><p>A Microsoft profile management tool that dynamically attaches a user's profile and Outlook cache via a VHD(X) container at login, making non-persistent desktops feel persistent.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L2-4</span><div class="q-title">How do you resolve an "FSLogix profile locked" issue when a user cannot log in?</div></div>
+        <div class="a-body"><p>Navigate to the central file server hosting the profiles, open Computer Management (<em>Shared Folders &gt; Open Files</em>), and forcefully close the locked <code>.VHDX</code> file handle.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L2-5</span><div class="q-title">How do you put a VDI host into Maintenance Mode, and why?</div></div>
+        <div class="a-body"><p>Enable it via the management console to prevent new user connections while allowing active users to finish their work—usually before patching or rebooting.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L2-6</span><div class="q-title">What is the difference between Machine Creation Services (MCS) and Provisioning Services (PVS) in Citrix?</div></div>
+        <div class="a-body"><p>MCS clones desktops by utilizing hypervisor storage to copy disks, whereas PVS streams the OS directly over the network to the endpoints.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L2-7</span><div class="q-title">A VDI machine shows as "Unregistered" in Citrix Studio. What is the most common fix?</div></div>
+        <div class="a-body"><p>Restart the "Citrix Desktop Service" on the target VM, check the local Windows firewall, or verify time sync and AD trust relation.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L2-8</span><div class="q-title">What is Azure Virtual Desktop (AVD)?</div></div>
+        <div class="a-body"><p>Microsoft's cloud-based VDI platform running in Azure that uniquely supports Windows 10/11 Enterprise Multi-Session.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L2-9</span><div class="q-title">How do you push a Windows Update to a pool of 500 non-persistent desktops?</div></div>
+        <div class="a-body"><p>Power on the Master Image, install updates, shut it down, take a hypervisor snapshot, and update the machine catalog to the new snapshot.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L2-10</span><div class="q-title">What is a VDA (Virtual Delivery Agent)?</div></div>
+        <div class="a-body"><p>The core agent software installed on the virtual machine that allows it to register with the broker and accept user connections.</p></div>
+      </div>
+      <div class="sub-head">Virtual Desktop (AVD / VDI) Level 3 (1–10)</div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L3-1</span><div class="q-title">What is the role of Citrix NetScaler (ADC) or VMware Unified Access Gateway (UAG)?</div></div>
+        <div class="a-body"><p>Serves as a secure external reverse proxy and load balancer handling SSL offloading, MFA authentication, and secure remote access routing.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L3-2</span><div class="q-title">How do you troubleshoot a systematically slow VDI logon process?</div></div>
+        <div class="a-body"><p>Use tools like Citrix Director or ControlUp to break down logon phases, isolating delays caused by bulky GPOs, mapped drives, slow scripts, or FSLogix container load times.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L3-3</span><div class="q-title">What happens if the SQL database goes down in a Citrix environment?</div></div>
+        <div class="a-body"><p>Local Host Cache (LHC) engages automatically, allowing existing users to reconnect and new users to launch desktops, though admins cannot make config changes until SQL is restored.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L3-4</span><div class="q-title">What is a "Boot Storm" and how do you prevent it?</div></div>
+        <div class="a-body"><p>Severe storage performance degradation when hundreds of VMs boot simultaneously; prevented by staggering VM start times and optimizing storage IOPS.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L3-5</span><div class="q-title">What is the difference between HDX, PCoIP, and Blast Extreme?</div></div>
+        <div class="a-body"><p>High-performance display protocols (HDX for Citrix, PCoIP/Blast for VMware) optimized for compressing and delivering video, audio, and USB traffic.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L3-6</span><div class="q-title">How do you resolve a "Trust Relationship Failed" error on a non-persistent VDI fleet?</div></div>
+        <div class="a-body"><p>Configure the VDI broker to automatically manage and reset Active Directory machine account passwords, or use a startup script to reset the secure channel.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L3-7</span><div class="q-title">What is Windows 10/11 Enterprise Multi-Session?</div></div>
+        <div class="a-body"><p>A specialized OS exclusive to Azure Virtual Desktop allowing multiple concurrent interactive user sessions on a single client OS instance.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L3-8</span><div class="q-title">How do you secure VDI endpoints to prevent data exfiltration?</div></div>
+        <div class="a-body"><p>Apply VDI policies to disable client drive mapping, block clipboard redirection, disable USB mass storage redirection, and enforce watermarking.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L3-9</span><div class="q-title">What is App Layering (e.g., Citrix App Layering or VMware App Volumes)?</div></div>
+        <div class="a-body"><p>Isolates applications into virtual disks (layers) dynamically attached at login, eliminating the need to install every app into the base Golden Image.</p></div>
+      </div>
+      <div class="qa-card avd">
+        <div class="q-header"><span class="q-num">AVD-L3-10</span><div class="q-title">Briefly explain the connection flow of an external user connecting to a Citrix VDI.</div></div>
+        <div class="a-body"><p>User connects to NetScaler Gateway &rarr; authenticates via StoreFront/Entra ID &rarr; StoreFront contacts Delivery Controller &rarr; user selects desktop &rarr; Delivery Controller brokers session &rarr; Workspace app establishes an HDX connection directly to the VDA.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const itil = document.getElementById('sec-itil');
+    const desktop = document.getElementById('sec-desktop');
+    if (tab === 'all') { itil.classList.add('active'); desktop.classList.add('active'); }
+    else if (tab === 'itil') { itil.classList.add('active'); desktop.classList.remove('active'); }
+    else { itil.classList.remove('active'); desktop.classList.add('active'); }
+    filterCards();
+  }
+
+  function switchSubTab(sub, btn) {
+    document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.sub-panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'sub-' + sub);
+    });
+    filterCards();
+  }
+
+  function filterCards() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    let visible = 0;
+    document.querySelectorAll('.qa-card').forEach(card => {
+      const sec = card.closest('.section-panel');
+      if (!sec || !sec.classList.contains('active')) return;
+      const sub = card.closest('.sub-panel');
+      if (sub && !sub.classList.contains('active') && !q) {
+        card.style.display = 'none';
+        return;
+      }
+      const match = card.innerText.toLowerCase().includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+  }
+</script>
+</body>
+</html>

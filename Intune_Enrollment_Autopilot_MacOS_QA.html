@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Intune: Windows Device Enrollment & Autopilot Q&A</title>
+<style>
+  :root {
+    --sky-50: #f0f9ff;
+    --sky-100: #e0f2fe;
+    --sky-200: #bae6fd;
+    --sky-500: #0ea5e9;
+    --sky-600: #0284c7;
+    --navy-700: #0f3d6e;
+    --navy-800: #0b2d52;
+    --navy-900: #071e38;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --slate-800: #1e293b;
+    --emerald-bg: #ecfdf5;
+    --emerald-text: #065f46;
+    --amber-bg: #fffbeb;
+    --amber-text: #92400e;
+    --rose-bg: #fff1f2;
+    --rose-text: #9f1239;
+    --glass-bg: rgba(255, 255, 255, 0.88);
+    --glass-border: rgba(14, 165, 233, 0.25);
+    --shadow-sm: 0 2px 8px rgba(7, 30, 56, 0.06);
+    --shadow-md: 0 8px 24px rgba(7, 30, 56, 0.09);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 45%, #dbeafe 100%);
+    color: var(--slate-800);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding: 20px 16px 48px;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  /* Crystal Hero Banner */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-700) 55%, var(--sky-600) 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #e0f2fe;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .hero p {
+    font-size: 0.96rem;
+    color: #e0f2fe;
+    max-width: 720px;
+  }
+
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  /* Controls Bar (Tabs + Search) */
+  .controls-bar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    border: 1px solid var(--sky-200);
+    background: #ffffff;
+    color: var(--navy-800);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn:hover {
+    background: var(--sky-50);
+    border-color: var(--sky-500);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--navy-700), var(--sky-600));
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+  }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 220px;
+    max-width: 340px;
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 8px 14px 8px 34px;
+    border-radius: 10px;
+    border: 1px solid var(--sky-200);
+    background: #ffffff;
+    color: var(--slate-800);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--sky-500);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sky-600);
+    font-size: 0.9rem;
+    pointer-events: none;
+  }
+
+  /* Section Header */
+  .section-panel {
+    display: none;
+  }
+
+  .section-panel.active {
+    display: block;
+    animation: fadeIn 0.22s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--navy-800);
+    margin: 6px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--sky-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .section-ref {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--sky-600);
+    text-decoration: none;
+    background: #ffffff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--sky-200);
+  }
+
+  .section-ref:hover {
+    background: var(--sky-50);
+    text-decoration: underline;
+  }
+
+  /* QA Cards */
+  .qa-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    border-left: 5px solid var(--sky-600);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .qa-card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .qa-card.autopilot {
+    border-left-color: var(--navy-700);
+  }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .q-num {
+    background: var(--sky-100);
+    color: var(--navy-800);
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 2px;
+    border: 1px solid var(--sky-200);
+  }
+
+  .autopilot .q-num {
+    background: #e0e7ff;
+    color: #1e3a8a;
+    border-color: #c7d2fe;
+  }
+
+  .q-title {
+    font-size: 1.03rem;
+    font-weight: 700;
+    color: var(--navy-900);
+  }
+
+  .a-body {
+    font-size: 0.94rem;
+    color: var(--slate-700);
+    padding-left: 2px;
+  }
+
+  .a-body p {
+    margin-bottom: 8px;
+  }
+
+  .a-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .a-body ul, .a-body ol {
+    margin: 6px 0 8px 20px;
+  }
+
+  .a-body li {
+    margin-bottom: 4px;
+  }
+
+  /* Highlights & Code */
+  code {
+    font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+    background: #f1f5f9;
+    color: #0f3d6e;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.86em;
+    border: 1px solid #cbd5e1;
+  }
+
+  .hl-blue {
+    background: #e0f2fe;
+    color: #0c4a6e;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .hl-green {
+    background: var(--emerald-bg);
+    color: var(--emerald-text);
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .hl-amber {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .hl-rose {
+    background: var(--rose-bg);
+    color: var(--rose-text);
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  /* Reference Footer per Card */
+  .ref-bar {
+    margin-top: 12px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--sky-200);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+
+  .ref-label {
+    font-weight: 700;
+    color: var(--slate-600);
+  }
+
+  .ref-link {
+    color: var(--sky-600);
+    text-decoration: none;
+    font-weight: 600;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 2px 9px;
+    border-radius: 999px;
+    transition: all 0.15s ease;
+  }
+
+  .ref-link:hover {
+    background: var(--sky-50);
+    border-color: var(--sky-500);
+    color: var(--navy-800);
+    text-decoration: underline;
+  }
+
+  /* Comparison Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 6px;
+    font-size: 0.88rem;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--sky-200);
+  }
+
+  th {
+    background: var(--navy-700);
+    color: #ffffff;
+    text-align: left;
+    padding: 9px 12px;
+    font-weight: 700;
+  }
+
+  td {
+    padding: 8px 12px;
+    border-top: 1px solid #e2e8f0;
+    color: var(--slate-700);
+  }
+
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  .no-results {
+    display: none;
+    text-align: center;
+    padding: 36px 20px;
+    background: var(--glass-bg);
+    border: 1px dashed var(--sky-500);
+    border-radius: 12px;
+    color: var(--slate-600);
+    font-weight: 600;
+  }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.82rem;
+    color: var(--slate-600);
+  }
+
+
+  .qa-card.macos {
+    border-left-color: #0d9488;
+  }
+  .macos .q-num {
+    background: #ccfbf1;
+    color: #115e59;
+    border-color: #99f6e4;
+  }
+  .sub-head {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--navy-800);
+    margin: 22px 0 12px;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.78);
+    border-left: 4px solid #0d9488;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .step-card {
+    background: rgba(240, 253, 250, 0.85);
+    border: 1px solid #99f6e4;
+    border-left: 5px solid #0d9488;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .step-title {
+    font-weight: 800;
+    color: #115e59;
+    font-size: 0.98rem;
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 20px 18px; }
+    .hero h1 { font-size: 1.4rem; }
+    .controls-bar { position: static; }
+    .qa-card { padding: 14px 16px; }
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .controls-bar { display: none; }
+    .section-panel { display: block !important; }
+    .qa-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <div class="hero-badge">Microsoft Intune Study Guide &bull; MD-102 Ready</div>
+    <h1>Windows Device Enrollment &amp; Autopilot Q&amp;A</h1>
+    <p>Complete interview-ready reference covering all 79 questions across Windows Device Enrollment and Windows Autopilot—with official Microsoft Learn documentation links attached to every topic.</p>
+    <div class="stats-row">
+      <div class="stat-pill">Part 1: 35 Enrollment Q&amp;As</div>
+      <div class="stat-pill">Part 2: 44 Autopilot Q&amp;As</div>
+      <div class="stat-pill">Mac_OS: L1–L3 &amp; MDM Guide</div>
+      <div class="stat-pill">Official Microsoft Learn URLs</div>
+      <div class="stat-pill">Print / Offline Friendly</div>
+    </div>
+  </header>
+
+  <nav class="controls-bar">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="all" onclick="switchTab('all', this)">All Questions</button>
+      <button class="tab-btn" data-tab="enrollment" onclick="switchTab('enrollment', this)">Part 1: Enrollment (35)</button>
+      <button class="tab-btn" data-tab="autopilot" onclick="switchTab('autopilot', this)">Part 2: Autopilot (44)</button>
+      <button class="tab-btn" data-tab="macos" onclick="switchTab('macos', this)">Mac_OS (L1–L3 &amp; MDM)</button>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search questions, commands, topics..." oninput="filterCards()">
+    </div>
+  </nav>
+
+  <div id="noResults" class="no-results">No matching questions found. Try a different keyword like "DEM", "ESP", "hardware hash", or "ODJ".</div>
+
+  <!-- ================= PART 1: ENROLLMENT ================= -->
+  <section id="sec-enrollment" class="section-panel active">
+    <div class="section-title">
+      <span>Part 1: Windows Device Enrollment (Q1–Q35)</span>
+      <a class="section-ref" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enroll" target="_blank" rel="noopener">Microsoft Learn: Windows Enrollment Hub &#8599;</a>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q1</span><div class="q-title">What is Device Enrollment in Intune?</div></div>
+      <div class="a-body"><p>Device enrollment is the process of registering a device with <span class="hl-blue">Microsoft Intune</span> so it can be managed, secured, and monitored. During enrollment, the device receives an MDM certificate, checks in with Intune, and begins receiving configuration profiles, compliance policies, security baselines, and applications.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/device-enrollment" target="_blank" rel="noopener">What is Device Enrollment? &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q2</span><div class="q-title">What are the Intune Supported Device Types (Personal vs. Corporate)?</div></div>
+      <div class="a-body">
+        <p>Intune supports <strong>Windows</strong>, <strong>macOS</strong>, <strong>iOS/iPadOS</strong>, <strong>Android</strong>, and <strong>Linux</strong> devices across two ownership types:</p>
+        <ul>
+          <li><span class="hl-amber">Personal (BYOD):</span> User-owned devices with limited admin visibility (corporate data only; no full device wipe by default).</li>
+          <li><span class="hl-green">Corporate (CO):</span> Organization-owned devices with full management, inventory, and security control.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/supported-devices-browsers" target="_blank" rel="noopener">Supported Operating Systems &amp; Browsers &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q3</span><div class="q-title">What are the different methods to enroll Windows devices?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>User-driven:</strong> Company Portal (BYOD / Entra Registered), Access Work or School (Entra Join or MDM-only), Windows Autopilot (User-Driven).</li>
+          <li><strong>Admin / Automated:</strong> Bulk Enrollment (<code>.ppkg</code> via Windows Configuration Designer), Group Policy (GPO) Auto-enrollment, Configuration Manager (SCCM) Co-management, Device Enrollment Manager (DEM), Windows Autopilot (Self-Deploying / Pre-Provisioning).</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enroll" target="_blank" rel="noopener">Windows Enrollment Methods Overview &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q4</span><div class="q-title">What is the Bulk Enrollment method?</div></div>
+      <div class="a-body"><p>Bulk enrollment lets admins join and enroll many corporate-owned Windows devices into Microsoft Entra ID and Intune at once without user interaction, using a <span class="hl-blue">Provisioning Package (<code>.ppkg</code>)</span> created in Windows Configuration Designer (WCD).</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-bulk-enroll" target="_blank" rel="noopener">Bulk Enrollment for Windows Devices &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q5</span><div class="q-title">What is DEM and its advantages?</div></div>
+      <div class="a-body">
+        <p><strong>Device Enrollment Manager (DEM)</strong> is a non-administrator Microsoft Entra account authorized to enroll up to <span class="hl-green">1,000 corporate devices</span> (compared to the standard user limit of 15).</p>
+        <p><em>Advantages:</em> Ideal for staging shared devices, kiosks, or point-of-sale devices where a single user shouldn't hit the device limit.</p>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/device-enrollment-manager-enroll" target="_blank" rel="noopener">Enroll Devices Using a DEM Account &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q6</span><div class="q-title">What is Automatic Enrollment for Windows devices and its advantage?</div></div>
+      <div class="a-body"><p>Automatic enrollment allows Windows devices to automatically register with Intune as soon as they join or register with <strong>Microsoft Entra ID</strong> (via Settings, OOBE, Autopilot, or GPO). <em>Advantage:</em> Eliminates manual MDM setup, reduces helpdesk overhead, and ensures consistent policy application from first sign-in.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enroll#enable-windows-automatic-enrollment" target="_blank" rel="noopener">Enable Windows Automatic Enrollment &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q7</span><div class="q-title">How can we enroll a device during Windows Autopilot?</div></div>
+      <div class="a-body"><p>When a new or reset Windows device connects to the internet at OOBE, it downloads its assigned Autopilot profile from the Autopilot cloud service. The user signs in with corporate credentials (User-Driven mode) or the device joins automatically (Self-Deploying mode), triggers Entra ID Join, and automatically enrolls in Intune via the MDM scope.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/overview" target="_blank" rel="noopener">Windows Autopilot Overview &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q8</span><div class="q-title">In which Windows enrollment methods is a device reset required?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Windows Autopilot</strong> (all modes require OOBE, which means a factory-new or reset device).</li>
+          <li><strong>Bulk Enrollment (<code>.ppkg</code>)</strong> (typically applied during OOBE or on a freshly reset device, though it can be run post-OOBE if needed).</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enrollment-methods" target="_blank" rel="noopener">Compare Windows Enrollment Methods &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q9</span><div class="q-title">Name some enrollment methods in which a user is not associated with the enrollment.</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Windows Autopilot Self-Deploying mode</strong></li>
+          <li><strong>Bulk Enrollment (<code>.ppkg</code>)</strong> (uses a package token, no primary user)</li>
+          <li><strong>Device Enrollment Manager (DEM)</strong> (no single end-user affinity)</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/self-deploying" target="_blank" rel="noopener">Autopilot Self-Deploying Mode &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q10</span><div class="q-title">What are the main prerequisites to enroll a device using Automatic Enrollment via MDM scope?</div></div>
+      <div class="a-body">
+        <ol>
+          <li>Valid <span class="hl-blue">Microsoft Entra ID P1 or P2</span> license (and Intune license) assigned to the user.</li>
+          <li><strong>MDM User Scope</strong> configured to <strong>All</strong> or <strong>Some</strong> (specific group) in <em>Microsoft Entra ID &rarr; Mobility (MDM and WIP) &rarr; Microsoft Intune</em>.</li>
+          <li>Device running a supported Windows edition (Pro, Enterprise, Education).</li>
+          <li>Valid UPN and internet connectivity to Microsoft endpoints.</li>
+        </ol>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/quickstart-setup-auto-enrollment" target="_blank" rel="noopener">Quickstart: Set Up Automatic Enrollment &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q11</span><div class="q-title">What is the advantage of a Microsoft Entra ID (Azure AD) P1/P2 license?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>P1:</strong> Enables <span class="hl-green">MDM Automatic Enrollment</span>, <strong>Conditional Access</strong>, dynamic groups, and Self-Service Password Reset (SSPR) for hybrid users.</li>
+          <li><strong>P2:</strong> Includes all P1 features plus <strong>Entra ID Protection</strong> (risk-based Conditional Access), <strong>Privileged Identity Management (PIM)</strong>, and Access Reviews.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/entra/fundamentals/licensing" target="_blank" rel="noopener">Microsoft Entra ID Licensing &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q12</span><div class="q-title">How many ways can we enroll Windows devices in Intune? (User vs. Admin)</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>User-driven:</strong> Company Portal app, <em>Settings &rarr; Accounts &rarr; Access work or school</em>, OOBE (Entra Join), Autopilot User-Driven.</li>
+          <li><strong>Admin-driven:</strong> GPO auto-enrollment, SCCM Co-management, Bulk Enrollment (<code>.ppkg</code>), DEM account, Autopilot Self-Deploying / Pre-Provisioning.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enrollment-methods" target="_blank" rel="noopener">Windows Enrollment Methods &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q13</span><div class="q-title">What is the Windows Configuration Designer (WCD) application &amp; its use?</div></div>
+      <div class="a-body"><p>WCD is a free Microsoft tool (available via Microsoft Store or Windows ADK) used to create <strong>provisioning packages (<code>.ppkg</code>)</strong> that automate Windows device setup—configuring Wi-Fi, renaming devices, creating local accounts, joining Microsoft Entra ID, and triggering Intune bulk enrollment.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/windows/configuration/provisioning-packages/provisioning-install-icd" target="_blank" rel="noopener">Install Windows Configuration Designer &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q14</span><div class="q-title">How many devices can a DEM account enroll in Intune, and how many DEM accounts can we create?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><span class="hl-green">1,000 devices</span> per DEM account.</li>
+          <li>Up to <span class="hl-green">150 DEM accounts</span> per Intune tenant.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/device-enrollment-manager-enroll" target="_blank" rel="noopener">DEM Limits &amp; Limitations &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q15</span><div class="q-title">What is Autopilot and how can we enroll a device in Intune?</div></div>
+      <div class="a-body"><p>Windows Autopilot is a cloud-based provisioning service that turns factory-fresh Windows devices into business-ready devices without traditional OS imaging. When the device boots to OOBE, it pulls an Autopilot profile, joins Entra ID (or Hybrid Entra ID), enrolls into Intune automatically, and applies policies/apps via the Enrollment Status Page (ESP).</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/overview" target="_blank" rel="noopener">Windows Autopilot Overview &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q16</span><div class="q-title">Name some user self-enrollment methods to enroll the device in Intune.</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Company Portal</strong> app (Microsoft Store)</li>
+          <li><strong>Settings &rarr; Accounts &rarr; Access work or school &rarr; Connect</strong> (Entra Register / Join)</li>
+          <li><strong>Settings &rarr; Accounts &rarr; Access work or school &rarr; Enroll only in device management</strong> (MDM-only)</li>
+          <li><strong>Autopilot User-Driven</strong> (during OOBE)</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/user-help/enroll-windows-10-device" target="_blank" rel="noopener">Enroll Windows Device in Intune (User Help) &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q17</span><div class="q-title">Name some automatic enrollment methods to enroll the device without any user involvement.</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Windows Autopilot Self-Deploying mode</strong></li>
+          <li><strong>Group Policy (GPO)</strong> auto-enrollment for Hybrid Entra Joined devices</li>
+          <li><strong>SCCM Co-management</strong></li>
+          <li><strong>Bulk Enrollment (<code>.ppkg</code>)</strong></li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/windows/client-management/enroll-a-windows-10-device-automatically-using-group-policy" target="_blank" rel="noopener">Enroll Using Group Policy (GPO) &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q18</span><div class="q-title">What is <code>DeviceEnroller.exe</code>, its use, and its location?</div></div>
+      <div class="a-body">
+        <p><code>DeviceEnroller.exe</code> is the built-in Windows executable that initiates and manages MDM enrollment, triggers scheduled syncs, and communicates with Intune's enrollment service.</p>
+        <p><strong>Location:</strong> <code>C:\Windows\System32\DeviceEnroller.exe</code></p>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/windows/client-management/mdm/mdm-enrollment-of-windows-devices" target="_blank" rel="noopener">MDM Enrollment of Windows Devices &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q19</span><div class="q-title">What are the common locations to find enrollment traces for troubleshooting?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Event Viewer:</strong> <code>Applications and Services Logs &rarr; Microsoft &rarr; Windows &rarr; DeviceManagement-Enterprise-Diagnostics-Provider &rarr; Admin</code></li>
+          <li><strong>Command-line tool:</strong> <code>MDMDiagnosticsTool.exe -area DeviceEnrollment -cab C:\Temp\enroll.cab</code></li>
+          <li><strong>Registry:</strong> <code>HKLM\SOFTWARE\Microsoft\Enrollments</code> and <code>HKLM\SOFTWARE\Microsoft\Provisioning\OMADM</code></li>
+          <li><strong>Task Scheduler:</strong> <code>Task Scheduler Library &rarr; Microsoft &rarr; Windows &rarr; EnterpriseMgmt</code></li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/troubleshoot-windows-enrollment-errors" target="_blank" rel="noopener">Troubleshoot Windows Enrollment Errors &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q20</span><div class="q-title">What is the difference between Personal vs. Corporate-owned devices?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Personal (BYOD):</strong> Owned by the employee; Intune only manages work data/apps, cannot see personal apps/photos, and only supports Selective Wipe (Company Data) by default.</li>
+          <li><strong>Corporate:</strong> Owned by the company; Intune has full management access, sees full app inventory, enforces strict compliance, and supports full Factory Reset/Wipe.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/corporate-identifiers-add" target="_blank" rel="noopener">Identify Corporate-Owned Devices &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q21</span><div class="q-title">How can we block enrollment of personally owned devices?</div></div>
+      <div class="a-body"><p>Go to <em>Intune Admin Center &rarr; Devices &rarr; Enrollment &rarr; Enrollment device platform restrictions &rarr; Windows restrictions</em>. Edit the restriction policy and set <strong>Personally owned</strong> to <span class="hl-rose">Block</span>. (To allow valid corporate devices, register them via Autopilot, Corporate Device Identifiers, DEM, or GPO/Bulk enrollment.)</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/enrollment-restrictions-set" target="_blank" rel="noopener">Set Enrollment Restrictions &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q22</span><div class="q-title">How can we block the enrollment of a specific device platform?</div></div>
+      <div class="a-body"><p>In <em>Intune Admin Center &rarr; Devices &rarr; Enrollment &rarr; Enrollment device platform restrictions</em>, select the platform (Windows, Android, iOS/iPadOS, macOS) and set <strong>MDM</strong> (or platform) to <span class="hl-rose">Block</span>.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/enrollment-restrictions-set" target="_blank" rel="noopener">Device Platform Restrictions &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q23</span><div class="q-title">How can we limit the number of device enrollments in Intune?</div></div>
+      <div class="a-body"><p>Go to <em>Intune Admin Center &rarr; Devices &rarr; Enrollment &rarr; Enrollment device limit restrictions</em>. Create or edit a policy and set the <strong>Device limit</strong> between <strong>1 and 15</strong>.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/create-device-limit-restrictions" target="_blank" rel="noopener">Create Device Limit Restrictions &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q24</span><div class="q-title">What is the maximum number of devices a user can enroll in Intune?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Standard User:</strong> <span class="hl-blue">15 devices</span> (max configurable in Intune).</li>
+          <li><strong>DEM Account:</strong> <span class="hl-green">1,000 devices</span>.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/enrollment-restrictions-set#device-limit-restrictions" target="_blank" rel="noopener">Intune Device Limit Restrictions &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q25</span><div class="q-title">What is the difference between user-based vs. device-based enrollment?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>User-based:</strong> Ties the device to a specific user's identity and license (e.g., BYOD, Autopilot User-Driven, GPO). Enables user-targeted policies and Conditional Access.</li>
+          <li><strong>Device-based:</strong> No single user affinity (e.g., Autopilot Self-Deploying, Bulk <code>.ppkg</code>, DEM). Best for kiosks, digital signage, and shared workstations.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enroll" target="_blank" rel="noopener">Windows Enrollment Overview &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q26</span><div class="q-title">Name some enrollment methods for devices used as shared devices.</div></div>
+      <div class="a-body">
+        <p><strong>Windows Autopilot Self-Deploying mode</strong>, <strong>Bulk Enrollment (<code>.ppkg</code>)</strong>, and <strong>DEM</strong> (combined with a <em>Shared multi-user device</em> configuration profile in Intune).</p>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/configuration/shared-user-device-settings" target="_blank" rel="noopener">Shared Multi-User Device Settings &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q27</span><div class="q-title">Which method should we use so that a personal device can access corporate data?</div></div>
+      <div class="a-body"><p><strong>BYOD with Microsoft Entra Registration</strong> (via Company Portal or <em>Access work or school</em>) + <strong>App Protection Policies (MAM)</strong> and <strong>Conditional Access</strong> to keep work data isolated and encrypted.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/apps/app-protection-policy" target="_blank" rel="noopener">App Protection Policies (MAM) &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q28</span><div class="q-title">I want to implement Conditional Access in my organization—which enrollment method can we use?</div></div>
+      <div class="a-body"><p>Use <strong>Automatic MDM Enrollment</strong> (via Microsoft Entra ID P1/P2) paired with <strong>Microsoft Entra Join</strong>, <strong>Hybrid Entra Join</strong>, or <strong>Entra Register</strong> (via Company Portal), because Conditional Access requires the device to be registered in Entra ID and marked <span class="hl-green">Compliant</span> by Intune.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/protect/conditional-access" target="_blank" rel="noopener">Conditional Access with Intune &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q29</span><div class="q-title">Which methods allow the user to be a local administrator on their device?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Standard Microsoft Entra Join</strong> during OOBE (unless restricted via Entra device settings or Autopilot profile).</li>
+          <li><strong>BYOD / Company Portal</strong> enrollment (user already owns the device).</li>
+          <li><strong>Autopilot User-Driven</strong> with <strong>User account type = Administrator</strong> configured in the deployment profile.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/entra/identity/devices/assign-local-admin" target="_blank" rel="noopener">Manage Local Administrators on Entra Joined Devices &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q30</span><div class="q-title">Which methods ensure the user is NOT a local administrator?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Autopilot User-Driven</strong> with <strong>User account type = Standard</strong> in the deployment profile.</li>
+          <li><strong>Autopilot Self-Deploying mode</strong> (always sets standard user permissions).</li>
+          <li><strong>Bulk Enrollment (<code>.ppkg</code>)</strong> and <strong>DEM</strong> (end user signs in as Standard).</li>
+          <li><strong>GPO / SCCM Co-management</strong> on domain-joined devices (controlled by AD group policy).</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/profiles" target="_blank" rel="noopener">Configure Autopilot Deployment Profiles &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q31</span><div class="q-title">What are the options to enroll a domain-joined device?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Group Policy (GPO) Auto-Enrollment</strong> (<em>Computer Configuration &rarr; Administrative Templates &rarr; Windows Components &rarr; MDM &rarr; Enable automatic MDM enrollment using default Azure AD credentials</em>).</li>
+          <li><strong>SCCM Co-management</strong> (sliding workloads from Configuration Manager to Intune).</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/windows/client-management/enroll-a-windows-10-device-automatically-using-group-policy" target="_blank" rel="noopener">GPO Automatic MDM Enrollment &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q32</span><div class="q-title">How can we install a provisioning package (<code>.ppkg</code>)?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>During OOBE:</strong> Plug in a USB drive containing the <code>.ppkg</code> at the initial Region screen (or press the <strong>Windows key 5 times</strong> to trigger USB provisioning).</li>
+          <li><strong>On an already set-up PC:</strong> Double-click the <code>.ppkg</code> file, or go to <em>Settings &rarr; Accounts &rarr; Access work or school &rarr; Add or remove a provisioning package &rarr; Add a package</em>.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/windows/configuration/provisioning-packages/provisioning-apply-package" target="_blank" rel="noopener">Apply a Provisioning Package &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q33</span><div class="q-title">What is the MDM certificate and its use?</div></div>
+      <div class="a-body"><p>When a device enrolls in Intune, Intune issues a unique <strong>MDM client certificate</strong> stored in <code>Local Computer &rarr; Personal &rarr; Certificates</code>. It authenticates the device securely to the Intune MDM service during every sync (typically valid for <strong>1 year</strong> and auto-renewed).</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/in-development" target="_blank" rel="noopener">Intune Certificate Renewal &amp; Security &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q34</span><div class="q-title">What is the difference between Authentication and Authorization?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Authentication (AuthN):</strong> Verifying <em>who</em> you are (username, password, MFA, certificate).</li>
+          <li><strong>Authorization (AuthZ):</strong> Determining <em>what</em> you are allowed to access or do after authentication (RBAC roles, Intune policies, Conditional Access rules).</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization" target="_blank" rel="noopener">Authentication vs. Authorization &#8599;</a></div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q-header"><span class="q-num">Q35</span><div class="q-title">What is the difference between Microsoft Entra Joined (AAD) vs. Hybrid Entra Joined (HAAJ) vs. Entra Registered (AD Registered)?</div></div>
+      <div class="a-body">
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Microsoft Entra Joined (AAD)</th><th>Hybrid Entra Joined (HAAJ)</th><th>Microsoft Entra Registered (BYOD)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Ownership</strong></td><td>Corporate (cloud-native)</td><td>Corporate (on-prem + cloud)</td><td>Personal (BYOD)</td></tr>
+            <tr><td><strong>Directory</strong></td><td>Microsoft Entra ID only</td><td>On-prem AD + Entra ID</td><td>Entra ID (device record only)</td></tr>
+            <tr><td><strong>Sign-in</strong></td><td>Work/School account</td><td>On-prem AD domain account</td><td>Personal/local account</td></tr>
+            <tr><td><strong>Management</strong></td><td>Intune (MDM)</td><td>GPO/SCCM + Intune</td><td>Intune (MDM) or MAM</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/entra/identity/devices/overview" target="_blank" rel="noopener">Device Identities in Microsoft Entra ID &#8599;</a></div>
+    </div>
+  </section>
+
+  <!-- ================= PART 2: AUTOPILOT ================= -->
+  <section id="sec-autopilot" class="section-panel active">
+    <div class="section-title">
+      <span>Part 2: Windows Autopilot (Q1–Q44)</span>
+      <a class="section-ref" href="https://learn.microsoft.com/en-us/autopilot/" target="_blank" rel="noopener">Microsoft Learn: Autopilot Documentation Hub &#8599;</a>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q1</span><div class="q-title">What is Windows Autopilot?</div></div>
+      <div class="a-body"><p>A collection of cloud technologies used to pre-configure and deploy new Windows devices with zero IT touch on the device itself, turning factory-fresh OEM devices into corporate-ready workstations over the internet.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/overview" target="_blank" rel="noopener">Windows Autopilot Overview &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q2</span><div class="q-title">What is the difference between the traditional vs. modern way to prepare a device?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Traditional:</strong> Wipe OEM OS &rarr; install custom golden image (MDT/SCCM) &rarr; inject drivers/apps &rarr; domain join &rarr; ship to user.</li>
+          <li><strong>Modern (Autopilot):</strong> Ship directly from OEM to user &rarr; keep existing OEM Windows OS &rarr; apply cloud policies, configurations, and apps dynamically via Intune.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/overview" target="_blank" rel="noopener">Modern vs. Traditional Deployment &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q3</span><div class="q-title">What are the requirements to implement Windows Autopilot?</div></div>
+      <div class="a-body"><p>Supported Windows 10/11 edition (Pro, Enterprise, Education), hardware hash/device ID uploaded to Autopilot, valid licenses (<span class="hl-blue">Microsoft Entra ID P1/P2</span> + <strong>Intune</strong>), <strong>MDM Auto-enrollment</strong> enabled, and internet access to Microsoft Autopilot/Intune endpoints.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/requirements" target="_blank" rel="noopener">Windows Autopilot Requirements &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q4</span><div class="q-title">What are Configuration Passes and OOBE?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Configuration Passes:</strong> Stages in Windows Setup (<code>windowsPE</code>, <code>offlineServicing</code>, <code>generalize</code>, <code>specialize</code>, <code>auditSystem</code>, <code>auditUser</code>, <code>oobeSystem</code>) where settings are applied during OS deployment.</li>
+          <li><strong>OOBE (Out-Of-Box Experience):</strong> The initial setup wizard the user sees when turning on a new or reset Windows device. Autopilot intercepts OOBE to apply corporate branding and join Entra ID.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/how-configuration-passes-work" target="_blank" rel="noopener">How Configuration Passes Work &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q5</span><div class="q-title">What is an Autopilot Deployment Profile and its different types?</div></div>
+      <div class="a-body"><p>Defines the OOBE experience (skip privacy/EULA screens, hide local account options, set device name template, set user type). <strong>Types:</strong> <strong>User-Driven</strong> (Entra Join or Hybrid Entra Join) and <strong>Self-Deploying</strong> (kiosks/shared devices, no user sign-in).</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/profiles" target="_blank" rel="noopener">Configure Deployment Profiles &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q6</span><div class="q-title">What is ESP, its use, and how to configure it?</div></div>
+      <div class="a-body"><p><strong>Enrollment Status Page (ESP)</strong> displays installation progress during OOBE and blocks the user from reaching the desktop until required policies, certificates, and apps finish installing. <em>Configure:</em> <em>Intune Admin Center &rarr; Devices &rarr; Enrollment &rarr; Enrollment Status Page</em>.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enrollment-status" target="_blank" rel="noopener">Set Up the Enrollment Status Page &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q7</span><div class="q-title">What are the different phases of ESP?</div></div>
+      <div class="a-body">
+        <ol>
+          <li><strong>Device Preparation:</strong> Secures hardware, joins Entra ID, enrolls in MDM, prepares for management.</li>
+          <li><strong>Device Setup:</strong> Installs device-targeted certificates, policies, security profiles, and apps.</li>
+          <li><strong>Account Setup:</strong> Runs after user signs in; installs user-targeted certificates, policies, and apps.</li>
+        </ol>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enrollment-status#enrollment-status-page-phases" target="_blank" rel="noopener">ESP Phases Explained &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q8</span><div class="q-title">What is the difference between Device Setup vs. Account Setup in ESP?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Device Setup:</strong> Runs in the <strong>System context</strong> before the user desktop loads; installs device-assigned apps/profiles.</li>
+          <li><strong>Account Setup:</strong> Runs in the <strong>User context</strong> after user sign-in; installs user-assigned apps/profiles.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enrollment-status" target="_blank" rel="noopener">ESP Configuration &amp; Tracking &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q9</span><div class="q-title">What is a Hardware Hash?</div></div>
+      <div class="a-body"><p>A unique cryptographic string generated from a device's hardware components (CPU, motherboard, disk, TPM, etc.) that uniquely identifies the physical machine to the Windows Autopilot cloud service.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/add-devices" target="_blank" rel="noopener">Add Devices &amp; Hardware Hashes &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q10</span><div class="q-title">What is Device Registration and its process?</div></div>
+      <div class="a-body"><p>Registering a device adds its hardware hash (plus OEM serial/make/model) into the organization's Autopilot tenant. <em>Process:</em> Export hardware hash (OEM, PowerShell script, or SCCM) &rarr; upload CSV to Intune &rarr; assign an Autopilot Deployment Profile.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/registration-overview" target="_blank" rel="noopener">Autopilot Registration Overview &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q11</span><div class="q-title">What attributes does a Hardware Hash contain?</div></div>
+      <div class="a-body"><p>It is an encrypted blob containing identifiers from hardware components such as <strong>CPU ID</strong>, <strong>BIOS/UEFI serial number</strong>, <strong>motherboard serial/UUID</strong>, <strong>TPM EK</strong>, <strong>disk serial</strong>, <strong>RAM/PCI info</strong>, and <strong>network adapter MAC</strong>.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/registration-overview#hardware-hash" target="_blank" rel="noopener">Hardware Hash Details &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q12</span><div class="q-title">What is ZTDID in Windows Autopilot?</div></div>
+      <div class="a-body"><p><strong>Zero-Touch Deployment ID (ZTDID)</strong> is the unique GUID assigned by Microsoft's Autopilot cloud service to a registered device record inside the tenant. Used in dynamic Entra ID device groups (<code>[ZTDID]</code>).</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/enrollment-autopilot#create-an-autopilot-device-group-using-intune" target="_blank" rel="noopener">ZTDID &amp; Dynamic Device Groups &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q13</span><div class="q-title">Is there any way we can read/decode a Hardware Hash? If yes, how?</div></div>
+      <div class="a-body"><p>The raw hash string is binary/base64-encoded and proprietary to Microsoft, so you cannot read individual serials directly as plain text. However, you can inspect the decoded attributes using Microsoft's <strong>OA3Tool</strong> (<code>oa3tool.exe /Decode</code>) or view metadata in Intune/Graph API after upload.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/oa3tool-command-line-syntax" target="_blank" rel="noopener">OA3Tool Command-Line Syntax &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q14</span><div class="q-title">How many ways can we register a device in the Autopilot service?</div></div>
+      <div class="a-body"><p>1) <strong>OEM / Hardware Vendor</strong> registration, 2) <strong>CSP / Reseller Partner</strong> registration, 3) <strong>Manual CSV Upload</strong> (<code>Get-WindowsAutopilotInfo</code>), 4) <strong>Automatic Registration</strong> (<em>Convert all targeted devices to Autopilot</em>), and 5) <strong>Direct Upload via PowerShell</strong> (<code>-Online</code>).</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/registration-overview" target="_blank" rel="noopener">Autopilot Device Registration Methods &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q15</span><div class="q-title">What is Automatic Registration in Autopilot?</div></div>
+      <div class="a-body"><p>In an Autopilot Deployment Profile, setting <strong>"Convert all targeted devices to Autopilot" = Yes</strong> automatically registers existing corporate Intune-managed Windows devices into Autopilot without manually collecting/uploading hardware hashes.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/automatic-registration" target="_blank" rel="noopener">Automatic Registration Guide &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q16</span><div class="q-title">Manually, how many ways can we register a device in Autopilot?</div></div>
+      <div class="a-body">
+        <ol>
+          <li>Run <code>Get-WindowsAutopilotInfo -OutputFile C:\HWID\hash.csv</code>, then upload CSV in <em>Intune &rarr; Enrollment &rarr; Devices &rarr; Import</em>.</li>
+          <li>Run <code>Get-WindowsAutopilotInfo -Online</code> directly on the machine to push straight to Intune via Microsoft Graph.</li>
+          <li>Collect via <strong>MDMDiagnosticsTool / Configuration Manager (SCCM)</strong> report and import CSV.</li>
+        </ol>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/add-devices" target="_blank" rel="noopener">Manually Register Devices &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q17</span><div class="q-title">What is the maximum number of devices we can enroll/import into Intune Autopilot at a time?</div></div>
+      <div class="a-body"><p>Up to <span class="hl-amber">500 rows/devices</span> per CSV import file.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/add-devices#csv-file-format" target="_blank" rel="noopener">Autopilot CSV Import Limits &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q18</span><div class="q-title">How many ways can we export the hardware hash?</div></div>
+      <div class="a-body"><p>PowerShell script (<code>Get-WindowsAutopilotInfo.ps1 -OutputFile ...</code>), Command Prompt during OOBE (<code>Shift + F10</code>), <strong>OA3Tool</strong>, and <strong>SCCM / Configuration Manager</strong> hardware inventory report.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/add-devices#powershell" target="_blank" rel="noopener">Collect Hardware Hash via PowerShell &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q19</span><div class="q-title">What is <code>Unattend.xml</code> and its use in OSD?</div></div>
+      <div class="a-body"><p><code>Unattend.xml</code> is an XML answer file used in traditional OS Deployment (OSD) to automate Windows Setup choices (disk partitioning, region, language, product key, local admin password) without manual clicks. Autopilot replaces most of its functions in the cloud.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/windows-hardware/customize/desktop/unattend/" target="_blank" rel="noopener">Unattended Windows Setup Reference &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q20</span><div class="q-title">Explain the process of Windows Autopilot.</div></div>
+      <div class="a-body">
+        <ol>
+          <li>Hardware hash uploaded to Autopilot service.</li>
+          <li>Deployment profile assigned in Intune.</li>
+          <li>Device boots to OOBE and connects to internet.</li>
+          <li>Device checks in with Autopilot service and downloads profile.</li>
+          <li>Joins Microsoft Entra ID (or Hybrid via ODJ) and enrolls into Intune.</li>
+          <li>ESP tracks and completes device/user app &amp; policy deployment.</li>
+          <li>User lands on ready-to-use desktop.</li>
+        </ol>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/windows-autopilot-scenarios" target="_blank" rel="noopener">Windows Autopilot Scenarios &amp; Flow &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q21</span><div class="q-title">What are the configuration requirements to configure Windows Autopilot?</div></div>
+      <div class="a-body"><p>Company branding configured in Microsoft Entra ID, Automatic MDM enrollment enabled, dynamic Entra ID device group (using <code>[ZTDID]</code> rule) created, Autopilot Deployment Profile &amp; ESP assigned to that group, and network/firewall access to required Microsoft URLs.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/enrollment-autopilot" target="_blank" rel="noopener">Set Up Autopilot in Intune &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q22</span><div class="q-title">What is the ODJ connector and its use?</div></div>
+      <div class="a-body"><p>The <strong>Offline Domain Join (ODJ) Connector</strong> (Intune Connector for Active Directory) is an agent installed on an on-premises server with domain access. During <strong>Hybrid Entra Join Autopilot</strong>, it creates computer objects in on-prem AD and passes the offline domain join blob back to Intune.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/windows-autopilot-hybrid#install-the-intune-connector-for-active-directory" target="_blank" rel="noopener">Intune Connector for Active Directory (ODJ) &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q23</span><div class="q-title">What is White Glove / Pre-Provisioning Autopilot deployment and its prerequisites?</div></div>
+      <div class="a-body"><p>Pre-provisioning lets IT technicians or OEMs complete the <strong>Device Setup</strong> phase (apps, policies, certificates) before shipping the PC to the end user. <em>Prerequisites:</em> <strong>TPM 2.0</strong> hardware attestation, physical Ethernet or Wi-Fi connection, Windows 10/11 Pro/Enterprise/Edu, and Pre-Provisioning enabled in the Autopilot profile.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/pre-provision" target="_blank" rel="noopener">Autopilot Pre-Provisioned Deployment &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q24</span><div class="q-title">Advantage of Pre-Provisioning Autopilot deployment?</div></div>
+      <div class="a-body"><p>Dramatically reduces wait time for the end user on day one (they only run the short Account Setup phase), and allows IT/OEMs to catch and fix app/policy failures before the device reaches the employee.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/pre-provision" target="_blank" rel="noopener">Benefits of Pre-Provisioning &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q25</span><div class="q-title">How can we enable Pre-Provisioning Autopilot deployment?</div></div>
+      <div class="a-body"><p>Edit the Autopilot Deployment Profile (<em>Intune &rarr; Devices &rarr; Enrollment &rarr; Deployment Profiles</em>) and set <strong>Allow pre-provisioned deployment</strong> to <strong>Yes</strong>. On the device at OOBE, press the <strong>Windows key 5 times</strong> and select <strong>Windows Autopilot provisioning</strong>.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/pre-provision#user-driven-mode-with-pre-provisioned-deployment" target="_blank" rel="noopener">Enable Pre-Provisioning Steps &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q26</span><div class="q-title">What are the prerequisites to perform Hybrid Azure AD (Entra) Joined Autopilot?</div></div>
+      <div class="a-body"><p>Intune Connector for Active Directory (ODJ Connector) installed on an on-prem server, delegated AD permissions to create/delete computer objects in the target OU, a <strong>Domain Join configuration profile</strong> in Intune, and network/VPN connectivity to a Domain Controller.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/windows-autopilot-hybrid" target="_blank" rel="noopener">Hybrid Entra Joined Autopilot Guide &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q27</span><div class="q-title">How can we configure the naming convention for an Autopilot device and its limitations?</div></div>
+      <div class="a-body"><p>Set <strong>Apply device name template</strong> in the Autopilot Deployment Profile using <code>%SERIAL%</code> or <code>%RAND:x%</code> (e.g., <code>CORP-%SERIAL%</code> or <code>LT-%RAND:5%</code>). <em>Limitations:</em> Max <strong>15 characters</strong>; only letters, numbers, and hyphens; no spaces or special characters.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/profiles#device-name-template" target="_blank" rel="noopener">Device Name Template Rules &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q28</span><div class="q-title">How can we ensure users can only access the computer after business-critical apps are installed?</div></div>
+      <div class="a-body"><p>In the <strong>Enrollment Status Page (ESP)</strong> policy, set <strong>Block device use until all apps and profiles are installed</strong> to <strong>Yes</strong>, and select the specific required apps under <strong>Block device use until these required apps are installed if they are assigned to the user/device</strong>.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enrollment-status" target="_blank" rel="noopener">Block Device Use in ESP &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q29</span><div class="q-title">Can we provide local admin access to the user on Autopilot devices?</div></div>
+      <div class="a-body"><p>Yes. In the Autopilot Deployment Profile, set <strong>User account type</strong> to <strong>Administrator</strong> (not recommended for security). Alternatively, leave it as <strong>Standard</strong> and grant temporary/scoped admin rights via <strong>Endpoint Privilege Management (EPM)</strong> or <strong>Account Protection</strong> policies.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/profiles" target="_blank" rel="noopener">Autopilot User Account Type &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q30</span><div class="q-title">How can we block Device and User ESP?</div></div>
+      <div class="a-body"><p>In the ESP profile, set <strong>Show app and profile configuration progress</strong> to <strong>No</strong> (skips ESP completely). To skip only User ESP, deploy a custom OMA-URI policy: <code>./Vendor/MSFT/DMClient/Provider/MS DM Server/FirstSyncStatus/SkipUserStatusPage</code> set to <strong>True</strong> (Boolean).</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/windows/client-management/mdm/dmclient-csp#firstsyncstatusskipuserstatuspage" target="_blank" rel="noopener">DMClient CSP: SkipUserStatusPage &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q31</span><div class="q-title">What is the preferred application type used during Autopilot deployment?</div></div>
+      <div class="a-body"><p><span class="hl-green">Win32 apps (<code>.intunewin</code>)</span>. Microsoft recommends avoiding mixing Line-of-Business (LOB <code>.msi</code>) apps with Win32 apps during Autopilot ESP, as MSI installation conflicts can cause ESP timeouts and failures.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/apps/apps-win32-app-management" target="_blank" rel="noopener">Win32 App Management in Intune &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q32</span><div class="q-title">How can we troubleshoot an Autopilot enrollment issue?</div></div>
+      <div class="a-body">
+        <ol>
+          <li>Press <strong><code>Shift + F10</code></strong> during OOBE to open Command Prompt.</li>
+          <li>Run <code>mdmdiagnosticstool.exe -area Autopilot;TPM -cab C:\Temp\Autopilot.cab</code> to gather logs.</li>
+          <li>Review Event Viewer logs (<code>DeviceManagement-Enterprise-Diagnostics-Provider</code> and <code>ModernDeployment-Diagnostics-Provider</code>).</li>
+          <li>Check <code>C:\Windows\ServiceState</code> and <code>C:\ProgramData\Microsoft\IntuneManagementExtension\Logs</code>.</li>
+        </ol>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/troubleshooting" target="_blank" rel="noopener">Windows Autopilot Troubleshooting &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q33</span><div class="q-title">What are the common PowerShell scripts available for troubleshooting Autopilot issues?</div></div>
+      <div class="a-body"><p><code>Get-AutopilotDiagnostics.ps1</code> (reads live or <code>.cab</code> diagnostics), <code>Get-AutopilotDiagnosticsCommunity.ps1</code>, <code>Get-WindowsAutopilotInfo.ps1</code>, and the <code>AutopilotOOBE</code> PowerShell module.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/troubleshooting-faq" target="_blank" rel="noopener">Autopilot Diagnostics &amp; FAQ &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q34</span><div class="q-title">How do you track the Autopilot deployment success rate in an organization?</div></div>
+      <div class="a-body"><p>Use <em>Intune Admin Center &rarr; Devices &rarr; Monitor &rarr; Autopilot deployments (Preview)</em> report, or export logs via <strong>Diagnostic Settings</strong> to <strong>Log Analytics / Power BI</strong> for custom dashboards.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/autopilot-deployments-report" target="_blank" rel="noopener">Monitor Autopilot Deployments Report &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q35</span><div class="q-title">What is the basic pre-check before troubleshooting any Autopilot issue?</div></div>
+      <div class="a-body"><p>Verify internet connectivity &amp; firewall access to Microsoft endpoints, check system date/time accuracy (<code>w32tm /resync</code>), confirm the hardware hash is uploaded and has a deployment profile <strong>Assigned</strong>, verify user licenses, and check TPM 2.0 status (<code>tpm.msc</code> or <code>Get-Tpm</code>).</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/troubleshooting" target="_blank" rel="noopener">Autopilot Pre-Checks &amp; Troubleshooting &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q36</span><div class="q-title">How can we reset the device?</div></div>
+      <div class="a-body"><p><strong>From Intune:</strong> <em>Devices &rarr; Windows &rarr; select device &rarr; Wipe</em> (full factory reset) or <em>Autopilot Reset</em> (retains Wi-Fi/MDM). <strong>Locally:</strong> <em>Settings &rarr; System &rarr; Recovery &rarr; Reset this PC</em> (Remove everything).</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/remote-actions/devices-wipe" target="_blank" rel="noopener">Reset / Wipe Devices in Intune &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q37</span><div class="q-title">What is the difference between Autopilot Reset and Fresh Start?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>Autopilot Reset:</strong> Removes personal files, user accounts, and settings, <strong>while keeping</strong> Wi-Fi, language, Entra ID join, and Intune enrollment intact.</li>
+          <li><strong>Fresh Start:</strong> Removes all pre-installed OEM bloatware and apps and installs a clean Windows image, optionally retaining user data.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/windows-autopilot-reset" target="_blank" rel="noopener">Windows Autopilot Reset &#8599;</a><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/remote-actions/device-fresh-start" target="_blank" rel="noopener">Fresh Start &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q38</span><div class="q-title">Can I use a 3rd-party MDM with Autopilot?</div></div>
+      <div class="a-body"><p>Yes, provided the 3rd-party MDM integrates with <strong>Microsoft Entra ID</strong> and supports Windows MDM auto-enrollment.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/overview" target="_blank" rel="noopener">Autopilot with Third-Party MDM &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q39</span><div class="q-title">How do I get from my wireless network to the corporate network?</div></div>
+      <div class="a-body"><p>During OOBE, connect to Wi-Fi so the device reaches Autopilot/Intune. Once enrolled, Intune pushes a <strong>Wi-Fi profile</strong> (with SCEP/PKCS certificates) for the corporate wireless network, or a <strong>VPN profile</strong> (e.g., Always On VPN) to connect back to internal corporate resources.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/configuration/wi-fi-settings-configure" target="_blank" rel="noopener">Configure Wi-Fi Profiles in Intune &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q40</span><div class="q-title">How many profiles can be assigned to a single device?</div></div>
+      <div class="a-body"><p>Only <strong>1</strong> Autopilot Deployment Profile can be assigned to a single device at a time.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/profiles" target="_blank" rel="noopener">Autopilot Profile Assignment &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q41</span><div class="q-title">Which editions of Windows 10/11 are supported?</div></div>
+      <div class="a-body"><p>Windows 10/11 <strong>Pro</strong>, <strong>Pro Education</strong>, <strong>Pro for Workstations</strong>, <strong>Enterprise</strong>, and <strong>Education</strong>. (<em>Home edition is not supported.</em>)</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/requirements#software-requirements" target="_blank" rel="noopener">Supported Windows Editions &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q42</span><div class="q-title">What happens if the user doesn’t have internet access when signing in?</div></div>
+      <div class="a-body"><p><strong>Entra Joined (existing):</strong> User can still sign in using cached credentials. <strong>During OOBE / Autopilot:</strong> Setup cannot proceed because the device must reach Microsoft Entra ID and the Autopilot service online.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/requirements#networking-requirements" target="_blank" rel="noopener">Autopilot Networking Requirements &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q43</span><div class="q-title">How does Autopilot handle motherboard replacement scenarios?</div></div>
+      <div class="a-body"><p>Replacing the motherboard changes the hardware hash. You must: 1) Delete the old Autopilot device record from Intune (or ask the OEM/repair partner to deregister it), 2) Capture the <strong>new</strong> hardware hash and upload it to Autopilot, and 3) Re-assign the Autopilot deployment profile.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/autopilot-motherboard-replacement" target="_blank" rel="noopener">Autopilot Motherboard Replacement Guidance &#8599;</a></div>
+    </div>
+
+    <div class="qa-card autopilot">
+      <div class="q-header"><span class="q-num">Q44</span><div class="q-title">What is Windows Autopilot Reset?</div></div>
+      <div class="a-body"><p>A fast remote or local reset feature that clears all user data, profiles, and settings from a corporate Windows device, returning it to a business-ready state <strong>without breaking its Entra ID join, Intune enrollment, or Wi-Fi/region settings</strong>.</p></div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/autopilot/windows-autopilot-reset" target="_blank" rel="noopener">Windows Autopilot Reset Guide &#8599;</a></div>
+    </div>
+  </section>
+
+
+  <!-- ================= PART 3: MAC_OS ================= -->
+  <section id="sec-macos" class="section-panel active">
+    <div class="section-title">
+      <span>Mac_OS: Core Troubleshooting, L2/L3 Enterprise &amp; MDM Enrollment</span>
+      <a class="section-ref" href="https://learn.microsoft.com/en-us/intune/intune-service/enrollment/macos-enroll" target="_blank" rel="noopener">Microsoft Learn: macOS Enrollment Hub &#8599;</a>
+    </div>
+
+    <div class="sub-head">Part 1: Core Mac Troubleshooting Q&amp;A (Questions 1–15)</div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q1</span><div class="q-title">What steps would you take if a Mac is running slowly?</div></div>
+      <div class="a-body"><p>First, check for software updates and ensure macOS is up-to-date. Next, review activity using <strong>Activity Monitor</strong> to identify resource-heavy processes. Check for sufficient disk space and clear cache files. Consider disabling unnecessary startup items and checking for malware. Lastly, consider adding more RAM or upgrading to an SSD if hardware limitations are the cause.</p></div>
+      <div class="ref-bar"><span class="ref-label">Ref:</span><a class="ref-link" href="https://support.apple.com/guide/activity-monitor/welcome/mac" target="_blank" rel="noopener">Apple Activity Monitor Guide &#8599;</a></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q2</span><div class="q-title">How would you troubleshoot a Mac that won't start up?</div></div>
+      <div class="a-body"><p>Start by performing a <strong>Safe Boot</strong> by holding down the <code>Shift</code> key during startup (Intel). If the Mac still doesn't start, reset the <strong>SMC</strong> and <strong>PRAM/NVRAM</strong>. Ensure the power supply is working and try using a different power cable. If these steps fail, boot into <strong>Recovery Mode</strong> (<code>Command + R</code> on Intel, or hold Power button on Apple Silicon) and use <strong>Disk Utility</strong> to repair the disk.</p></div>
+      <div class="ref-bar"><span class="ref-label">Ref:</span><a class="ref-link" href="https://support.apple.com/en-us/102575" target="_blank" rel="noopener">Apple: If Your Mac Doesn't Start Up &#8599;</a></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q3</span><div class="q-title">What would you do if the Mac screen is flickering?</div></div>
+      <div class="a-body"><p>Check for software updates and install them if available. Restart the Mac in <strong>Safe Mode</strong> to see if the flickering persists, which can help identify if a startup item or extension is causing the issue. Reset the <strong>PRAM/NVRAM</strong> and <strong>SMC</strong>. If the issue persists, connect an external display to see if it's a hardware problem. Finally, consult Apple Support for further diagnostics.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q4</span><div class="q-title">How would you resolve a Mac that is not connecting to Wi-Fi?</div></div>
+      <div class="a-body"><p>Restart the Mac and the Wi-Fi router. Ensure Wi-Fi is turned on in <em>System Settings/Preferences &rarr; Network</em>. Forget the network and reconnect. Reset the SMC and PRAM/NVRAM. Try using a different user account to see if the problem is user-specific. If these steps fail, delete and recreate the Wi-Fi configuration files found in <code>/Library/Preferences/SystemConfiguration/</code>.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q5</span><div class="q-title">How do you troubleshoot a Mac that is not charging?</div></div>
+      <div class="a-body"><p>Check the power adapter and cable for any visible damage. Try a different power outlet. Reset the SMC. Inspect the MagSafe or USB-C port for debris and clean if necessary. If the battery condition is shown as <strong>"Service Recommended"</strong> in System Information, the battery may need replacement. Lastly, test with another known working charger if possible.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q6</span><div class="q-title">What should you do if an application is unresponsive on a Mac?</div></div>
+      <div class="a-body"><p>Use <strong>Force Quit</strong> (<code>Option + Command + Esc</code>) to close the application. If the application frequently becomes unresponsive, check for updates for the app and reinstall if necessary. Check the <strong>Console</strong> logs for any specific error messages. Ensure the system meets the app's requirements and has enough resources to run it smoothly.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q7</span><div class="q-title">How would you handle a Mac that is not recognizing an external drive?</div></div>
+      <div class="a-body"><p>Check the connection and try a different port or cable. Ensure the drive is powered if it requires external power. Use <strong>Disk Utility</strong> to see if the drive appears there and try to mount it manually. Reset the SMC and PRAM/NVRAM. Check <strong>System Information</strong> under USB or Thunderbolt to ensure the Mac recognizes the port. Finally, check if the drive works on another Mac or PC.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q8</span><div class="q-title">How do you troubleshoot a Mac that's not updating?</div></div>
+      <div class="a-body"><p>Check the network connection to ensure it's stable. Ensure there is enough free space on the Mac for the update. Restart the Mac and try updating again. Check <strong>Apple's System Status</strong> page to see if the update servers are down. Use Safe Mode to try updating. If the issue persists, download the update from the Apple website and install it manually.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q9</span><div class="q-title">What is your approach to resolving kernel panics on a Mac?</div></div>
+      <div class="a-body"><p>Note the error message and log details. Restart the Mac and check for software updates. Boot into <strong>Safe Mode</strong> to determine if the issue persists, which helps identify problematic software. Check recently installed hardware and software for compatibility. Run <strong>Apple Diagnostics</strong> (<code>D</code> key at startup on Intel) to check for hardware issues. If needed, reinstall macOS.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q10</span><div class="q-title">How would you fix a Mac keyboard that is not responding?</div></div>
+      <div class="a-body"><p>Check the connection for wired keyboards or the battery for wireless ones. Try a different USB port. Restart the Mac and reset the SMC and PRAM/NVRAM. Check <em>System Settings/Preferences &rarr; Keyboard</em> to ensure settings are correct. Test the keyboard with another Mac or try another keyboard with the problematic Mac to isolate the issue.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q11</span><div class="q-title">What steps would you take if a Mac’s Bluetooth is not working?</div></div>
+      <div class="a-body"><p>Restart the Mac and the Bluetooth device. Turn Bluetooth off and on again in System Settings/Preferences. Remove and re-pair the Bluetooth device. Reset the Bluetooth module (<code>Option + Shift + click</code> on the Bluetooth icon &rarr; <em>Debug &rarr; Remove all devices and reset the Bluetooth module</em> on older macOS). If problems persist, reset the SMC and PRAM/NVRAM.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q12</span><div class="q-title">How would you address a Mac's speaker not working?</div></div>
+      <div class="a-body"><p>Check the volume settings and ensure mute is not enabled. Go to <em>System Settings/Preferences &rarr; Sound</em> and ensure the correct output device is selected. Test sound with different applications. Restart the Mac and reset PRAM/NVRAM. If external speakers or headphones work, the internal speakers may need repair.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q13</span><div class="q-title">What would you do if Safari is not loading pages on a Mac?</div></div>
+      <div class="a-body"><p>Check the network connection. Clear Safari's cache and cookies. Disable extensions and try loading pages again. Reset Safari to default settings. Ensure macOS and Safari are up-to-date. If the problem persists, check for DNS issues or use a different browser to see if the issue is specific to Safari.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q14</span><div class="q-title">How would you troubleshoot a Mac that is overheating?</div></div>
+      <div class="a-body"><p>Ensure the Mac's vents are not blocked and are clean. Check <strong>Activity Monitor</strong> for resource-heavy processes and terminate them if necessary. Reset the SMC. Ensure the Mac is running the latest macOS version. Consider using a cooling pad. If overheating persists, it might be a hardware issue—contact Apple Support.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q15</span><div class="q-title">How do you fix a Mac that keeps crashing?</div></div>
+      <div class="a-body"><p>Start by identifying patterns or specific actions causing the crashes. Boot into <strong>Safe Mode</strong> to see if the problem occurs. Check for macOS and application updates. Run <strong>Disk Utility</strong> to repair the disk. Reset the SMC and PRAM/NVRAM. Review crash logs in <strong>Console</strong> for specific errors. If hardware issues are suspected, run Apple Diagnostics.</p></div>
+    </div>
+
+    <div class="sub-head">Part 2: Mac Support L2 &amp; L3 Interview Q&amp;A (Enterprise &amp; Advanced)</div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q16</span><div class="q-title">How do Apple Silicon Macs (M1/M2/M3/M4) differ from Intel Macs for Recovery Mode, Safe Mode, and Resets?</div></div>
+      <div class="a-body"><p>On <strong>Intel Macs</strong>, you hold specific startup keys (<code>Command + R</code> for Recovery, <code>Shift</code> for Safe Mode, <code>Option + Command + P + R</code> for NVRAM). On <strong>Apple Silicon Macs</strong>, shut down the Mac, then press and hold the <strong>Power button</strong> until <em>"Loading startup options"</em> appears to enter Recovery Mode. To enter Safe Mode, select the startup disk, hold <code>Shift</code>, and click <em>"Continue in Safe Mode."</em> Manual SMC and NVRAM resets do not exist on Apple Silicon—shutting down for ~30 seconds and powering back on lets the SoC automatically reset those states if needed.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q17</span><div class="q-title">How do you manage and troubleshoot FileVault encryption in an enterprise environment?</div></div>
+      <div class="a-body">
+        <p>FileVault is usually enforced via MDM (Jamf Pro or Microsoft Intune) using a configuration profile that escrows the <strong>Personal Recovery Key (PRK)</strong> to the MDM console. If a user is locked out:</p>
+        <ul>
+          <li>Retrieve the escrowed PRK from Intune/Jamf and use it at the pre-boot screen or in Recovery Mode.</li>
+          <li>Verify encryption status via Terminal using <code>fdesetup status</code>.</li>
+          <li>Check whether a user has a <strong>Secure Token</strong> (<code>sysadminctl -secureTokenStatus &lt;username&gt;</code>), as only a Secure Token holder can unlock FileVault or perform macOS updates on Apple Silicon.</li>
+        </ul>
+      </div>
+      <div class="ref-bar"><span class="ref-label">Microsoft Ref:</span><a class="ref-link" href="https://learn.microsoft.com/en-us/intune/intune-service/protect/encrypt-devices-filevault" target="_blank" rel="noopener">FileVault Encryption with Intune &#8599;</a></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q18</span><div class="q-title">What is the difference between ABM (Apple Business Manager), ADE (Automated Device Enrollment), and MDM?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>ABM:</strong> Apple's central portal where IT purchases apps/books (VPP) and registers corporate-owned serial numbers.</li>
+          <li><strong>ADE (formerly DEP):</strong> The zero-touch enrollment workflow inside ABM that automatically points a new Mac to your MDM server (Intune or Jamf) during Setup Assistant.</li>
+          <li><strong>MDM:</strong> The management tool that enforces policies, deploys apps, pushes Wi-Fi/VPN profiles, manages FileVault, and runs scripts once the Mac is enrolled.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q19</span><div class="q-title">If a Mac enrolled in Intune or Jamf stops checking in or applying policies, how do you troubleshoot it at an L2/L3 level?</div></div>
+      <div class="a-body">
+        <ul>
+          <li>Check basic network/firewall connectivity to <strong>Apple Push Notification service (APNs)</strong> servers.</li>
+          <li>Run <code>profiles status -type enrollment</code> in Terminal to verify MDM enrollment health.</li>
+          <li>Check MDM agent logs: Intune (<code>~/Library/Logs/Microsoft/Intune</code>) or Jamf (<code>/var/log/jamf.log</code>).</li>
+          <li>Force a manual policy sync: Jamf (<code>sudo jamf policy</code>) or Intune (sync via Company Portal / Intune admin center).</li>
+          <li>Ensure the <strong>APNs push certificate</strong> hasn't expired in the MDM tenant (an expired cert breaks check-in for all managed Macs).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q20</span><div class="q-title">What are the key differences between PPPC (TCC), Gatekeeper, and System Extensions?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>PPPC / TCC:</strong> Controls whether apps can access sensitive resources (Camera, Microphone, Screen Recording, Full Disk Access). In enterprise environments, IT pre-approves these via MDM payloads.</li>
+          <li><strong>Gatekeeper:</strong> Ensures only trusted software (App Store or signed/notarized Apple developers) runs on macOS.</li>
+          <li><strong>System Extensions / DriverKit:</strong> Modern, user-space replacements for legacy kernel extensions (<code>.kext</code>), used by EDR/security tools (CrowdStrike, Defender) and VPNs. Safer because a crash won't trigger a kernel panic.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q21</span><div class="q-title">How do you deploy and manage macOS updates in an enterprise fleet?</div></div>
+      <div class="a-body"><p>L2/L3 engineers use <strong>DDM (Declarative Device Management)</strong> or MDM software update deferral policies (usually 14–30 days for minor updates, up to 90 days for major upgrades). Before rolling out a major release like <em>macOS 27 Golden Gate</em>, test critical enterprise apps (VPN, EDR, Office, printing) on a pilot ring. On Apple Silicon Macs, ensure a <strong>Bootstrap Token</strong> is escrowed in MDM so silent background updates run without asking standard users for admin credentials.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q22</span><div class="q-title">How do you analyze a persistent crash or hang using macOS Terminal and Console?</div></div>
+      <div class="a-body">
+        <ul>
+          <li>Open <strong>Console.app</strong> and check Crash Reports (<code>/Library/Logs/DiagnosticReports/</code> and <code>~/Library/Logs/DiagnosticReports/</code>) for <code>.ips</code> files identifying the faulting thread and process.</li>
+          <li>Use the <code>log</code> command in Terminal: <code>log show --predicate 'process == "AppName"' --last 1h</code>.</li>
+          <li>Run <code>spindump</code> or use <em>Activity Monitor &rarr; Sample Process</em> when an app is frozen to see what call stack is hanging.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">Q23</span><div class="q-title">A user on macOS cannot access corporate resources after an Entra ID (Azure AD) password change. What do you check?</div></div>
+      <div class="a-body">
+        <ul>
+          <li>Check <strong>Platform SSO</strong> or <strong>Kerberos SSO Extension</strong> status in System Settings/Menu Bar to verify token sync.</li>
+          <li>Open <strong>Keychain Access</strong> and look for stale passwords, expired certificates, or mismatched login keychain passwords.</li>
+          <li>If the login keychain password is out of sync with the macOS account password, guide the user to update it or reset the login keychain (saved local passwords will need to be re-entered).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-head">Part 3: Mac Support L3 Interview Q&amp;A (Deep Dive)</div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">L3-Q1</span><div class="q-title">How does FileVault encryption work on Apple Silicon Macs, and how do you escrow recovery keys?</div></div>
+      <div class="a-body"><p>On Apple Silicon, storage is encrypted by default via the hardware-dedicated <strong>Secure Enclave</strong> using a <strong>Volume Encryption Key (VEK)</strong>. Enabling FileVault wraps authentication around that key with a user password or recovery key so the system won't decrypt until authenticated. In an enterprise, FileVault is enforced via MDM (Jamf Pro or Microsoft Intune) configured to escrow the <strong>Personal Recovery Key (PRK)</strong> directly to the MDM server—optionally paired with an <strong>Institutional Recovery Key (IRK)</strong> for fleet recovery.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">L3-Q2</span><div class="q-title">What is a TCC / PPPC profile, and why is it critical for L3 Mac support?</div></div>
+      <div class="a-body"><p><strong>TCC (Transparency, Consent, and Control)</strong> protects sensitive resources (Full Disk Access, Screen Recording, Camera, Microphone, Contacts). A <strong>PPPC (Privacy Preferences Policy Control)</strong> payload pushed via MDM pre-approves legitimate enterprise apps (CrowdStrike, SentinelOne, Teams, Zoom) so users aren't blocked by prompts—and security agents can scan silently. <em>Note:</em> Apple restricts silently granting Screen Recording, Camera, and Microphone; MDM can typically only allow standard users to approve those themselves.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">L3-Q3</span><div class="q-title">Explain Secure Token and Bootstrap Token on macOS.</div></div>
+      <div class="a-body"><p>A <strong>Secure Token</strong> is a cryptographic key held by a local user account that authorizes FileVault unlocking, software updates, and adding other Secure Token users. A <strong>Bootstrap Token</strong> is escrowed in the MDM during Automated Device Enrollment (ADE). When a new user or mobile account signs in—or during an MDM-driven OS update on Apple Silicon—the MDM passes the Bootstrap Token to grant that account a Secure Token automatically.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">L3-Q4</span><div class="q-title">Walk through a failing Automated Device Enrollment (ADE / ABM) workflow. Where do you check first?</div></div>
+      <div class="a-body">
+        <ol>
+          <li><strong>Apple Business Manager (ABM):</strong> Confirm the serial number is assigned to the correct MDM server token and the token hasn't expired.</li>
+          <li><strong>MDM Sync:</strong> Check if the device synced into Jamf Pro / Intune and has a valid PreStage Enrollment / Enrollment Profile assigned.</li>
+          <li><strong>APNs Push Certificate:</strong> Confirm the APNs certificate is valid and not expired.</li>
+          <li><strong>Network / Setup Assistant:</strong> Verify unobstructed internet access to <code>albert.apple.com</code>, <code>iprofiles.apple.com</code>, and <code>mdmenrollment.apple.com</code> without SSL inspection breaking certificate pinning.</li>
+          <li><strong>Device Logs:</strong> From Recovery or Terminal during Setup Assistant, inspect <code>/var/log/install.log</code> or run <code>profiles status -type enrollment</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">L3-Q5</span><div class="q-title">How do you handle silent package (<code>.pkg</code>) deployment failures in Jamf Pro or Intune?</div></div>
+      <div class="a-body">
+        <ul>
+          <li>Check MDM policy/agent logs: <code>/var/log/jamf.log</code> (Jamf) or <code>~/Library/Logs/Microsoft/Intune/</code> and <code>/Library/Logs/Microsoft/Intune/</code> (Intune).</li>
+          <li>Verify code signing and notarization, and test locally with <code>sudo installer -pkg /path/to/app.pkg -target / -verboseR</code> to capture preinstall/postinstall script exit codes.</li>
+          <li>For Intune, confirm the <code>.intunemac</code> wrapper was built cleanly and check whether the app requires <strong>Rosetta 2</strong> on Apple Silicon.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">L3-Q6</span><div class="q-title">A Mac is running slowly or spiking CPU/memory. How do you diagnose it via Terminal?</div></div>
+      <div class="a-body">
+        <ul>
+          <li>Run <code>top -o cpu</code> or <code>top -o mem</code> to pinpoint runaway processes.</li>
+          <li>Check disk space and swap pressure with <code>df -h</code> and <code>sysctl vm.swapusage</code> (keep at least 15–20% free disk space).</li>
+          <li>Inspect background LaunchDaemons/LaunchAgents using <code>launchctl list</code> and check <code>/Library/LaunchDaemons</code>, <code>/Library/LaunchAgents</code>, and <code>~/Library/LaunchAgents</code>.</li>
+          <li>Query unified logs: <code>log show --last 15m --predicate 'eventMessage contains "error"'</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">L3-Q7</span><div class="q-title">What commands do you use to troubleshoot DNS, Wi-Fi, and Kerberos / SSO issues?</div></div>
+      <div class="a-body">
+        <ul>
+          <li><strong>DNS &amp; Network:</strong> <code>scutil --dns</code>, <code>dig</code> / <code>nslookup</code>, <code>networksetup -listallhardwareports</code>, and <code>sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder</code>.</li>
+          <li><strong>Kerberos / Identity:</strong> <code>klist</code>, <code>kinit</code>, and <code>dscl</code>.</li>
+          <li><strong>MDM / Profiles:</strong> <code>profiles list</code> or <code>profiles show -type configuration</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">L3-Q8</span><div class="q-title">How do you resolve a Keychain / password mismatch issue after a user changes their corporate password?</div></div>
+      <div class="a-body"><p>Usually the login keychain password is still tied to the old password. Confirm Platform SSO or Kerberos SSO Extension is syncing the new password. Otherwise, open <strong>Keychain Access</strong>, select the login keychain, and update it using the old password under <em>Edit &rarr; Change Password for Keychain "login"</em>. If the old password is lost, move <code>~/Library/Keychains/login.keychain-db</code> aside (or reset via Keychain Access) and let a new one generate—saved local credentials will need to be re-entered.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">L3-Q9</span><div class="q-title">Why do most enterprises move away from traditional Active Directory (AD) binding on macOS, and what replaces it?</div></div>
+      <div class="a-body"><p>Traditional AD binding breaks easily for remote workers without line-of-sight to a Domain Controller, causes Secure Token / FileVault password sync headaches, and complicates off-network password resets. Modern replacements keep the Mac as a local account while integrating identity via <strong>Platform SSO</strong> (Microsoft Entra ID / Okta) or the <strong>Apple Kerberos SSO Extension</strong>.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">L3-Q10</span><div class="q-title">How do you handle an OS upgrade issue where a major macOS release breaks a critical business app across the fleet?</div></div>
+      <div class="a-body">
+        <ol>
+          <li>Immediately pause the Software Update deferral / DDM rollout policy in MDM.</li>
+          <li>Scope the blast radius using smart groups (Jamf) or dynamic device groups (Intune) filtered by OS version.</li>
+          <li>Capture crash logs (<code>~/Library/Logs/DiagnosticReports/</code>) and escalate to the app vendor while validating temporary workarounds.</li>
+          <li>Document root cause and hold future major OS deployments in a pilot ring before broad release.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sub-head">Part 04: Enrollment of Intune and Jamf Deployment (macOS)</div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">04-Q1</span><div class="q-title">What are the mandatory prerequisites before you can enroll any Mac in Intune?</div></div>
+      <div class="a-body">
+        <ul>
+          <li>Active <strong>Apple MDM Push Certificate (APNs)</strong> uploaded once per Intune tenant (renews every 365 days).</li>
+          <li>Supported macOS version and an Intune-licensed user in Microsoft Entra ID.</li>
+          <li>Device platform restrictions configured in Intune (<em>Devices &gt; macOS &gt; Enrollment &gt; Device platform restrictions</em>).</li>
+          <li>MDM Authority set to <strong>Microsoft Intune</strong>.</li>
+          <li>For Automated Device Enrollment (ADE): Active <strong>Enrollment Program Token (<code>.p7m</code>)</strong> linking ABM/ASM to Intune.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">04-Q2</span><div class="q-title">What are the main ways to enroll a macOS device in Intune, and when do you use each?</div></div>
+      <div class="a-body">
+        <table>
+          <thead>
+            <tr><th>Method</th><th>Best For</th><th>User Interaction / Experience</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Automated Device Enrollment (ADE) via ABM</strong></td><td>Brand-new or factory-reset corporate-owned Macs</td><td>Zero-touch during Setup Assistant; locked enrollment prevents users from removing the MDM profile.</td></tr>
+            <tr><td><strong>Manual / User-Driven via Company Portal</strong></td><td>Existing corporate Macs not in ABM, or BYOD personal Macs</td><td>User downloads Company Portal (<code>aka.ms/EnrollMyMac</code>), signs in, and approves the management profile in System Settings.</td></tr>
+            <tr><td><strong>Direct Enrollment (without user affinity)</strong></td><td>Shared, kiosk, or lab Macs with no single primary user</td><td>IT exports an enrollment profile from Intune and installs it directly. Company Portal is not used.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">04-Q3</span><div class="q-title">Why can't users download Company Portal for macOS from the Mac App Store?</div></div>
+      <div class="a-body"><p>Microsoft does not publish the macOS Company Portal app on the Mac App Store or through VPP. Users or admins must download the <code>.pkg</code> installer directly from Microsoft (<a href="https://aka.ms/EnrollMyMac" target="_blank" rel="noopener">https://aka.ms/EnrollMyMac</a>) or push it via Intune after ADE enrollment.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">04-Q4</span><div class="q-title">During ADE, why do we choose "Setup Assistant with modern authentication," and why must the user sign in twice?</div></div>
+      <div class="a-body"><p>Selecting <strong>Setup Assistant with modern authentication</strong> enables MFA, expired password prompts, and full Microsoft Entra ID integration. During Setup Assistant, the first sign-in establishes user affinity and completes MDM enrollment. The Mac isn't fully registered in Microsoft Entra ID until the user signs into the <strong>Company Portal</strong> app once at the desktop—that second sign-in evaluates Conditional Access policies and completes registration.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">04-Q5</span><div class="q-title">What is a Bootstrap Token, and why is it critical on Apple Silicon Macs?</div></div>
+      <div class="a-body"><p>A Bootstrap Token is a secret automatically generated and escrowed to Intune when a Secure Token-enabled user signs in on a managed Mac. It allows Intune to authorize silent macOS software updates and grant Secure Tokens to newly created accounts without prompting standard users for admin credentials. Verify under <em>Devices &gt; By platform &gt; macOS &gt; [Device] &gt; Hardware &gt; Conditional Access &gt; Bootstrap token escrowed</em>.</p></div>
+    </div>
+
+    <div class="qa-card macos">
+      <div class="q-header"><span class="q-num">04-Q6</span><div class="q-title">How do you restrict manual Company Portal enrollment so only company-owned Macs can enroll?</div></div>
+      <div class="a-body">
+        <ol>
+          <li>In Intune, block <strong>Personally owned</strong> devices under <em>Device platform restrictions</em>.</li>
+          <li>Upload the Mac serial numbers under <strong>Corporate device identifiers</strong> so Intune recognizes and allows only those specific company Macs to enroll.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sub-head">Step-by-Step Guide: Option A — Automated Device Enrollment (ADE / Zero-Touch)</div>
+    <div class="step-card"><div class="step-title">1. Create and Sync the Enrollment Program Token (Intune + ABM)</div><div class="a-body"><p>In Microsoft Intune admin center, go to <em>Devices &gt; macOS &gt; Enrollment &gt; Enrollment program tokens</em> &rarr; <strong>Add</strong>. Download the Intune public key, upload it to Apple Business Manager under your MDM server settings, then download the <code>.p7m</code> server token and upload it back into Intune.<br><em>Verification:</em> Token status shows <strong>Active</strong>, and after clicking <strong>Sync</strong>, corporate Mac serial numbers appear under the token's <em>Devices</em> tab.</p></div></div>
+    <div class="step-card"><div class="step-title">2. Create the macOS Enrollment Profile</div><div class="a-body"><p>Select your token &rarr; <em>Profiles &gt; Create profile &gt; macOS</em>. Configure <strong>User affinity:</strong> Enroll with User Affinity; <strong>Authentication method:</strong> Setup Assistant with modern authentication; <strong>Await final configuration:</strong> Yes; <strong>Locked enrollment:</strong> Yes. Assign to devices or set as Default.<br><em>Verification:</em> Profile is listed under <em>Profiles</em> and assigned.</p></div></div>
+    <div class="step-card"><div class="step-title">3. Power On and Complete Setup Assistant</div><div class="a-body"><p>Boot a new or factory-reset Mac, connect to Wi-Fi, and when prompted for Remote Management, enter Microsoft Entra ID credentials (<code>user@company.com</code>) and complete MFA.<br><em>Verification:</em> At the desktop, <em>System Settings &gt; General &gt; Device Management</em> displays the Intune Management Profile and cannot be manually removed.</p></div></div>
+    <div class="step-card"><div class="step-title">4. Complete Entra ID Registration via Company Portal</div><div class="a-body"><p>Open the Company Portal app and sign in with the Entra ID account.<br><em>Verification:</em> In Intune under <em>Devices &gt; macOS</em>, the device shows <strong>Managed</strong>, <strong>Compliant</strong>, and registered in Microsoft Entra ID for Conditional Access.</p></div></div>
+
+    <div class="sub-head">Step-by-Step Guide: Option B — Manual Enrollment (Company Portal App)</div>
+    <div class="step-card"><div class="step-title">1. Verify Platform Restrictions (Intune Admin)</div><div class="a-body"><p>Go to <em>Devices &gt; macOS &gt; Enrollment &gt; Device platform restrictions</em> and confirm Personally owned devices are allowed (or upload the serial under Corporate device identifiers).<br><em>Verification:</em> Policy displays <strong>Allow</strong> for the target group.</p></div></div>
+    <div class="step-card"><div class="step-title">2. Download and Install Company Portal</div><div class="a-body"><p>On the Mac, open <a href="https://aka.ms/EnrollMyMac" target="_blank" rel="noopener">https://aka.ms/EnrollMyMac</a>, download the Company Portal <code>.pkg</code> installer, and install it.<br><em>Verification:</em> Company Portal appears in <em>Applications</em> and launches without error.</p></div></div>
+    <div class="step-card"><div class="step-title">3. Sign In and Download Management Profile</div><div class="a-body"><p>Sign in with the work account, read the privacy prompt, and click <strong>Continue &gt; Download profile</strong>.<br><em>Verification:</em> The <code>.mobileconfig</code> downloads and prompts the user to open System Settings.</p></div></div>
+    <div class="step-card"><div class="step-title">4. Approve the MDM Profile in System Settings</div><div class="a-body"><p>Go to <em>System Settings &gt; General &gt; Device Management</em> (or <em>Privacy &amp; Security &gt; Profiles</em>), select the Management Profile, and click <strong>Install</strong> (enter local admin password if prompted).<br><em>Verification:</em> Company Portal shows <em>You're all set / In compliance</em>, and Intune shows <strong>User approved enrollment: Yes</strong>.</p></div></div>
+  </section>
+
+  <footer class="footer-note">
+    All reference links point to official Microsoft Learn documentation (<code>learn.microsoft.com</code>). Ready for offline viewing, sharing, and printing.
+  </footer>
+
+</div>
+
+<script>
+  let currentTab = 'all';
+
+  function switchTab(tab, btn) {
+    currentTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const secEnroll = document.getElementById('sec-enrollment');
+    const secAuto = document.getElementById('sec-autopilot');
+    const secMac = document.getElementById('sec-macos');
+
+    if (tab === 'all') {
+      secEnroll.classList.add('active');
+      secAuto.classList.add('active');
+      secMac.classList.add('active');
+    } else if (tab === 'enrollment') {
+      secEnroll.classList.add('active');
+      secAuto.classList.remove('active');
+      secMac.classList.remove('active');
+    } else if (tab === 'autopilot') {
+      secEnroll.classList.remove('active');
+      secAuto.classList.add('active');
+      secMac.classList.remove('active');
+    } else {
+      secEnroll.classList.remove('active');
+      secAuto.classList.remove('active');
+      secMac.classList.add('active');
+    }
+    filterCards();
+  }
+
+  function filterCards() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.qa-card');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const parentSection = card.closest('.section-panel');
+      if (!parentSection.classList.contains('active')) return;
+      const text = card.innerText.toLowerCase();
+      if (text.includes(query)) {
+        card.style.display = '';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+</script>
+</body>
+</html>
