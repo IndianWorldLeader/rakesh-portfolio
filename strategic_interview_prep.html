@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategic Interview Prep Hub — Rakesh Kumar Sahu</title>
+  <!-- Pure CSS offline-ready design: Zero external dependencies required -->
+  <style>
+    :root {
+      --bg-sky-top: #e8f3ff;
+      --bg-sky-mid: #f4f9ff;
+      --bg-sky-bottom: #dfecff;
+      --navy-deep: #0b2447;
+      --navy-mid: #19376d;
+      --navy-soft: #334e7c;
+      --electric-blue: #0066ff;
+      --electric-blue-hover: #0050cc;
+      --sky-accent: #0ea5e9;
+      --glass-bg: rgba(255, 255, 255, 0.8);
+      --glass-bg-strong: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(255, 255, 255, 0.96);
+      --card-border: rgba(11, 36, 71, 0.08);
+      --shadow-soft: 0 12px 32px rgba(11, 36, 71, 0.08);
+      --shadow-hover: 0 16px 38px rgba(0, 102, 255, 0.12);
+      --insight-bg: #eff6ff;
+      --insight-border: #bfdbfe;
+      --strategy-bg: linear-gradient(135deg, #f0f9ff 0%, #fffbeb 100%);
+      --strategy-border: #fcd34d;
+      --strategy-accent: #b45309;
+      --code-bg: #f0f6fc;
+      --code-border: #cbdcf0;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --success-border: #a7f3d0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--navy-deep);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(14, 165, 233, 0.18), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(0, 102, 255, 0.14), transparent 34%),
+        radial-gradient(circle at 50% 92%, rgba(56, 189, 248, 0.15), transparent 44%),
+        linear-gradient(160deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 50%, var(--bg-sky-bottom) 100%);
+      min-height: 100vh;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 72px;
+    }
+
+    /* Header */
+    .hero-header {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .brand-block { max-width: 720px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--electric-blue);
+      background: rgba(0, 102, 255, 0.08);
+      border: 1px solid rgba(0, 102, 255, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-header h1 {
+      font-size: clamp(1.5rem, 2.7vw, 2.1rem);
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      margin-top: 6px;
+      font-size: 0.96rem;
+      color: var(--navy-soft);
+    }
+
+    .overall-progress-card {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      min-width: 250px;
+      box-shadow: 0 4px 14px rgba(11, 36, 71, 0.05);
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--navy-mid);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #dceafe;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--electric-blue), var(--sky-accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-sub {
+      margin-top: 7px;
+      font-size: 0.78rem;
+      color: var(--navy-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--electric-blue);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      border-radius: var(--radius-lg);
+      padding: 9px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1 1 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 11px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--navy-mid);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(0, 102, 255, 0.22);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--electric-blue), #1b7bff);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 102, 255, 0.25);
+    }
+
+    .tab-title { font-size: 0.93rem; font-weight: 800; line-height: 1.25; }
+    .tab-meta { font-size: 0.75rem; font-weight: 600; opacity: 0.88; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(11, 36, 71, 0.05);
+    }
+
+    .search-wrap {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.92rem;
+      color: var(--navy-soft);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: 1px solid #c5daf4;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--navy-deep);
+      font-size: 0.91rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--electric-blue);
+      box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.14);
+    }
+
+    .filter-group {
+      display: inline-flex;
+      background: #e6f0fc;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      gap: 3px;
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy-mid);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: #ffffff;
+      color: var(--electric-blue);
+      box-shadow: 0 2px 6px rgba(11, 36, 71, 0.08);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-ghost {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #c5daf4;
+      background: #ffffff;
+      color: var(--navy-mid);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      background: #f0f7ff;
+      border-color: var(--electric-blue);
+      color: var(--electric-blue);
+    }
+
+    .btn-mock {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.25);
+    }
+
+    .btn-mock:hover { opacity: 0.94; }
+
+    /* Tab Banner */
+    .tab-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .tab-banner h2 { font-size: 1.32rem; font-weight: 800; color: var(--navy-deep); }
+    .tab-banner p { font-size: 0.9rem; color: var(--navy-soft); }
+
+    .tab-pill-progress {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--navy-mid);
+    }
+
+    /* Book-style single-column Q&A cards */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .qa-card {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      border-left: 5px solid var(--electric-blue);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .qa-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .qa-card.mastered { border-left-color: #10b981; }
+
+    .qa-card.highlight-mock {
+      box-shadow: 0 0 0 3px #0ea5e9, 0 18px 40px rgba(14, 165, 233, 0.25);
+    }
+
+    .qa-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-number {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--electric-blue);
+      background: #e8f1ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .qa-card.mastered .q-number {
+      color: var(--success-text);
+      background: var(--success-bg);
+    }
+
+    .qa-question {
+      font-size: 1.09rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.38;
+      max-width: 820px;
+    }
+
+    .mastered-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbdcf0;
+      background: #f8fbff;
+      color: var(--navy-mid);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mastered-label input {
+      width: 15px;
+      height: 15px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+
+    .qa-card.mastered .mastered-label {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .btn-primary {
+      padding: 8px 15px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--electric-blue), #1b7bff);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--electric-blue-hover), var(--electric-blue));
+    }
+
+    .btn-copy {
+      padding: 8px 13px;
+      border: 1px solid #c5daf4;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--navy-mid);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--electric-blue);
+      color: var(--electric-blue);
+      background: #f0f7ff;
+    }
+
+    .btn-copy.copied {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    /* Expanded Answer Container */
+    .answer-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed #cbdcf0;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .answer-panel.open {
+      display: flex;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* BOX 1: Strategic Answer (What to Say) */
+    .box-answer {
+      background: var(--insight-bg);
+      border: 1px solid var(--insight-border);
+      border-left: 4px solid var(--electric-blue);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+    }
+
+    .box-title {
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--electric-blue);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .box-body {
+      font-size: 0.95rem;
+      color: var(--navy-deep);
+      line-height: 1.68;
+    }
+
+    /* BOX 2: How to Prepare & Deliver (Role-Specific Strategy) */
+    .box-strategy {
+      background: var(--strategy-bg);
+      border: 1px solid var(--strategy-border);
+      border-left: 4px solid #f59e0b;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }
+
+    .box-strategy .box-title {
+      color: var(--strategy-accent);
+    }
+
+    .box-strategy .box-body {
+      font-size: 0.91rem;
+      color: #3f2e0f;
+      line-height: 1.64;
+    }
+
+    .strategy-tag-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kw-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--navy-mid);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #cbdcf0;
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    /* BOX 3: Optional Commands / Log Paths */
+    .commands-box {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+    }
+
+    .commands-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-mid);
+      margin-bottom: 5px;
+    }
+
+    .commands-box code {
+      display: block;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.83rem;
+      color: #0f294a;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #d5e3f3;
+      border-radius: 7px;
+      padding: 6px 10px;
+      margin-top: 5px;
+      word-break: break-word;
+    }
+
+    .empty-state {
+      text-align: center;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 40px 20px;
+      color: var(--navy-soft);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy-deep);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(11, 36, 71, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 720px) {
+      .app-shell { padding: 14px 12px 52px; }
+      .hero-header { padding: 18px 16px; }
+      .qa-card { padding: 16px 14px; }
+      .overall-progress-card { width: 100%; }
+      .tab-btn { flex: 1 1 46%; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .toolbar, .tabs-bar, .card-actions, .mastered-label, .reset-link, .toast { display: none !important; }
+      .hero-header, .qa-card { box-shadow: none !important; border: 1px solid #cccccc !important; break-inside: avoid; }
+      .answer-panel { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="hero-top">
+        <div class="brand-block">
+          <span class="eyebrow">106 Strategic Q&amp;As &bull; 5 Role Tracks &bull; Offline Ready</span>
+          <h1>Strategic Interview Prep Hub — Rakesh Kumar Sahu</h1>
+          <p class="hero-subtitle">
+            Every card gives you <strong>Box 1: What to Say (Senior Spoken Answer)</strong> and <strong>Box 2: How to Prepare &amp; Deliver (Role-Specific Strategy)</strong> so you answer with executive polish, technical depth, and zero guesswork.
+          </p>
+        </div>
+        <div class="overall-progress-card">
+          <div class="progress-label-row">
+            <span>Overall Mastery</span>
+            <span id="overallPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overallFill"></div>
+          </div>
+          <div class="progress-sub">
+            <span id="overallCount">0 of 106 mastered</span>
+            <button type="button" class="reset-link" id="resetProgressBtn">Reset</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs-bar" id="tabsBar" aria-label="Interview role categories"></nav>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search questions, answers, strategy, or commands..."
+          aria-label="Search interview questions"
+        />
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Filter by practice status">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="practiced">Practiced</button>
+        <button type="button" class="filter-btn" data-filter="unpracticed">Not Practiced</button>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="btn-mock" id="randomMockBtn">&#127922; Random Mock Q</button>
+        <button type="button" class="btn-ghost" id="expandAllBtn">Expand All</button>
+        <button type="button" class="btn-ghost" id="collapseAllBtn">Collapse All</button>
+        <button type="button" class="btn-ghost" id="printBtn">&#128424; Print</button>
+      </div>
+    </div>
+
+    <div class="tab-banner">
+      <div>
+        <h2 id="activeTabTitle">Desktop L2 &amp; L3</h2>
+        <p id="activeTabDesc"></p>
+      </div>
+      <div class="tab-pill-progress" id="tabProgressPill">0 / 22 Mastered</div>
+    </div>
+
+    <main class="qa-list" id="qaList"></main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "rakesh_interview_hub_v2_106";
+
+      // Compact helper to build each Q&A cleanly
+      const qa = (id, q, ans, strat, kws = [], cmds = null) => ({ id, q, ans, strat, kws, cmds });
+
+      const DATA = [
+        {
+          id: "desktop-l2-l3",
+          label: "Desktop L2 & L3",
+          description: "22 real-world Windows 11/10, BSOD, BitLocker, Outlook, networking, AD/Entra ID, hardware, PowerShell, Win32, and security Q&As.",
+          items: [
+            qa("l2-1",
+              "A VIP's Windows 11 laptop hits recurring BSODs after Patch Tuesday. Walk through your L2/L3 root-cause workflow.",
+              "First I stabilize the user with a pre-imaged loaner so their workday doesn't stop. On the faulting laptop I filter Event Viewer System logs for Event ID 41 and BugCheck 1001, pull the minidump from C:\\Windows\\Minidump, and analyze the stop code and offending .sys driver using WinDbg or WhoCrashed. If it correlates with a recent KB, I run sfc /scannow and DISM, verify OEM drivers, roll back only the offending KB/driver, and alert the deployment team before other identical models hit the same crash.",
+              "Testing: Calm stabilization vs. guesswork. Prepare: Know 2 real BSOD examples you fixed. Angle: Always separate user continuity (loaner) from deep root-cause (minidump). Trap to avoid: Saying 'I would immediately reimage the laptop.'",
+              ["Event ID 41", "BugCheck 1001", "Minidump", "User Continuity"],
+              ["eventvwr.msc (System -> Event ID 41, 1001)", "sfc /scannow", "DISM /Online /Cleanup-Image /RestoreHealth", "C:\\Windows\\Minidump"]
+            ),
+            qa("l2-2",
+              "A remote user gets a blue BitLocker recovery screen after a BIOS update. How do you recover securely and prevent repeats?",
+              "I verify the user's identity via an approved secondary channel before ever releasing a 48-digit recovery key. I retrieve the key from Entra ID (Devices > BitLocker keys) or AD/MBAM depending on management mode. After recovery, I explain that BIOS/UEFI or Secure Boot changes altered TPM PCR measurements. Prevention-wise, whenever IT pushes planned BIOS updates, we suspend BitLocker for 1 reboot so TPM re-seals cleanly without locking out users.",
+              "Testing: Security discipline + TPM knowledge. Prepare: Explain both Entra ID and on-prem AD recovery paths. Angle: Zero-trust verification before sharing keys. Trap: Giving out keys purely over an unverified phone call.",
+              ["Entra ID Escrow", "TPM PCR", "Suspend 1 Reboot"],
+              ["manage-bde -status C:", "manage-bde -protectors -disable C: -rebootcount 1"]
+            ),
+            qa("l2-3",
+              "Outlook keeps freezing or failing to open for multiple Windows 11 users. How do you isolate the cause?",
+              "I start Outlook in Safe Mode (outlook.exe /safe). If it runs smoothly, a COM add-in is the culprit and I disable add-ins one by one. If it still fails, I check Exchange/M365 Service Health to rule out a cloud outage, test a fresh Outlook profile, check OST file size/corruption, and verify cached mode settings. I also inspect dsregcmd /status if authentication loops appear.",
+              "Testing: Layered isolation instead of deleting profiles blindly. Prepare: Remember Safe Mode + Service Health check order. Angle: Rule out global cloud outages before spending 30 minutes rebuilding one PC. Trap: Forgetting to back up signatures/PST paths.",
+              ["Safe Mode", "COM Add-ins", "OST Corruption", "Service Health"],
+              ["outlook.exe /safe", "outlook.exe /resetnavpane", "dsregcmd /status"]
+            ),
+            qa("l2-4",
+              "A user's VPN connects, but they cannot access internal file shares or intranet URLs. What are your diagnostic steps?",
+              "Because the tunnel itself is connected, I isolate DNS, routing, and port access. I run ipconfig /all to confirm an internal VPN IP and internal DNS servers, run nslookup on the internal hostname, flush DNS if stale, inspect route print for missing subnets, and test TCP reachability with Test-NetConnection (port 445 for SMB shares, port 443 for intranet).",
+              "Testing: Real networking fundamentals (DNS/routing/ports). Prepare: Rehearse the exact command sequence out loud. Angle: Proving you diagnose split-tunnel and DNS issues in minutes. Trap: Telling the user to reinstall the VPN client as step one.",
+              ["Split-Tunnel DNS", "route print", "Port 445 / 443"],
+              ["ipconfig /all && ipconfig /flushdns", "nslookup intranet.corp.local", "Test-NetConnection -ComputerName filesvr01 -Port 445"]
+            ),
+            qa("l2-5",
+              "Explain `dsregcmd /status` and what you check during SSO or Conditional Access failures.",
+              "I check three sections: Device State (confirming AzureAdJoined and/or DomainJoined match our expected join type), SSO State (verifying AzureAdPrt is YES—if NO, the Primary Refresh Token is missing and causes MFA loops), and NgcSet/Diagnostic Data (checking Windows Hello for Business and token acquisition errors like clock skew or proxy blocks).",
+              "Testing: Modern Entra ID literacy. Prepare: Know what PRT stands for and what breaks it. Angle: Show you can troubleshoot Hybrid vs Cloud-only identity without guessing. Trap: Blindly running /leave without verifying re-registration.",
+              ["AzureAdPrt: YES", "Hybrid Join", "PRT Token", "Clock Skew"],
+              ["dsregcmd /status", "w32tm /query /status", "klist"]
+            ),
+            qa("l2-6",
+              "A laptop hits 100% CPU or Disk continuously. How do you find the real bottleneck?",
+              "I open Resource Monitor and Task Manager to separate CPU, RAM, Disk I/O, and Network pressure. Common culprits are AV real-time scan collisions, Windows Search indexing corruption, pending Windows Updates, runaway browser/Teams processes, or USB-C dock power throttling. I also run powercfg /energy or perfmon /report and verify SSD health and chipset/BIOS versions before proposing hardware replacement.",
+              "Testing: Data-driven hardware vs. software judgment. Prepare: Mention one real example (e.g., AV exclusion or SSD firmware fix). Angle: Saving company budget by avoiding unnecessary laptop replacements. Trap: Immediately ordering more RAM.",
+              ["Resource Monitor", "AV Collisions", "perfmon /report"],
+              ["resmon.exe", "perfmon /report", "powercfg /energy"]
+            ),
+            qa("l2-7",
+              "How do you troubleshoot a corporate laptop that fails to get an IP address (APIPA 169.254.x.x)?",
+              "An APIPA address means the NIC cannot reach a DHCP server. First I confirm link/cable or Wi-Fi SSID/VLAN status, run ipconfig /release and /renew, check Windows DHCP Client service, verify 802.1X certificate/NPS auth if on enterprise Wi-Fi or wired dot1x, and test another port or device to separate local NIC failure from switchport/DHCP scope exhaustion.",
+              "Testing: OSI Layer 1–3 troubleshooting. Prepare: Mention 802.1X authentication and DHCP scope exhaustion. Angle: Fast isolation between endpoint and network infrastructure. Trap: Not checking if other users on the same floor are affected.",
+              ["APIPA 169.254", "802.1X", "DHCP Scope"],
+              ["ipconfig /release && ipconfig /renew", "Get-Service Dhcp"]
+            ),
+            qa("l2-8",
+              "A user's USB-C docking station keeps dropping external monitors and Ethernet intermittently. How do you fix it?",
+              "Dock instability is usually firmware, cable bandwidth, or power-saving settings. I verify the laptop is using the correct wattage power adapter and Thunderbolt/USB-C port, update dock firmware, GPU drivers, and Thunderbolt/BIOS drivers, and disable USB Selective Suspend / PCIe power saving in Device Manager. I swap a known-good cable to isolate hardware faults quickly.",
+              "Testing: Practical hardware & modern hybrid-desk fluency. Prepare: Mention OEM driver/firmware tools (Dell Command, Lenovo Vantage, HP Image Assistant). Angle: Solve dock drops permanently instead of swapping 3 docks in a row. Trap: Only updating Windows display settings.",
+              ["Dock Firmware", "USB-C Wattage", "USB Selective Suspend"],
+              ["pnputil /enum-drivers", "devmgmt.msc"]
+            ),
+            qa("l2-9",
+              "A network printer queue is jammed for an entire floor. How do you clear it cleanly and prevent recurring jams?",
+              "On the print server (or affected workstation), I stop the Print Spooler service, clear stuck .SPL and .SHD files from C:\\Windows\\System32\\spool\\PRINTERS, and restart the spooler. I then check if one user's corrupted PDF or wrong Type 3/Type 4 driver caused the crash, switch to the OEM Universal Print Driver or Type 4 driver, and verify SNMP/bidirectional settings.",
+              "Testing: Server/client spooler mechanics. Prepare: Know the spool folder path. Angle: Restoring floor productivity in under 3 minutes. Trap: Deleting the printer and rebuilding 20 users' mappings unnecessarily.",
+              ["Print Spooler", ".SPL / .SHD", "Universal Print Driver"],
+              ["net stop spooler", "del /Q /F C:\\Windows\\System32\\spool\\PRINTERS\\*.*", "net start spooler"]
+            ),
+            qa("l2-10",
+              "Active Directory vs. Microsoft Entra ID: explain the practical difference for a Desktop L2/L3 engineer.",
+              "Active Directory is on-prem identity using Kerberos/NTLM, OUs, and Group Policies (GPO) requiring line-of-sight or VPN to a Domain Controller. Microsoft Entra ID is cloud-native identity using OAuth2, SAML, and OpenID Connect over HTTPS—powering M365 SSO, Conditional Access, MFA, and Intune policies anywhere in the world without VPN.",
+              "Testing: Core identity transition knowledge. Prepare: Use crisp protocol names (Kerberos/GPO vs OAuth/Conditional Access). Angle: Showing you bridge legacy AD and modern cloud EUC effortlessly. Trap: Calling Entra ID 'just AD in the cloud.'",
+              ["Kerberos vs OAuth", "GPO vs Intune", "Conditional Access"],
+              null
+            ),
+            qa("l2-11",
+              "A user's AD account keeps locking out every 15 minutes even after unlocking it. How do you find the exact source?",
+              "I check the PDC Emulator Security log for Event ID 4740 to identify the exact 'Caller Computer Name' triggering the lockout. The usual culprits are stale cached credentials on a mobile phone ActiveSync profile, mapped network drives, disconnected RDP sessions, Credential Manager entries, or a scheduled task running under the user's old password. After clearing the cached credential on that source device, the lockouts stop immediately.",
+              "Testing: Root-cause precision over repeatedly clicking 'Unlock'. Prepare: Memorize Event ID 4740 + PDC Emulator. Angle: Saves repeated tickets and eliminates user frustration. Trap: Only resetting the password without finding the calling device.",
+              ["Event ID 4740", "PDC Emulator", "Cached Credentials"],
+              ["cmdkey /list  (Inspect Windows Credential Manager)", "net user <username> /domain"]
+            ),
+            qa("l2-12",
+              "What are your top 3 PowerShell commands or scripts you use daily to speed up Desktop L2/L3 support?",
+              "I use PowerShell to replace slow GUI clicks and gather consistent diagnostics: Get-WinEvent for targeted error logs, Get-CimInstance for hardware/BIOS/serial inventory and uptime checks, and Test-NetConnection for port/firewall tests. I also automate repeatable cleanups like clearing temp/Teams caches or querying disk space and battery health across multiple endpoints.",
+              "Testing: Automation mindset vs. manual GUI clicking. Prepare: Name 3 real commands you have run. Angle: Scaling L2/L3 efficiency across hundreds of endpoints. Trap: Saying 'I don't really use PowerShell.'",
+              ["Get-WinEvent", "Get-CimInstance", "Automation"],
+              ["Get-CimInstance Win32_BIOS | Select Manufacturer, SerialNumber, SMBIOSBIOSVersion", "Get-WinEvent -LogName System -MaxEvents 20 -Level Error"]
+            ),
+            qa("l2-13",
+              "A required Win32 app deployed via Intune shows 'Failed' on 30 devices. How do you troubleshoot it?",
+              "I open C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs\\IntuneManagementExtension.log (IME log) in CMTrace and search for the app ID and exit code. I verify the install/uninstall command runs cleanly in SYSTEM context (using PsExec -s -i), validate that the detection rule (registry key, file path, or MSI code) matches exactly after installation, and check disk space and network connectivity.",
+              "Testing: Intune app packaging depth. Prepare: Mention SYSTEM context testing + detection rules. Angle: Proving you fix Win32 failures at the package level. Trap: Blaming the user's laptop without reading IME logs.",
+              ["IME Log", "SYSTEM Context", "Detection Rule", "Exit Code"],
+              ["C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs\\IntuneManagementExtension.log", "psexec -s -i cmd.exe"]
+            ),
+            qa("l2-14",
+              "How do you handle a user who reports they clicked a phishing link and entered their corporate password?",
+              "I treat it as an urgent security incident, not a routine password ticket. I immediately disable or reset their password, revoke all active Entra ID/M365 sessions and refresh tokens, verify MFA methods weren't tampered with, check inbox forwarding rules for malicious persistence, escalate to SOC/Security with the email headers and timestamp, and run an endpoint EDR scan on their laptop.",
+              "Testing: Incident response speed & security maturity. Prepare: Include 'revoke active sessions' and 'check inbox rules'. Angle: Zero blame on the user so employees report phishing fast. Trap: Only resetting the password and closing the ticket.",
+              ["Revoke Sessions", "MFA Check", "Inbox Rules", "SOC Escalation"],
+              null
+            ),
+            qa("l2-15",
+              "Windows 10 to Windows 11 in-place upgrade fails at 75% and rolls back. How do you diagnose why?",
+              "I inspect the setup logs—specifically C:\\$WINDOWS.~BT\\Sources\\Panther\\setuperr.log and setupact.log—using SetupDiag.exe to pinpoint the exact blocker. Usually it's TPM 2.0/Secure Boot disabled in BIOS, MBR instead of GPT partition style, insufficient free disk space (<25–30 GB), or an incompatible legacy AV/VPN driver causing a rollback.",
+              "Testing: Upgrade lifecycle mastery. Prepare: Name SetupDiag and Panther logs. Angle: Systematic log reading over blind retries. Trap: Wiping the machine without checking why the upgrade rolled back.",
+              ["SetupDiag.exe", "Panther Logs", "MBR2GPT", "TPM 2.0"],
+              ["C:\\$WINDOWS.~BT\\Sources\\Panther\\setuperr.log", "mbr2gpt /validate /allowFullOS"]
+            ),
+            qa("l2-16",
+              "OneDrive is stuck on 'Processing changes' or showing sync errors for a user with 200 GB of files. How do you fix it?",
+              "First I pause and check OneDrive for unsupported characters, long file paths (>400 chars), or locked Office files. Next I reset the OneDrive client without losing cloud data using onedrive.exe /reset, verify available local disk space, check Files On-Demand settings, and confirm quota limits in the M365 Admin Center.",
+              "Testing: Safe recovery without data loss. Prepare: Know the /reset command and path-length limits. Angle: Protect user files first. Trap: Telling the user to delete their local OneDrive folder manually.",
+              ["onedrive.exe /reset", "Files On-Demand", "Path Limits"],
+              ["%localappdata%\\Microsoft\\OneDrive\\onedrive.exe /reset"]
+            ),
+            qa("l2-17",
+              "A user's Teams audio/mic fails during meetings only on their Bluetooth headset. How do you troubleshoot?",
+              "I isolate whether it's Windows sound routing, Bluetooth Hands-Free vs. Stereo profile conflict, or Teams device permissions. I check Windows Sound settings to confirm the headset's Hands-Free AG Audio is set cleanly for mic/speaker (or disable duplicate audio endpoints), update Bluetooth/audio drivers, check Windows Privacy mic permissions, and run a Teams test call to verify.",
+              "Testing: Practical hybrid-work L2 speed. Prepare: Mention Hands-Free AG vs Stereo profile. Angle: Fast 2-minute resolution for daily meeting disruptions. Trap: Rebooting repeatedly without checking Windows Privacy settings.",
+              ["Hands-Free Profile", "Teams Test Call", "Mic Privacy"],
+              ["mmsys.cpl (Classic Sound Control Panel)"]
+            ),
+            qa("l2-18",
+              "How do you support a remote user with a completely unbootable laptop (no OS) in another city?",
+              "I run remote hardware diagnostics first (Dell ePSA / HP Diagnostics / Lenovo Diagnostics via phone video call) to rule out dead SSD or motherboard failure. If hardware is healthy and the OS is corrupted, I guide them through Windows Recovery / BitLocker recovery or ship a pre-imaged/Autopilot-ready loaner laptop via overnight courier while issuing a prepaid return box for the broken device.",
+              "Testing: Logistics + remote empathy. Prepare: Mention courier loaner SLAs and BIOS diagnostics. Angle: Minimal downtime for distributed employees. Trap: Keeping a remote user offline for 4 days troubleshooting BIOS.",
+              ["ePSA Diagnostics", "Overnight Loaner", "Autopilot Ready"],
+              null
+            ),
+            qa("l2-19",
+              "How do you decide when to escalate a ticket from L2 to L3 or Infrastructure/Security?",
+              "I escalate when an issue exceeds L2 permissions/scope (e.g., firewall rule changes, Exchange transport rules, global Entra Conditional Access policies) OR shows multi-user/systemic impact pointing to a backend outage. Before escalating, I always attach clean evidence: affected scope, timestamps, exact error codes, logs, and steps already ruled out so L3 can act immediately without repeating my work.",
+              "Testing: Ownership & clean handoff hygiene. Prepare: Describe your 'escalation checklist'. Angle: L3 teams love engineers who escalate with facts, not 'it doesn't work.' Trap: Ping-ponging tickets without screenshots or logs.",
+              ["Evidence Pack", "Scope Check", "No Ping-Pong"],
+              null
+            ),
+            qa("l2-20",
+              "What is Windows Hello for Business (WHfB), and how do you troubleshoot a broken PIN or biometric login?",
+              "WHfB replaces static passwords with asymmetric key pairs tied securely to the device's TPM. If PIN or biometric login fails, I verify Entra token/PRT health via dsregcmd /status, check the NgcSet status, confirm biometric drivers and TPM status (tpm.msc), and if corrupted, guide the user to reset the PIN via 'Forgot my PIN' or clear the Ngc folder safely after password login.",
+              "Testing: Passwordless security knowledge. Prepare: Explain TPM-bound keys vs. simple device PIN. Angle: Aligns with modern Zero Trust initiatives. Trap: Confusing a WHfB PIN with a simple local Windows password.",
+              ["TPM Asymmetric Keys", "NgcSet", "tpm.msc"],
+              ["dsregcmd /status (Check NgcSet : YES)", "tpm.msc"]
+            ),
+            qa("l2-21",
+              "A laptop battery drains in 1 hour after 18 months of use. How do you verify if it needs warranty replacement?",
+              "I generate a Windows battery report (powercfg /batteryreport) and compare Design Capacity vs. Full Charge Capacity. If Full Charge Capacity drops below 70–80% of Design Capacity (or cycle count is excessive), I document the exact wear percentage and open a vendor warranty replacement claim (or order an approved battery swap).",
+              "Testing: Objective hardware evidence before vendor claims. Prepare: Memorize powercfg /batteryreport. Angle: Reduces unnecessary parts spend. Trap: Replacing batteries purely on subjective user complaints.",
+              ["powercfg /batteryreport", "Design vs Full Capacity"],
+              ["powercfg /batteryreport /output C:\\battery.html"]
+            ),
+            qa("l2-22",
+              "You just resolved a tricky L2/L3 issue that took 2 hours. What do you do before closing the ticket?",
+              "I write a clear, searchable root-cause and resolution summary in the ticket, update or create a Knowledge Base (KB) article if it's repeatable so L1 can solve it in 5 minutes next time, verify with the user that everything is stable, and tag the ticket accurately for Problem Management trend reporting.",
+              "Testing: Operational maturity & ticket hygiene. Prepare: Connect ticket closure to FCR and KB deflection. Angle: You make the entire support team faster—not just yourself. Trap: Closing tickets with 'Fixed' or 'Done.'",
+              ["KB Deflection", "Root Cause Notes", "User Verification"],
+              null
+            )
+          ]
+        },
+        {
+          id: "desktop-ops-lead",
+          label: "Desktop Ops Lead",
+          description: "22 strategic leadership Q&As covering SLA breaches, VIP triage, underperforming teams, ITIL, P1 bridges, KPIs, handovers, compliance, and your career story.",
+          items: [
+            qa("lead-1",
+              "You have high ticket volume, limited engineers, and imminent SLA breaches. How do you triage and protect service levels?",
+              "I shift immediately from FIFO to impact-and-urgency triage. First, I isolate P1/P2 outages and client/revenue blockers for senior engineers. Second, I scan for recurring patterns—if 15 tickets report the same VPN error, I trigger one Problem/Major Incident record instead of burning hours on 15 symptoms. Third, I proactively send realistic ETAs to stakeholders BEFORE the SLA breaches, because surprise breaches erode trust far more than communicated delays.",
+              "Testing: ITSM leadership under pressure. Prepare: Use the phrase 'impact-and-urgency over FIFO.' Angle: Balance immediate fire control with long-term deflection. Trap: Telling your team to 'just work faster.'",
+              ["Impact vs Urgency", "Pattern Clustering", "Proactive ETAs"],
+              null
+            ),
+            qa("lead-2",
+              "Two critical users need help simultaneously: a manager with a broken laptop and a consultant entering a client presentation in 10 minutes. Who gets priority?",
+              "I prioritize business urgency and client/revenue impact over org-chart hierarchy—while managing both relationships respectfully. I immediately give the consultant a fast workaround (pre-imaged loaner laptop or conference room PC/web Teams) so the client meeting starts on time. At the same moment, I update the manager transparently with a firm ETA and assign an L2 engineer to start diagnostics immediately.",
+              "Testing: Objective prioritization vs. title bias. Prepare: Emphasize fast workaround + dual communication. Angle: Both users feel respected and business revenue is protected. Trap: Making the consultant miss the client pitch just to please a title.",
+              ["Business Impact", "Fast Workaround", "Executive Diplomacy"],
+              null
+            ),
+            qa("lead-3",
+              "Out of a larger support team, 5 engineers are consistently underperforming on SLA and reopen rates. How do you manage this without hurting morale?",
+              "When multiple engineers struggle together, I diagnose process, tooling, and clarity first—not motivation. I audit 30 days of metrics (FCR, reopen rate, CSAT, handle time) to find exact skill or KB gaps. I run private 1:1s with clear 30-day measurable targets, pair them with top performers for shadowing, and track weekly wins. If effort/behavior still lags after fair coaching, I document objective milestones and move to a formal PIP so high performers aren't punished.",
+              "Testing: Fair accountability + coaching leadership. Prepare: Mention exact KPIs (FCR, reopen rate, CSAT). Angle: Protect team morale AND high performers simultaneously. Trap: Publicly calling out underperformers in team meetings.",
+              ["Diagnostic Coaching", "FCR & Reopen Rate", "Fair PIP"],
+              null
+            ),
+            qa("lead-4",
+              "What is a realistic engineer-to-user staffing ratio for a hybrid Desktop Support team?",
+              "Typically around 1:150 to 1:200 users for a mature hybrid environment with Intune/Autopilot, strong self-service, and good KB deflection—and closer to 1:100 to 1:120 if there's heavy walk-up VIP support, frequent hardware refreshes, or legacy unstandardized apps. I justify headcount using actual ticket-per-user data and seasonal onboarding spikes, never gut feel.",
+              "Testing: Workforce planning & budget literacy. Prepare: Know the 1:150–1:200 benchmark. Angle: Tie headcount requests to ticket volume and SLA targets. Trap: Saying 'it depends' without giving numbers.",
+              ["1:150–1:200 Ratio", "Ticket-per-User", "Data-Backed"],
+              null
+            ),
+            qa("lead-5",
+              "Explain the practical difference between Incident, Problem, and Change Management in daily desktop operations.",
+              "Incident Management restores normal service fast (e.g., providing a workaround when Outlook crashes). Problem Management eliminates the recurring root cause permanently (e.g., finding a bad add-in or GPO conflict across 500 laptops). Change Management protects stability when rolling out the fix or monthly patch—using pilot rings, backout plans, and CAB approvals so Friday changes don't become Monday P1 outages.",
+              "Testing: Practical ITIL vs. textbook memorization. Prepare: Give 1 real desktop example for each. Angle: Showing ITIL reduces ticket volume over time. Trap: Reciting dry dictionary definitions.",
+              ["Restore Fast", "Kill Root Cause", "Pilot & Backout"],
+              null
+            ),
+            qa("lead-6",
+              "Walk me through how you run a Major Incident (P1) bridge call affecting 300+ remote users.",
+              "I assign clear roles immediately: Technical Lead (drives troubleshooting), Scribe (logs timeline and actions), and Communications Lead (sends concise executive updates every 30 minutes). We keep the bridge disciplined—only active problem-solvers on mic—focus first on containment/workaround before deep RCA, and once restored, schedule a blameless Post-Incident Review (PIR) with dated action items.",
+              "Testing: Command presence in high-stress outages. Prepare: Memorize the 3 bridge roles (Tech, Scribe, Comms). Angle: Calm, structured leadership prevents chaos on executive calls. Trap: Letting 40 people talk over each other on the bridge.",
+              ["Bridge Roles", "30-Min Updates", "Blameless PIR"],
+              null
+            ),
+            qa("lead-7",
+              "Which KPIs do you track weekly as a Desktop Ops Lead, and which single metric warns you first of silent issues?",
+              "I track SLA attainment, First Contact Resolution (FCR), Reopen Rate, CSAT, Average Handle Time (AHT), Ticket Backlog Aging, and MTTR. The earliest silent warning metric is Reopen Rate (paired with rising FCR complaints): if SLA looks green at 98% but reopen rate climbs, engineers are rushing half-baked closures just to beat the clock.",
+              "Testing: Metric maturity—spotting gaming of SLAs. Prepare: Explain why Reopen Rate catches false SLA greens. Angle: Quality + speed, never speed alone. Trap: Only tracking total tickets closed.",
+              ["Reopen Rate", "FCR", "Backlog Aging", "CSAT"],
+              null
+            ),
+            qa("lead-8",
+              "How do you systematically reduce L1/L2 ticket volume over 90 days?",
+              "First I run a Pareto analysis (80/20 rule) on the top 10 ticket categories. Usually 30–40% of volume comes from password resets, app installs, VPN drops, and Outlook/Teams caches. I eliminate those at the source via self-service password reset (SSPR), Intune Company Portal self-service apps, plain-English KB articles, and Proactive Remediation scripts that auto-fix issues before users even file tickets.",
+              "Testing: Shift-left & proactive mindset. Prepare: Mention Pareto analysis + SSPR + Proactive Remediation. Angle: Measurable ticket deflection percentage (e.g., 20–30%). Trap: Just hiring more L1 agents to absorb growth.",
+              ["Pareto 80/20", "SSPR", "Shift-Left", "Auto-Remediation"],
+              null
+            ),
+            qa("lead-9",
+              "How do you manage seamless shift handovers for a global follow-the-sun support team?",
+              "I standardize a crisp 10-minute written handover template before every shift change covering: active P1/P2 incidents, VIP open items, pending vendor escalations, upcoming changes/maintenance windows, and aged SLA risks. Every handed-over ticket must have a named next owner and next action timestamp—no orphan tickets falling between time zones.",
+              "Testing: Global ops discipline. Prepare: Name the 5 handover bullets. Angle: Zero dropped balls across India/EMEA/US shifts. Trap: Relying purely on verbal Slack messages.",
+              ["Handover Template", "Zero Orphan Tickets", "Next Action Time"],
+              null
+            ),
+            qa("lead-10",
+              "How do you manage hardware vendors (Dell/HP/Lenovo/Apple) when repeated laptop defects or delayed RMAs hurt your SLA?",
+              "I track vendor performance quantitatively—DOA rate, RMA turnaround time, and repeat motherboard failures by model. For escalations, I bundle documented diagnostic codes (ePSA/battery/dump logs) and push for Account Manager executive escalations, spare buffer-stock commitments, and SLA credit reviews during quarterly business reviews (QBRs).",
+              "Testing: Commercial & vendor accountability. Prepare: Mention QBRs and buffer stock. Angle: Treating vendors as SLA partners, not order takers. Trap: Complaining without tracking defect rates.",
+              ["Vendor QBRs", "RMA Turnaround", "Buffer Stock"],
+              null
+            ),
+            qa("lead-11",
+              "How do you govern onboarding and offboarding so zero departed employees keep access or company laptops?",
+              "I link both workflows directly to HRIS triggers with SLA-bound checklists. Offboarding prioritizes security first: disable Entra ID/AD account, revoke active tokens/sessions, wipe corporate data via Intune, reclaim M365/SaaS licenses, and track laptop return logistics with CMDB updates. Monthly audits compare HR termination lists against AD/Entra active accounts and Intune check-ins.",
+              "Testing: Audit readiness & security governance. Prepare: Stress immediate session revocation + HR-to-AD reconciliation. Angle: Protects company data and saves unused license spend. Trap: Waiting until the laptop arrives back to disable access.",
+              ["HRIS Triggers", "Session Revocation", "CMDB Audit"],
+              null
+            ),
+            qa("lead-12",
+              "How do you handle a 90-day inactive AD/Entra ID account compliance audit cleanly without breaking service accounts?",
+              "I pull all accounts with lastLogonTimestamp older than 90 days and segment them: separate human user accounts from service accounts, shared mailboxes, and users on approved extended leave (HR verified). Human accounts get moved to a disabled Quarantine OU (or disabled in Entra) for 30 days before permanent deletion—giving a safe rollback window if someone unexpectedly returns.",
+              "Testing: Compliance hygiene with operational safety. Prepare: Mention Quarantine OU + service account exclusions. Angle: Zero surprise outages during audits. Trap: Bulk-deleting all 90-day inactive accounts immediately.",
+              ["90-Day Audit", "Quarantine OU", "Service Accounts"],
+              null
+            ),
+            qa("lead-13",
+              "How do you address the 1-year career gap on your resume since September 2025?",
+              "After my role at CSG International Systems ended in September 2025 due to corporate downsizing, I took time to manage a personal family matter that required my attention. During that period, I stayed hands-on by building Hyper-V labs for Windows 11, Autopilot, Intune, and Entra ID aligned with MD-102 and SC-300. Everything at home is completely settled now, I'm relocated to Bengaluru as an immediate joiner, and I'm fully focused on my next long-term Lead role.",
+              "Testing: Confidence, honesty, and immediate readiness. Prepare: Practice this in under 40 seconds with zero apology tone. Angle: Pivot quickly to lab sharpness + immediate Bengaluru availability. Trap: Oversharing personal drama or sounding defensive.",
+              ["Brief & Neutral", "Hyper-V Intune Lab", "Immediate Joiner"],
+              null
+            ),
+            qa("lead-14",
+              "A department head refuses to move from legacy GPOs to Intune because they fear losing security controls like USB blocking. How do you respond?",
+              "I validate their security priority first, then show how Intune actually strengthens protection for remote workers: legacy GPOs only apply on corporate networks/VPN, whereas Intune Settings Catalog and ASR device-control rules enforce USB blocking anywhere on home Wi-Fi. I offer a 2-week pilot on 5 devices in their department so they verify compliance firsthand before full rollout.",
+              "Testing: Consultative influence without pulling rank. Prepare: Use '2-week pilot' as your closing move. Angle: Turn a skeptical stakeholder into a champion. Trap: Arguing policy mandates without showing proof.",
+              ["Empathy First", "Off-Network Security", "2-Week Pilot"],
+              null
+            ),
+            qa("lead-15",
+              "How do you present monthly Desktop Operations performance to non-technical executives (VP/CIO)?",
+              "Executives don't want 20 slides of raw ticket logs. I deliver a 1-page scorecard tied to business impact: SLA & CSAT trends, top 3 recurring friction points costing employee productivity, patch/security compliance %, cost savings from license/hardware reclamation, and our next 30-day automation priority with clear risk/ask.",
+              "Testing: Executive communication clarity. Prepare: Focus on productivity, risk, and cost. Angle: Sound like a business partner running an operation, not just a ticket lead. Trap: Showing Event IDs or raw PowerShell output to a VP.",
+              ["1-Page Scorecard", "Risk & Cost", "Business Impact"],
+              null
+            ),
+            qa("lead-16",
+              "How do you mentor L1 engineers to grow into confident L2 specialists?",
+              "I give structured shadowing on live L2 tickets, assign low-risk Intune/AD/KB ownership tasks so they build confidence safely, run bi-weekly 30-minute lab/troubleshooting sessions on real escalated issues, and tie clear certification milestones (like MD-102 or ITIL) to their growth plan. Promoting from within boosts retention and strengthens team depth.",
+              "Testing: Talent development & retention mindset. Prepare: Share a brief real example of an engineer you mentored. Angle: Build a self-sustaining bench, not single points of failure. Trap: Hoarding all L2/L3 work yourself.",
+              ["Shadowing", "MD-102 Path", "Internal Bench"],
+              null
+            ),
+            qa("lead-17",
+              "How do you handle burnout and high stress on a support team during major migrations or peak months?",
+              "I monitor ticket load distribution weekly so top performers aren't quietly carrying 40% of the queue. During big migrations, I rotate shift coverage, protect heads-down focus time by deflecting non-urgent requests, celebrate milestone wins publicly, and ensure engineers actually disconnect after on-call rotations.",
+              "Testing: Sustainable people leadership. Prepare: Mention balanced queue distribution. Angle: Lower attrition protects institutional knowledge. Trap: Treating burnout with pizza instead of workload balancing.",
+              ["Load Balancing", "On-Call Recovery", "Retention"],
+              null
+            ),
+            qa("lead-18",
+              "You discover a team member has been closing tickets prematurely just to hit their SLA target. How do you handle it?",
+              "I address it privately with objective ticket examples—not public embarrassment. I reinforce that customer outcome matters more than artificial green metrics, inspect why they felt pressured (high queue load vs. misunderstanding policy), adjust expectations clearly, and track their reopen rate and CSAT closely over the next 30 days.",
+              "Testing: Integrity & balanced KPI governance. Prepare: Connect directly to 'reopen rate.' Angle: Coach the root pressure while setting a firm quality standard. Trap: Ignoring it because the dashboard looks green.",
+              ["Integrity", "Private Feedback", "Reopen Rate Check"],
+              null
+            ),
+            qa("lead-19",
+              "How do you manage IT Asset Lifecycle & hardware refresh planning for a 1,000-user company?",
+              "I standardize a 3-to-4-year laptop refresh cycle aligned with warranty expiration and OS readiness (e.g., TPM 2.0/Win 11 24H2+). Each quarter I reconcile CMDB against Intune check-ins to spot aged devices, batch procurements in waves for volume discounts, redeploy lightly used offboarded laptops as loaners, and ensure certified NIST-compliant data wiping/e-waste disposal certificates for retired hardware.",
+              "Testing: Financial + compliance lifecycle ownership. Prepare: Mention 3–4 year cycle and certified e-waste wiping. Angle: Predictable budgeting with zero audit gaps. Trap: Waiting for laptops to die before budgeting replacements.",
+              ["3–4 Yr Cycle", "CMDB vs Intune", "Certified Wipe"],
+              null
+            ),
+            qa("lead-20",
+              "Tell me about a time you improved a broken desktop process and what measurable result you achieved.",
+              "Frame using STAR: Situation (manual imaging/slow onboarding taking 2–3 days or high repeat VPN tickets), Task (cut turnaround time without adding headcount), Action (standardized checklists, KB deflection, Win32 packaging/Autopilot prep, and daily huddle triage), Result (cut onboarding prep time by 50%+, improved SLA/CSAT consistency, and reduced repeat L1 escalations).",
+              "Testing: Proven impact with numbers. Prepare: Pick one concrete CSG story with exact before/after numbers. Angle: Quantify time saved or SLA gained. Trap: Telling a story with no measurable result.",
+              ["STAR Format", "Before/After Metric", "CSG Story"],
+              null
+            ),
+            qa("lead-21",
+              "How do you stay ready for internal IT security/ISO/SOC2 audits year-round?",
+              "Instead of scrambling the week before an audit, I bake compliance into monthly BAU: BitLocker/FileVault encryption % dashboards, Intune patch compliance tracking, 90-day inactive AD/Entra account cleanups, offboarding session-revocation logs, and CMDB asset verification. When auditors ask for evidence, I export clean reports in minutes.",
+              "Testing: Audit readiness mindset. Prepare: Name 4 specific evidence artifacts. Angle: Zero panic during SOC2/ISO27001 reviews. Trap: Treating audits as a once-a-year emergency project.",
+              ["Continuous BAU", "SOC2 / ISO27001", "Evidence Ready"],
+              null
+            ),
+            qa("lead-22",
+              "Why should we hire you as our Desktop IT Support Lead over other experienced candidates?",
+              "I bring a rare mix of 10+ years of hands-on enterprise desktop leadership (leading teams up to 6 engineers in global environments like CSG) PLUS up-to-date modern workplace depth across Windows 11, Autopilot, Intune patching, Entra ID, and macOS. I don't just manage queues—I stabilize operations, coach engineers, defend SLAs with executives, and drive proactive automation from day one.",
+              "Testing: Executive self-positioning & confidence. Prepare: Tailor the last sentence to their specific tech stack. Angle: Immediate plug-in value as a player-coach Lead. Trap: Sounding generic ('I am hardworking and a team player').",
+              ["Player-Coach Lead", "10+ Yrs + Intune", "Day-1 Impact"],
+              null
+            )
+          ]
+        },
+        {
+          id: "macos-support",
+          label: "macOS Support",
+          description: "20 real-world Apple Business Manager, ADE, APNs, FileVault, Gatekeeper/SIP, Jamf vs Intune, Platform SSO, Terminal, and Apple Silicon Q&As.",
+          items: [
+            qa("mac-1",
+              "How does Apple Business Manager (ABM) with Automated Device Enrollment (ADE) work?",
+              "Reseller-linked Mac serial numbers sync automatically into ABM and point to our MDM server token (Jamf Pro or Intune). On first boot, Setup Assistant checks Apple's activation servers, pulls the MDM profile automatically, and enforces supervised management that standard users cannot bypass—silently deploying FileVault, Wi-Fi, VPN, and required apps.",
+              "Testing: Zero-touch macOS provisioning. Prepare: Compare it cleanly to Windows Autopilot. Angle: Proving cross-platform EUC fluency. Trap: Confusing ABM enrollment with manually downloading a profile from a website.",
+              ["ABM + ADE", "Supervised Mode", "Zero-Touch"],
+              ["sudo profiles status -type enrollment", "sudo profiles renew -type enrollment"]
+            ),
+            qa("mac-2",
+              "What happens if your APNs (Apple Push Notification service) certificate expires, and how do you prevent it?",
+              "If APNs expires without renewal, your MDM instantly loses push communication with all managed Macs/iPhones—you cannot push commands, apps, FileVault rotations, or wipes. You MUST renew it yearly using the EXACT same Apple ID (never generate a brand-new cert). To prevent outages, I store the Apple ID in a shared team vault (not an individual's email) and set 60/30/15-day calendar alerts.",
+              "Testing: Operational continuity awareness. Prepare: Stress 'same Apple ID renewal.' Angle: Shows you protect the organization from a catastrophic MDM disconnect. Trap: Saying 'just create a new APNs cert.'",
+              ["Same Apple ID", "Shared Vault", "60/30-Day Alert"],
+              null
+            ),
+            qa("mac-3",
+              "How do you manage FileVault encryption and recover a locked-out Mac?",
+              "We enforce FileVault via an MDM profile that escrows the Personal Recovery Key (PRK) securely in Jamf Pro or Intune with automatic key rotation. On lockout, I verify user identity, retrieve the PRK from MDM, unlock the volume at login or Recovery Mode, and reset the password cleanly so the login keychain stays aligned.",
+              "Testing: macOS encryption governance. Prepare: Know PRK + escrow verification. Angle: Zero unrecoverable encrypted Macs. Trap: Turning off FileVault permanently after unlocking.",
+              ["FileVault PRK", "MDM Escrow", "Key Rotation"],
+              ["fdesetup status", "fdesetup list"]
+            ),
+            qa("mac-4",
+              "Explain Gatekeeper, XProtect, and System Integrity Protection (SIP) in macOS.",
+              "Gatekeeper verifies downloaded apps are signed by an identified Apple developer and notarized before first launch. XProtect is Apple's built-in signature-based malware scanner that updates silently in the background. SIP (System Integrity Protection) locks down core macOS system files and processes so even root/admin users cannot tamper with them.",
+              "Testing: macOS defense-in-depth knowledge. Prepare: Keep each definition to 1 crisp sentence. Angle: Never disable SIP/Gatekeeper globally for one tool. Trap: Mixing up Gatekeeper with FileVault.",
+              ["Notarization", "XProtect", "SIP Protection"],
+              ["csrutil status", "spctl --status"]
+            ),
+            qa("mac-5",
+              "What is the difference between LaunchDaemons and LaunchAgents on macOS?",
+              "LaunchDaemons run system-wide in the background as root (or a specified service user) at boot—even before anyone logs in—stored in /Library/LaunchDaemons. LaunchAgents run per-user after login in the user's graphical session—stored in /Library/LaunchAgents (all users) or ~/Library/LaunchAgents (single user).",
+              "Testing: Core macOS architecture depth. Prepare: Memorize the 3 folder paths. Angle: Critical for debugging security agents and MDM helpers. Trap: Putting a GUI agent inside LaunchDaemons.",
+              ["Boot vs Login", "/Library/LaunchDaemons", "Session Context"],
+              ["ls -la /Library/LaunchDaemons /Library/LaunchAgents"]
+            ),
+            qa("mac-6",
+              "Jamf Pro vs. Microsoft Intune for macOS management: when do you recommend each?",
+              "Intune is cost-effective and unified when an organization is heavily Microsoft 365-licensed and has straightforward macOS requirements (compliance, FileVault, basic apps, Platform SSO). Jamf Pro excels in large, Mac-heavy fleets needing day-zero Apple OS support, deep scripting/Extension Attributes, rich Self Service catalogs, and advanced patch automation.",
+              "Testing: Tool-selection strategy over brand bias. Prepare: Tie choice to fleet size, budget, and licensing. Angle: Shows balanced Lead-level vendor judgment. Trap: Claiming one tool is always better for every company.",
+              ["M365 Licensing", "Day-Zero Apple", "Fleet Size"],
+              null
+            ),
+            qa("mac-7",
+              "How does Platform SSO solve legacy Active Directory binding pain on macOS?",
+              "Legacy AD binding broke Kerberos tickets, caused password-sync loops, and corrupted keychains for remote Mac users without VPN. Platform SSO (with Entra ID) keeps the Mac as a local account linked directly to Entra ID (Password or Secure Enclave mode), giving seamless cloud SSO for M365 apps and reliable password sync anywhere without DC line-of-sight.",
+              "Testing: Modern macOS identity architecture. Prepare: Contrast AD bind vs Platform SSO. Angle: Major reduction in Mac password tickets. Trap: Recommending AD binding for remote laptops.",
+              ["Unbind AD", "Secure Enclave", "Entra Platform SSO"],
+              ["dsconfigad -show", "app-sso platform -s"]
+            ),
+            qa("mac-8",
+              "How do Apple Silicon (M1/M2/M3/M4) Macs enter Recovery Mode and when do you use DFU Restore?",
+              "On Apple Silicon, you shut down the Mac, then press and HOLD the Power button until 'Loading startup options' appears. You use DFU Restore (via a second Mac running Apple Configurator) when macOS Recovery itself is corrupted or firmware/iBoot needs a clean low-level restore—wiping the SSD and reinstalling fresh firmware and macOS.",
+              "Testing: Modern Apple hardware proficiency. Prepare: Contrast Intel (Cmd+R) vs Apple Silicon (Hold Power). Angle: Saves unnecessary Apple Store hardware swaps. Trap: Telling an M3 user to hold Command + R.",
+              ["Hold Power Button", "DFU Restore", "Apple Configurator"],
+              null
+            ),
+            qa("mac-9",
+              "What are your go-to macOS Terminal commands for troubleshooting enrollment, updates, directory users, and logs?",
+              "I rely on profiles for MDM enrollment status, softwareupdate to check/trigger OS updates, dscl to inspect local user accounts and group memberships, and log show to stream structured unified logs for specific subsystems or crash windows.",
+              "Testing: Hands-on Terminal comfort. Prepare: Keep 4 exact commands ready. Angle: Fast L2/L3 macOS diagnostics without GUI hunting. Trap: Knowing only Finder and System Settings.",
+              ["profiles", "softwareupdate", "dscl", "log show"],
+              ["sudo profiles status -type enrollment", "softwareupdate --list", "dscl . -list /Users", "log show --last 15m --predicate 'eventMessage contains \"error\"'"]
+            ),
+            qa("mac-10",
+              "A Mac user reports frequent Wi-Fi drops in the office. How do you diagnose it accurately?",
+              "I Option-click the Wi-Fi icon to read RSSI (signal strength), Noise, SNR, Tx Rate, and channel/band (2.4 vs 5/6 GHz). I run Wireless Diagnostics if needed, verify DNS and captive portal/802.1X certificate validity, flush DNS cache, and check whether roaming between access points is causing packet loss.",
+              "Testing: Real macOS RF/network diagnostics. Prepare: Remember Option + Click Wi-Fi menu. Angle: Pinpoint weak APs or 802.1X drops fast. Trap: Only toggling Wi-Fi off and on.",
+              ["Option+Click Wi-Fi", "RSSI / SNR", "Flush DNS"],
+              ["sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder"]
+            ),
+            qa("mac-11",
+              "How do you rebuild a corrupted Outlook for Mac profile without losing data?",
+              "First I confirm mail is cloud-synced on Exchange/M365 (exporting any 'On My Computer' local folders to .olm first). Then I clear cache/reset preferences or create a fresh identity via Outlook Profile Manager (or clear the UBF8T346G9.Office container for New Outlook), sign back in, and verify sync finishes cleanly.",
+              "Testing: Data-safe Mac Office support. Prepare: Mention 'On My Computer' backup first! Angle: Zero accidental data loss. Trap: Wiping the Outlook container without checking local folders.",
+              [".OLM Backup", "Profile Manager", "UBF8T346G9.Office"],
+              null
+            ),
+            qa("mac-12",
+              "A Mac user keeps getting 'Keychain wants to use your confidential information' password popups after changing their password. Why and how do you fix it?",
+              "This happens when the user's login password changed outside the Mac (e.g., in M365/Entra) so the Login Keychain is still encrypted with the OLD password. If they remember the old password, I update the Login Keychain password in Keychain Access to match the new login password. If forgotten, I safely reset the default Login Keychain (moving the old one aside) so macOS creates a fresh synced keychain.",
+              "Testing: Signature real-world Mac ticket. Prepare: Explain old vs new keychain sync clearly. Angle: Fix it permanently in 2 minutes. Trap: Guessing passwords until the user gets locked out.",
+              ["Old Password Sync", "Keychain Access", "Reset Default"],
+              null
+            ),
+            qa("mac-13",
+              "A Mac cannot print to a corporate AirPrint or networked printer. How do you troubleshoot CUPS?",
+              "I check the printer queue and CUPS status via System Settings or the local CUPS web interface (http://localhost:631 when enabled), verify mDNS/Bonjour reachability on the subnet, confirm whether the printer uses AirPrint/IPP or a vendor driver, reset stuck queues, and re-add using the exact IP/IPP queue.",
+              "Testing: macOS printing internals. Prepare: Mention CUPS + AirPrint/IPP + Bonjour. Angle: Solves cross-VLAN AirPrint failures quickly. Trap: Only rebooting the Mac.",
+              ["CUPS :631", "AirPrint / IPP", "Bonjour"],
+              ["lpstat -p -d", "cupsctl WebInterface=yes"]
+            ),
+            qa("mac-14",
+              "What is a Bootstrap Token on macOS, and why do admins care about it?",
+              "A Bootstrap Token is a secure secret escrowed in your MDM (Jamf/Intune) on T2 and Apple Silicon Macs. It allows MDM to automatically grant Secure Token to newly created mobile/local accounts and perform authenticated, zero-touch macOS software updates without prompting the user for an admin password.",
+              "Testing: Modern Apple Silicon MDM literacy. Prepare: Connect Bootstrap Token to silent OS updates. Angle: Critical for enterprise Mac patching compliance. Trap: Not knowing why Apple Silicon updates fail silently.",
+              ["Secure Token", "MDM Escrow", "Silent OS Updates"],
+              ["sudo profiles status -type bootstraptoken"]
+            ),
+            qa("mac-15",
+              "A user can't share their screen in Teams or Zoom on macOS. What is the cause and enterprise fix?",
+              "It's macOS Privacy & Security (TCC / PPPC) permissions blocking Screen Recording. For an individual user, I guide them to System Settings > Privacy & Security > Screen Recording, toggle Teams/Zoom ON, and relaunch the app. At enterprise scale, we push a PPPC MDM configuration profile allowing Standard Users to approve Screen Recording without needing local admin rights.",
+              "Testing: Security + usability balance. Prepare: Know PPPC / TCC acronym. Angle: Solves a top hybrid-work ticket permanently via MDM. Trap: Giving users permanent local admin just to share screens.",
+              ["PPPC / TCC", "Screen Recording", "Standard User"],
+              null
+            ),
+            qa("mac-16",
+              "What causes a macOS Kernel Panic, and where do you find the crash report?",
+              "A Kernel Panic is the macOS equivalent of a Windows BSOD—usually triggered by faulty third-party kernel extensions (kexts), incompatible security/VPN agents, Thunderbolt dock hardware faults, or failing memory/SSD. I pull the .panic or .ips crash logs from Console.app (or /Library/Logs/DiagnosticReports) to identify the faulting process or kext.",
+              "Testing: Cross-OS debugging parity. Prepare: Mention kexts + /Library/Logs/DiagnosticReports. Angle: Isolate software vs. hardware panics methodically. Trap: Immediately erasing the Mac without pulling the panic log.",
+              ["Kext / Driver", "DiagnosticReports", "Console.app"],
+              ["ls -la /Library/Logs/DiagnosticReports/"]
+            ),
+            qa("mac-17",
+              "How do you prevent macOS users from accidentally deleting MDM profiles or turning off encryption?",
+              "Through ABM Automated Device Enrollment (ADE), the MDM profile is flagged as non-removable (supervised). Combined with MDM configuration profiles enforcing FileVault, Gatekeeper, and Standard User (non-admin) privileges, users cannot strip security controls or unenroll the device.",
+              "Testing: Hardened Mac security baseline. Prepare: Connect ABM supervision + non-admin rights. Angle: Audit-ready Mac fleet. Trap: Letting every employee run as local Admin with manually enrolled Macs.",
+              ["Non-Removable MDM", "Standard User", "Supervised"],
+              null
+            ),
+            qa("mac-18",
+              "How do you handle a developer on macOS who legitimately needs temporary elevated admin rights?",
+              "I never leave developers as permanent local admins. Instead, we use Just-In-Time (JIT) elevation tools (like Jamf Connect/Privileges app or Intune Endpoint Privilege Management equivalents) granting temporary 15–30 minute admin access with logging, audit trail, and automatic revocation.",
+              "Testing: Least-privilege security leadership. Prepare: Mention JIT elevation + audit logging. Angle: Keeps developers fast AND passes SOC2/ISO audits. Trap: Saying 'developers always get permanent admin.'",
+              ["Least Privilege", "JIT Elevation", "Audit Trail"],
+              null
+            ),
+            qa("mac-19",
+              "What logs do you check first when an app or package (.pkg) fails to install via Jamf or Intune?",
+              "I check /var/log/install.log for Apple installer package errors, /var/log/jamf.log (for Jamf policy execution) or ~/Library/Logs/Microsoft/Intune for Intune Company Portal agent logs. I verify pkg signing, disk space, and Rosetta 2 availability if an older Intel binary is deploying onto Apple Silicon.",
+              "Testing: Packaging & architecture awareness. Prepare: Mention Rosetta 2 for Intel apps on M-series Macs. Angle: Pinpoints install failures in minutes. Trap: Guessing without reading /var/log/install.log.",
+              ["install.log", "jamf.log", "Rosetta 2"],
+              ["tail -n 50 /var/log/install.log", "tail -n 50 /var/log/jamf.log"]
+            ),
+            qa("mac-20",
+              "How do you deploy and manage a Mac fleet securely when employees are 100% remote?",
+              "Drop-ship Macs directly from the authorized reseller enrolled in ABM, enforce ADE + supervised MDM + FileVault PRK escrow + Platform SSO on first boot, deploy security agents and apps silently via Jamf/Intune Self Service, and enforce rapid macOS security patches via Declarative Device Management (DDM) with compliance tied to Conditional Access.",
+              "Testing: End-to-end modern Mac operations. Prepare: Tie ABM + Platform SSO + DDM + Conditional Access together. Angle: Sounds like a senior EUC architect. Trap: Only mentioning shipping Macs to IT first to manually configure.",
+              ["Drop-Ship ABM", "DDM Patching", "Conditional Access"],
+              null
+            )
+          ]
+        },
+        {
+          id: "windows-autopilot",
+          label: "Windows Autopilot",
+          description: "22 deep Q&As on 4K hashes, deployment modes, Autopilot Device Prep, ESP hangs, Shift+F10, Reset/Fresh Start/Wipe, Hybrid vs Entra Join, and firewalls.",
+          items: [
+            qa("ap-1",
+              "How do you capture and upload the 4K hardware hash for Windows Autopilot (new OEM devices vs existing fleet)?",
+              "For new hardware, our OEM vendor/reseller uploads the 4K hardware hash directly to Intune via Partner Center with a Group Tag before shipment. For existing or lab devices, I run Get-WindowsAutopilotInfo -Online (or -OutputFile to export a CSV and upload manually in Intune > Devices > Enroll devices > Windows Autopilot).",
+              "Testing: Scalable enterprise ingestion vs. lab workflow. Prepare: Mention Group Tags for dynamic groups. Angle: Zero manual IT unboxing for new hires. Trap: Saying IT should manually run PowerShell on 500 new laptops.",
+              ["OEM Partner Center", "Group Tag", "4K Hash"],
+              ["Install-Script -Name Get-WindowsAutopilotInfo", "Get-WindowsAutopilotInfo -Online -GroupTag 'Corp-Laptop'"]
+            ),
+            qa("ap-2",
+              "Compare User-Driven, Self-Deploying, and Pre-Provisioning (White Glove) Autopilot modes.",
+              "User-Driven is standard for remote/corporate laptops—the user signs in with Entra ID + MFA during OOBE. Pre-Provisioning lets IT/OEM pre-install heavy Win32 apps over fast Ethernet before shipping so the user gets a fast 5-minute login. Self-Deploying is for zero-touch kiosks, signage, and shared conference PCs (requires TPM 2.0 attestation and wired Ethernet).",
+              "Testing: Matching mode to business persona. Prepare: Remember Pre-Provisioning saves remote bandwidth. Angle: Thoughtful user experience design. Trap: Recommending Self-Deploying over home Wi-Fi.",
+              ["User-Driven", "Pre-Provisioning", "Self-Deploying"],
+              null
+            ),
+            qa("ap-3",
+              "What is the difference between classic Windows Autopilot and Windows Autopilot Device Preparation?",
+              "Classic Autopilot requires uploading the 4K hardware hash up front and relies on the legacy ESP. Autopilot Device Preparation (Autopilot v2) eliminates the hardware hash requirement for new corporate-owned enrollments, uses device security groups directly, lets you pick up to 10 required apps and 10 scripts deterministically, and delivers improved real-time deployment reporting.",
+              "Testing: Up-to-date Intune awareness. Prepare: Highlight 'no hardware hash required' and cleaner reporting. Angle: Shows you stay current with Microsoft's modern roadmap. Trap: Thinking classic Autopilot is the only option.",
+              ["No Hardware Hash", "Deterministic Apps", "Better Reporting"],
+              null
+            ),
+            qa("ap-4",
+              "Autopilot Reset vs. Fresh Start vs. Wipe: explain the difference and which you use to reassign a laptop.",
+              "For reassigning a laptop, I use Autopilot Reset: it clears user files, apps, and settings while KEEPING Entra ID join and Intune enrollment intact. Fresh Start strips OEM bloatware and installs a clean Windows image (optional data retention). Wipe is a full factory reset that REMOVES management records—reserved for lost/stolen devices, decommissioning, or vendor returns.",
+              "Testing: Classic high-frequency lead question. Prepare: Memorize the 'Keeps Enrollment? YES' rule for Autopilot Reset. Angle: Fast, secure hardware turnover. Trap: Using Wipe when simply reassigning to a new hire.",
+              ["Autopilot Reset", "Fresh Start", "Wipe"],
+              null
+            ),
+            qa("ap-5",
+              "Situation: Out of 50 new laptops, 20 are stuck on the Enrollment Status Page (ESP) during 'Device setup'. How do you troubleshoot?",
+              "I isolate what the 20 share (model, VLAN, group). On a stuck device I press Shift + F10 to open CMD, capture diagnostics via mdmdiagnosticstool.exe -area Autopilot -cab C:\\autopilot.cab, check dsregcmd /status, and inspect IntuneManagementExtension.log to pinpoint the exact Win32 app or script hanging. Then I remove non-critical blocking apps from ESP so they install silently after login.",
+              "Testing: Field troubleshooting under pressure. Prepare: Rehearse the exact Shift+F10 sequence. Angle: Methodical log capture instead of blindly rebooting. Trap: Disabling ESP completely forever.",
+              ["Shift + F10", "mdmdiagnosticstool", "IME Log"],
+              ["mdmdiagnosticstool.exe -area Autopilot -cab C:\\autopilot.cab", "C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs\\IntuneManagementExtension.log"]
+            ),
+            qa("ap-6",
+              "How do you create a dynamic Entra ID group specifically for a set of Autopilot devices?",
+              "I create a Dynamic Device group in Entra ID using the Autopilot ZTDID rule (device.devicePhysicalIds -any (_ -contains \"[ZTDId]\")) or target a specific Group Tag using (device.devicePhysicalIds -any (_ -eq \"[OrderID]:Corp-Laptop\")). This guarantees every imported device automatically receives the right Deployment Profile and ESP.",
+              "Testing: Hands-on Entra dynamic query fluency. Prepare: Know ZTDId vs OrderID GroupTag. Angle: Hands-free profile assignment at scale. Trap: Manually adding device serials one by one to static groups.",
+              ["ZTDId", "OrderID GroupTag", "Dynamic Device"],
+              ["(device.devicePhysicalIds -any (_ -eq \"[OrderID]:Corp-Laptop\"))"]
+            ),
+            qa("ap-7",
+              "Why should you avoid mixing Line-of-Business (LOB) MSI apps and Win32 apps during ESP?",
+              "During ESP, Win32 apps (via Intune Management Extension) and LOB MSI apps (via Windows MDM installer) can collide over the Windows Installer mutex, causing random timeouts and ESP failures. Best practice is to package everything as Win32 (.intunewin) apps so IME sequences installations cleanly one by one.",
+              "Testing: Real-world production battle scar. Prepare: Mention Windows Installer mutex conflict. Angle: Prevents mysterious 30% Autopilot failure rates. Trap: Mixing LOB + Win32 blindly during ESP.",
+              ["Installer Mutex", "Win32 Only", ".intunewin"],
+              null
+            ),
+            qa("ap-8",
+              "Entra ID Join vs. Hybrid Entra ID Join for Autopilot: which do you recommend today?",
+              "I strongly recommend Cloud-only Entra ID Join because it works over any home Wi-Fi without Domain Controller line-of-sight or VPN during OOBE, dramatically lowering ESP failures. I use Hybrid Entra ID Join only as a temporary bridge for hard legacy dependencies while migrating GPOs into Intune Settings Catalog.",
+              "Testing: Cloud-first architectural judgment. Prepare: Cite zero DC dependency during OOBE. Angle: Aligns with Microsoft best practices. Trap: Defaulting to Hybrid Join just because 'we always did AD.'",
+              ["Cloud-Only First", "Zero VPN OOBE", "Transition Bridge"],
+              null
+            ),
+            qa("ap-9",
+              "Why do SSL inspection or strict corporate firewalls break Windows Autopilot?",
+              "Autopilot relies on certificate-pinned TLS connections to Microsoft cloud services before corporate proxy root certificates exist on a fresh laptop. SSL inspection or proxy authentication causes silent OOBE/ESP failures. We coordinate with Network Security to bypass SSL inspection and permit unauthenticated port 443 HTTPS to Microsoft's Autopilot/Intune endpoint list.",
+              "Testing: Cross-team network awareness. Prepare: Name port 443 + SSL inspection bypass. Angle: Prevents staging-room outages before rollouts. Trap: Blaming Microsoft when the local firewall is intercepting TLS.",
+              ["SSL Bypass", "Port 443", "Cert Pinning"],
+              ["Test-NetConnection -ComputerName ztd.dds.microsoft.com -Port 443"]
+            ),
+            qa("ap-10",
+              "What are the BIOS/UEFI and hardware prerequisites required for Windows Autopilot?",
+              "Devices need Windows 10/11 Pro or Enterprise, TPM 2.0 enabled (for attestation and BitLocker), UEFI boot mode with Secure Boot enabled, internet connectivity, and the correct system clock/time zone. Missing TPM 2.0 or disabled Secure Boot breaks Pre-Provisioning and Self-Deploying modes immediately.",
+              "Testing: Hardware readiness fundamentals. Prepare: Remember TPM 2.0 + UEFI + Secure Boot. Angle: Fast pre-flight check before staging 100 laptops. Trap: Forgetting BIOS system clock skew.",
+              ["TPM 2.0", "UEFI / Secure Boot", "Clock Sync"],
+              ["tpm.msc", "Confirm-SecureBootUEFI"]
+            ),
+            qa("ap-11",
+              "How do you skip standard OOBE privacy/EULA prompts and show company branding during Autopilot?",
+              "In the Autopilot Deployment Profile, I configure Out-of-box experience (OOBE) to Hide privacy settings, Hide software license terms, Hide change account options, and set the user account type to Standard (not Administrator). Company logo and custom colors pull automatically from Entra ID > Company Branding.",
+              "Testing: End-user polish & least privilege. Prepare: Emphasize setting account type to Standard. Angle: Delivers a crisp, branded Day-1 experience. Trap: Leaving users as local Administrators by default.",
+              ["Hide EULA/Privacy", "Standard User", "Entra Branding"],
+              null
+            ),
+            qa("ap-12",
+              "A laptop gets its motherboard replaced under Dell/Lenovo warranty. What happens to Windows Autopilot?",
+              "Because the hardware hash is tied to the motherboard/TPM identity, replacing the motherboard generates a NEW hardware hash. The vendor or IT must deregister the old serial/hash record in Intune and upload the newly generated 4K hardware hash so the device matches its Autopilot profile cleanly on next reset.",
+              "Testing: Real-world hardware lifecycle edge case. Prepare: Mention deregistering the old hash first. Angle: Avoids duplicate 'ghost' Autopilot records. Trap: Assuming the old hash automatically transfers.",
+              ["New Hash Required", "Remove Old Record", "TPM Change"],
+              null
+            ),
+            qa("ap-13",
+              "When would you use Windows Configuration Designer (.ppkg) provisioning packages vs. Windows Autopilot?",
+              "Provisioning packages (.ppkg) are useful for fast offline/USB bulk enrollment of shared kiosks, factory PCs, or lab builds with minimal internet dependency. Autopilot is far superior for corporate employee laptops because it provides true zero-touch remote drop-shipping, Entra ID branding, and ongoing lifecycle tracking.",
+              "Testing: Knowing right tool for the right job. Prepare: Contrast USB offline (.ppkg) vs cloud drop-ship (Autopilot). Angle: Practical engineering flexibility. Trap: Confusing .ppkg with Win32 apps.",
+              ["Offline USB .ppkg", "Zero-Touch Cloud", "Use Case Fit"],
+              null
+            ),
+            qa("ap-14",
+              "What are the most important log files and event logs for troubleshooting Windows Autopilot?",
+              "I inspect IntuneManagementExtension.log (Win32 apps & scripts), Shell-Core and DeviceManagement-Enterprise-Diagnostics-Provider Operational Event Viewer logs (MDM enrollment & CSP errors), and Autopilot diagnostics exported via mdmdiagnosticstool.exe.",
+              "Testing: Exact troubleshooting fluency. Prepare: Memorize 3 log sources. Angle: Rapid L3 root cause instead of trial-and-error. Trap: Only looking at the Intune portal GUI.",
+              ["IME Log", "DM-Enterprise Event Log", "MDM Diag Cab"],
+              ["mdmdiagnosticstool.exe -area Autopilot -cab C:\\autopilot.cab"]
+            ),
+            qa("ap-15",
+              "What causes 'Profile Assigned: Attention required' or Autopilot profile conflicts?",
+              "Usually a device belongs to two different dynamic groups targeting two different Autopilot Deployment Profiles, or the hardware hash exists in a duplicate/stale record (or a partner CSP tenant). I check group memberships in Entra ID, remove overlapping assignments, ensure clean exclusion rules, and confirm only one profile targets the device.",
+              "Testing: Policy conflict resolution. Prepare: Check overlapping dynamic groups first. Angle: Clean group design prevents assignment drift. Trap: Deleting the device from Intune without fixing the overlapping group.",
+              ["Overlapping Groups", "One Profile Rule", "Duplicate Hash"],
+              null
+            ),
+            qa("ap-16",
+              "How do you handle a user who accidentally turns on a laptop without a wired Ethernet port during Self-Deploying or Pre-Provisioning?",
+              "Self-Deploying and Pre-Provisioning work best over wired Ethernet. If a laptop lacks RJ45, we use an approved USB-C to Ethernet adapter during staging/OOBE (with PXE/dock drivers ready), or switch that persona to User-Driven mode over Wi-Fi.",
+              "Testing: Practical staging-room awareness. Prepare: Mention USB-C Ethernet adapters. Angle: Zero staging delays on ultrabooks. Trap: Not testing ultrabook hardware before rollout.",
+              ["USB-C Ethernet", "Pre-Provisioning", "User-Driven Wi-Fi"],
+              null
+            ),
+            qa("ap-17",
+              "Should BitLocker be configured silently during Autopilot, and how do you avoid user prompts?",
+              "Yes. I configure a silent BitLocker policy in Intune Endpoint Security > Disk Encryption: require device encryption silently, hide third-party prompts, store recovery keys automatically in Entra ID, and choose XTS-AES 256-bit. That way devices encrypt automatically during or right after OOBE with zero user interaction.",
+              "Testing: Zero-touch security posture. Prepare: Know Entra ID automatic escrow. Angle: 100% encrypted fleet from Day 1. Trap: Prompting end users to pick a BitLocker startup PIN.",
+              ["Silent Encryption", "XTS-AES 256", "Entra Escrow"],
+              null
+            ),
+            qa("ap-18",
+              "What does 'ZTDID' stand for and why is it critical in Intune/Entra ID?",
+              "ZTDID (Zero Touch Deployment ID) is the unique identifier assigned inside Entra ID when a Windows Autopilot hardware hash is registered. Dynamic device groups query this attribute to target Autopilot Deployment Profiles automatically—before any user ever signs in.",
+              "Testing: Under-the-hood Autopilot knowledge. Prepare: Explain how dynamic groups match ZTDID. Angle: Distinguishes an L3 engineer from a basic console clicker. Trap: Not recognizing ZTDID in Entra queries.",
+              ["Zero Touch ID", "Dynamic Target", "Pre-Login Match"],
+              null
+            ),
+            qa("ap-19",
+              "How do you set a custom corporate computer naming convention during Autopilot?",
+              "Inside the Autopilot Deployment Profile, I configure 'Apply device name template'—for example, IND-%SERIAL% or CORP-%RAND:6%. Keeping it under 15 characters avoids NetBIOS issues in Hybrid environments. I note that %SERIAL% works cleanly for Entra Join while keeping asset tracking aligned with CMDB.",
+              "Testing: Standardization & CMDB alignment. Prepare: Remember the 15-character limit. Angle: Clean device inventories at scale. Trap: Using long prefixes that get truncated.",
+              ["15-Char Limit", "%SERIAL%", "CMDB Alignment"],
+              null
+            ),
+            qa("ap-20",
+              "What happens if you delete a device from Intune vs. deleting it from Windows Autopilot Devices?",
+              "Deleting from Intune removes the current management record only—the hardware hash stays in Autopilot so it re-enrolls automatically on next reset. Deleting from Windows Autopilot Devices removes the hash registration itself (required only when permanently retiring or reselling hardware).",
+              "Testing: Preventing accidental loss of corporate ownership. Prepare: Always emphasize 'Retire/Wipe in Intune, keep hash until end-of-life.' Angle: Protects company hardware control. Trap: Deleting active laptops from the Autopilot blade.",
+              ["Keep Hash", "Retire vs Delete", "Lifecycle Safety"],
+              null
+            ),
+            qa("ap-21",
+              "How do you test a brand-new Autopilot profile safely before rolling it out to 500 new hires?",
+              "I always test end-to-end inside a Hyper-V VM (with vTPM 2.0 enabled) using a dedicated Test Group Tag, and then validate on 1–2 physical laptops matching our exact OEM model over both corporate network and home Wi-Fi hotspot. Only after ESP, BitLocker, apps, and user login pass cleanly do I move the profile to production.",
+              "Testing: Change-control discipline. Prepare: Connect directly to your real Hyper-V lab experience! Angle: Zero broken Monday new-hire cohorts. Trap: Pushing untested profile changes straight to production.",
+              ["Hyper-V vTPM", "Test Group Tag", "Home Hotspot Test"],
+              null
+            ),
+            qa("ap-22",
+              "How do you handle Autopilot failures where ESP times out at exactly 60 minutes?",
+              "A 60-minute timeout (configurable in ESP) usually points to a stuck Win32 app installer prompting interactively for input, a broken detection rule causing endless retries, or throttled bandwidth. I shorten pilot ESP timeouts to 30 minutes, check IME logs for the last app ID touched, confirm silent switches (/quiet /norestart), and allow users to 'Continue anyway' only on pilot/non-strict troubleshooting profiles.",
+              "Testing: Root-cause tuning & practical resilience. Prepare: Mention interactive installer prompts hanging in SYSTEM context. Angle: Fast diagnosis + user-friendly fallback rules. Trap: Just raising the timeout from 60 to 120 minutes.",
+              ["Silent Switches", "Detection Loop", "30-Min Pilot"],
+              null
+            )
+          ]
+        },
+        {
+          id: "intune-patching",
+          label: "Intune Patching",
+          description: "20 strategic Q&As on WUfB vs Autopatch, Update Rings, rollback/P1 VPN breakage, Expedited Zero-Day patches, KQL reporting, Delivery Optimization, and third-party patching.",
+          items: [
+            qa("pt-1",
+              "Design a safe, zero-disruption Windows Update for Business (WUfB) ring strategy in Intune.",
+              "I implement a 4-ring model: Ring 0 IT/Pilot (5%, 0-day deferral) to catch bugs immediately; Ring 1 Early Adopters (10–15%, 3–5 day deferral) across diverse departments to test LOB apps/VPN; Ring 2 Broad Production (75–80%, 7–10 day deferral); and Ring 3 VIP/Critical (14-day deferral with scheduled maintenance windows). Smart Active Hours and clear deadlines protect both uptime and compliance.",
+              "Testing: Risk-managed patch governance. Prepare: Memorize the 4 percentages and deferral days. Angle: Zero surprise workday reboots while hitting >95% compliance. Trap: Pushing Patch Tuesday to 100% of users on day zero.",
+              ["Ring 0/1/2/3", "Deferral Days", "Active Hours"],
+              null
+            ),
+            qa("pt-2",
+              "Compare Windows Update for Business (WUfB) manual rings vs. Windows Autopatch.",
+              "WUfB gives IT full manual control over ring memberships, deferrals, and deadlines. Windows Autopatch is a managed Microsoft service that automates Test/First/Fast/Broad rings (1%/9%/90%), dynamically balances hardware diversity, pauses rings automatically when failure signals spike, and includes automated Office/Edge patching.",
+              "Testing: Strategic modern workplace awareness. Prepare: Name Autopatch's automated rings (Test/First/Fast/Broad). Angle: Know when to automate vs keep manual control. Trap: Thinking Autopatch replaces Intune completely.",
+              ["Autopatch Rings", "Auto-Pause", "Edge/Office Patch"],
+              null
+            ),
+            qa("pt-3",
+              "Situation: A Windows Quality Update pushed via Intune breaks your VPN client for 300 remote users on Monday morning. Give your exact action plan.",
+              "1) Contain: Immediately PAUSE the Quality Update in Intune Update Rings so unaffected devices stop downloading it. 2) Communicate: Open a P1 bridge and send a clear advisory with a temporary workaround. 3) Remediate: Deploy an Intune Proactive Remediation or Win32 script to silently uninstall the offending KB (wusa /uninstall) or push the patched VPN version. 4) Prevent: Complete an RCA and add VPN regression checks to Ring 0/1 before resuming.",
+              "Testing: P1 command & composure. Prepare: Lead with 'Pause the Ring immediately.' Angle: Contain -> Communicate -> Remediate -> Prevent. Trap: Waiting for Microsoft to fix it while users stay locked out.",
+              ["Pause Ring First", "Proactive Remediation", "wusa /uninstall"],
+              ["wusa /uninstall /kb:XXXXXXX /quiet /norestart"]
+            ),
+            qa("pt-4",
+              "How do Active Hours, Deadlines, and Grace Periods work together inside an Intune Update Ring?",
+              "Active Hours defines the working window (e.g., 8 AM–6 PM) when Windows will NOT force a reboot. Deadline specifies days allowed to install and restart after patch release (e.g., 3 days Quality, 7 days Feature). Grace Period gives returning vacation/PTO users a final buffer (e.g., 2 days) so their laptop doesn't force-reboot the minute they sign back in.",
+              "Testing: Precision in UX-friendly policy tuning. Prepare: Explain PTO/vacation impact for Grace Period. Angle: High compliance without angry executive calls. Trap: Confusing Deferral with Deadline.",
+              ["Active Hours", "Deadline", "Grace Period"],
+              null
+            ),
+            qa("pt-5",
+              "What is the difference between Quality Updates, Feature Updates, and Driver Updates in Intune?",
+              "Quality Updates are monthly cumulative security/bug-fix patches pushed rapidly via Update Rings. Feature Updates are major annual OS upgrades (e.g., Windows 11 23H2 -> 24H2/25H2) governed via dedicated Feature update policies to pin approved versions. Driver Updates carry higher BSOD risk, so I govern them with manual-approval Driver update policies starting in Ring 0.",
+              "Testing: Lifecycle separation & risk control. Prepare: Know the 3 separate Intune policy blades. Angle: Never push unapproved GPU/BIOS drivers blindly. Trap: Lumping Feature upgrades and Quality patches together.",
+              ["Quality Monthly", "Feature Pinning", "Driver Approval"],
+              null
+            ),
+            qa("pt-6",
+              "A critical Zero-Day vulnerability drops and Security demands patching within 48 hours. How do you use Intune Expedited Updates?",
+              "I deploy an Intune Quality Update Expedite Policy targeting the vulnerable devices, bypassing normal Update Ring deferrals. I specify the minimum security baseline version, set a short reboot deadline (e.g., 0–1 day with clear user notification), monitor live progress via WUfB reports, and communicate the security urgency to leadership so everyone understands the accelerated restart.",
+              "Testing: Emergency security response in Intune. Prepare: Mention bypassing deferrals safely. Angle: Closes zero-day exposure in hours, not weeks. Trap: Manually changing every Update Ring's deferral settings.",
+              ["Expedite Policy", "Bypass Deferral", "Zero-Day SLA"],
+              null
+            ),
+            qa("pt-7",
+              "How do Windows Update for Business Reports (Log Analytics / KQL) improve patch visibility?",
+              "Unlike basic Intune summary charts, WUfB Reports pipe rich telemetry into Azure Monitor / Log Analytics so I can run KQL queries to spot exact failing KB codes, safeguard holds, driver blockers, and devices stuck reboot-pending—letting me target remediation scripts precisely instead of guessing.",
+              "Testing: Analytics-driven operations. Prepare: Mention KQL + Safeguard Holds. Angle: Moves patching from reactive to predictive. Trap: Only glancing at the pie chart once a month.",
+              ["Log Analytics", "KQL Queries", "Safeguard Holds"],
+              null
+            ),
+            qa("pt-8",
+              "How does Delivery Optimization (DO) protect office WAN bandwidth during Patch Tuesday?",
+              "Delivery Optimization allows Windows devices on the same local subnet/office (Group ID) to share downloaded patch chunks peer-to-peer over LAN instead of every laptop pulling gigabytes directly across the corporate internet/WAN link—regularly cutting external patch bandwidth by 60–80%.",
+              "Testing: Network-aware EUC engineering. Prepare: Mention HTTP blended with Peering (LAN) + Group ID. Angle: Prevents angry complaints about slow office Wi-Fi on Patch Tuesday. Trap: Turning off DO completely.",
+              ["LAN Peering", "60–80% Savings", "Group ID"],
+              ["Get-DeliveryOptimizationStatus"]
+            ),
+            qa("pt-9",
+              "How do you handle third-party app patching (Chrome, Adobe, Zoom, 7-Zip) alongside Windows Updates?",
+              "Intune native patching covers Windows OS and Microsoft apps. For third-party apps I leverage Intune Enterprise App Management, Winget integration, or automated tools like Patch My PC / Chocolatey to keep browsers, PDF readers, and collaboration tools continuously patched through the same ring mindset.",
+              "Testing: Holistic vulnerability management. Prepare: Name 2–3 real third-party patching options. Angle: Attackers target outdated Chrome/Adobe just as often as Windows. Trap: Thinking Intune automatically patches all third-party apps.",
+              ["Enterprise App Mgmt", "Winget", "Patch My PC"],
+              ["winget upgrade --all --silent"]
+            ),
+            qa("pt-10",
+              "Explain Win32 App Supersedence vs. Dependencies in Intune.",
+              "Supersedence lets you seamlessly upgrade an existing older version of an app to a newer version (either updating in-place or uninstalling old first). Dependencies ensure prerequisite components (like a .NET runtime or Visual C++ library) are installed automatically BEFORE the main app runs.",
+              "Testing: Clean application lifecycle management. Prepare: Give 1 crisp example of each. Angle: Eliminates broken half-upgraded software fleets. Trap: Deploying two overlapping versions of the same app.",
+              ["Supersedence", "Dependencies", "Clean Upgrades"],
+              null
+            ),
+            qa("pt-11",
+              "How do Intune and SCCM (ConfigMgr) Co-Management workloads work during a phased migration?",
+              "Co-Management lets a device be managed simultaneously by both SCCM and Intune. We slide individual workloads (Windows Update Policies, Compliance, Endpoint Protection, Client Apps) gradually from SCCM to Intune using Pilot collections—so we modernize patching without ripping out SCCM overnight.",
+              "Testing: Real-world enterprise transition fluency. Prepare: Mention sliding workloads via Pilot collections. Angle: Zero-downtime cloud modernization. Trap: Thinking you must choose 100% SCCM or 100% Intune on Day 1.",
+              ["Co-Management", "Workload Sliders", "Pilot Collections"],
+              null
+            ),
+            qa("pt-12",
+              "A Windows 11 laptop refuses to install the latest Feature Update (24H2/25H2) with no clear error. What might be blocking it?",
+              "Most commonly a Microsoft Safeguard Hold (known driver/app incompatibility Microsoft blocks proactively), low disk space (<25–30 GB), outdated BIOS/firmware, or a pending reboot. I check WUfB Reports for the exact hold ID before trying any forced upgrade, update the offending driver first, and never bypass a safeguard hold blindly.",
+              "Testing: Respecting safeguard holds vs. forcing broken upgrades. Prepare: Explain why Microsoft applies safeguard holds. Angle: Protects fleet stability. Trap: Force-upgrading around a hold and bricking 50 laptops.",
+              ["Safeguard Hold", "Disk Space", "Driver Update First"],
+              null
+            ),
+            qa("pt-13",
+              "How do you troubleshoot devices that stay stubbornly 'Non-Compliant' on an Intune Update Ring?",
+              "I segment non-compliant devices into three buckets: dormant/offline (>30 days), low disk space, and broken Windows Update agents. For online failing laptops, I deploy a Proactive Remediation script to verify free space, restart wuauserv/bits, rename SoftwareDistribution, and confirm Intune check-in health.",
+              "Testing: Structured remediation at scale. Prepare: Quote the 3 buckets (offline, disk, agent). Angle: Clean dashboards driven by automation. Trap: Treating all red devices as identical.",
+              ["3 Buckets", "SoftwareDistribution", "Proactive Remediation"],
+              ["net stop wuauserv && net stop bits", "ren C:\\Windows\\SoftwareDistribution SoftwareDistribution.old", "net start wuauserv && net start bits"]
+            ),
+            qa("pt-14",
+              "How do you combine Intune Compliance Policies with Entra ID Conditional Access for post-patch enforcement?",
+              "We define a Compliance Policy requiring minimum OS build/patch level, BitLocker encryption, and Defender health. Entra ID Conditional Access then grants access to M365/corporate apps ONLY to compliant devices—automatically blocking severely outdated laptops from accessing sensitive company data until patched.",
+              "Testing: Zero Trust security integration. Prepare: Connect OS patch level directly to Conditional Access. Angle: Turns patching from 'nice to have' into automated Zero Trust enforcement. Trap: Having compliance policies in 'report-only' mode forever.",
+              ["Zero Trust", "Conditional Access", "Min OS Build"],
+              null
+            ),
+            qa("pt-15",
+              "Why do you prefer 'Pinning' a Feature Update version in Intune instead of setting a 365-day deferral?",
+              "Pinning via a dedicated Feature Update policy holds the entire fleet cleanly on one validated OS version (e.g., Windows 11 24H2) until Security and IT approve the next release—eliminating messy staggered upgrades and giving predictable app compatibility testing windows.",
+              "Testing: Precision OS version lifecycle control. Prepare: Contrast pinning vs rolling deferrals. Angle: Consistent fleet baseline for troubleshooting. Trap: Relying solely on long Update Ring deferrals.",
+              ["Version Pinning", "Predictable Baseline", "Controlled Jump"],
+              null
+            ),
+            qa("pt-16",
+              "How do you handle a driver update that causes webcam or dock glitches on one specific Lenovo/Dell model?",
+              "With Intune Driver Update Policies in manual-approval mode, I immediately decline/pause that driver version inside the affected policy, roll back the bad driver via a Proactive Remediation script using pnputil, validate the vendor's fixed release inside Ring 0, and only then re-approve it for production.",
+              "Testing: Hardware-aware rollback fluency. Prepare: Mention manual approval + pnputil rollback. Angle: Isolates single-model driver pain without stopping OS security patching. Trap: Disabling all driver updates forever.",
+              ["Manual Approval", "pnputil Rollback", "Ring 0 Retest"],
+              ["pnputil /enum-drivers", "pnputil /delete-driver oemXX.inf /uninstall /force"]
+            ),
+            qa("pt-17",
+              "What are Intune Proactive Remediations (Remediations), and give 2 patching examples you'd build?",
+              "Remediations run paired Detect + Remediate PowerShell scripts on a schedule to fix issues silently before users notice. For patching, I build: 1) Low Disk Space cleanup (clears temp/old update caches if free space <20 GB), and 2) Windows Update service/cache reset when error states persist across check-ins.",
+              "Testing: Automation & self-healing endpoint mindset. Prepare: Explain the Detect + Remediate pair clearly. Angle: Cuts manual ticket volume dramatically. Trap: Running a single script blind without detection logic.",
+              ["Detect + Remediate", "Low Disk Fix", "Self-Healing"],
+              null
+            ),
+            qa("pt-18",
+              "How do you communicate monthly Patch Tuesday updates to employees so reboot complaints drop to near zero?",
+              "I keep communication brief and predictable: send a consistent monthly reminder for Ring 1/Broad before deadlines, clearly explain why restarts matter (security + performance), highlight that Active Hours prevent surprise workday reboots, and give executives/VIPs scheduled heads-up windows.",
+              "Testing: Empathy & change communication. Prepare: Keep user notices non-technical and predictable. Angle: High compliance without helpdesk anger spikes. Trap: Silent forced reboots with zero prior notice.",
+              ["Predictable Cadence", "Non-Technical Notice", "VIP Heads-Up"],
+              null
+            ),
+            qa("pt-19",
+              "What happens if you pause a Quality Update in Intune—how long does the pause last?",
+              "A manual pause in an Intune Update Ring halts new Quality Update installations for up to 35 days, giving IT breathing room to investigate, roll back, or wait for a vendor out-of-band fix. Once resolved, I manually resume the ring immediately so security compliance catches back up.",
+              "Testing: Exact product behavior knowledge. Prepare: Remember the '35 days' limit. Angle: Demonstrates real console hands-on fluency. Trap: Thinking a pause lasts forever automatically.",
+              ["35-Day Pause", "Manual Resume", "OOB Fix Window"],
+              null
+            ),
+            qa("pt-20",
+              "What patch compliance percentage target do you commit to as a Lead, and how do you explain the last 5%?",
+              "I target 95%+ compliance on active endpoints within 14 days of Patch Tuesday. The remaining 3–5% is almost always explainable operational noise: employees on extended PTO/medical leave, laptops in courier transit, or devices awaiting warranty repair. I report 'Active Compliant %' separately from dormant assets so leadership always sees accurate risk exposure.",
+              "Testing: Executive reporting honesty & realism. Prepare: Distinguish 'Active Fleet %' vs dormant assets. Angle: Never promise an unrealistic 100% overnight. Trap: Hiding offline devices instead of tagging them transparently.",
+              ["95%+ Active SLA", "PTO / Transit", "Accurate Risk View"],
+              null
+            )
+          ]
+        }
+      ];
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) { return {}; }
+      }
+      function saveProgress(state) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let masteredMap = loadProgress();
+      let activeTabId = DATA[0].id;
+      let searchTerm = "";
+      let statusFilter = "all";
+      let openAnswers = {};
+
+      const tabsBar = document.getElementById("tabsBar");
+      const qaList = document.getElementById("qaList");
+      const searchInput = document.getElementById("searchInput");
+      const activeTabTitle = document.getElementById("activeTabTitle");
+      const activeTabDesc = document.getElementById("activeTabDesc");
+      const tabProgressPill = document.getElementById("tabProgressPill");
+      const overallPct = document.getElementById("overallPct");
+      const overallFill = document.getElementById("overallFill");
+      const overallCount = document.getElementById("overallCount");
+      const expandAllBtn = document.getElementById("expandAllBtn");
+      const collapseAllBtn = document.getElementById("collapseAllBtn");
+      const randomMockBtn = document.getElementById("randomMockBtn");
+      const printBtn = document.getElementById("printBtn");
+      const resetProgressBtn = document.getElementById("resetProgressBtn");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function getTabStats(tab) {
+        const total = tab.items.length;
+        const done = tab.items.filter(i => !!masteredMap[i.id]).length;
+        return { total, done };
+      }
+
+      function updateOverallProgress() {
+        const totalAll = DATA.reduce((s, t) => s + t.items.length, 0);
+        const doneAll = DATA.reduce((s, t) => s + getTabStats(t).done, 0);
+        const pct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+        overallPct.textContent = pct + "%";
+        overallFill.style.width = pct + "%";
+        overallCount.textContent = `${doneAll} of ${totalAll} mastered`;
+      }
+
+      function renderTabs() {
+        tabsBar.innerHTML = "";
+        DATA.forEach(tab => {
+          const { total, done } = getTabStats(tab);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn" + (tab.id === activeTabId ? " active" : "");
+          btn.innerHTML = `<span class="tab-title">${tab.label}</span><span class="tab-meta">${done}/${total} mastered</span>`;
+          btn.addEventListener("click", () => {
+            activeTabId = tab.id;
+            renderTabs();
+            renderCards();
+          });
+          tabsBar.appendChild(btn);
+        });
+      }
+
+      function copyToClipboard(text, btn) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => markCopied(btn)).catch(() => fallbackCopy(text, btn));
+        } else { fallbackCopy(text, btn); }
+      }
+      function fallbackCopy(text, btn) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand("copy"); markCopied(btn); }
+        catch (err) { showToast("Copy failed—please copy manually."); }
+        document.body.removeChild(ta);
+      }
+      function markCopied(btn) {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        showToast("Copied Answer + Strategy!");
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1600);
+      }
+
+      function renderCards() {
+        const tab = DATA.find(t => t.id === activeTabId);
+        const { total, done } = getTabStats(tab);
+        activeTabTitle.textContent = tab.label;
+        activeTabDesc.textContent = tab.description;
+        tabProgressPill.textContent = `${done} / ${total} Mastered`;
+
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = tab.items.filter(item => {
+          const isMastered = !!masteredMap[item.id];
+          if (statusFilter === "practiced" && !isMastered) return false;
+          if (statusFilter === "unpracticed" && isMastered) return false;
+          if (!q) return true;
+          const hay = [item.q, item.ans, item.strat, (item.kws || []).join(" "), (item.cmds || []).join(" ")].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        qaList.innerHTML = "";
+        if (filtered.length === 0) {
+          qaList.innerHTML = `<div class="empty-state">No questions match your current search or filter in <strong>${tab.label}</strong>.</div>`;
+          return;
+        }
+
+        filtered.forEach((item, idx) => {
+          const isMastered = !!masteredMap[item.id];
+          const isOpen = !!openAnswers[item.id];
+          const card = document.createElement("article");
+          card.className = "qa-card" + (isMastered ? " mastered" : "");
+          card.id = `card-${item.id}`;
+
+          const kwHtml = (item.kws && item.kws.length)
+            ? `<div class="strategy-tag-row">${item.kws.map(k => `<span class="kw-pill">${k}</span>`).join("")}</div>`
+            : "";
+
+          const cmdHtml = (item.cmds && item.cmds.length)
+            ? `<div class="commands-box"><div class="commands-title">Key Commands / Log Paths</div>${item.cmds.map(c => `<code>${c}</code>`).join("")}</div>`
+            : "";
+
+          card.innerHTML = `
+            <div class="qa-head">
+              <div>
+                <span class="q-number">Q${idx + 1} &bull; ${tab.label}</span>
+                <h3 class="qa-question">${item.q}</h3>
+              </div>
+              <label class="mastered-label">
+                <input type="checkbox" ${isMastered ? "checked" : ""} />
+                <span>${isMastered ? "Practiced" : "Mark Practiced"}</span>
+              </label>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-primary toggle-btn">${isOpen ? "Hide Strategic Answer" : "Show Strategic Answer"}</button>
+              <button type="button" class="btn-copy copy-btn">Copy Answer</button>
+            </div>
+            <div class="answer-panel ${isOpen ? "open" : ""}">
+              <div class="box-answer">
+                <div class="box-title">&#127908; Box 1 &bull; Strategic Answer (What to Say)</div>
+                <div class="box-body">${item.ans}</div>
+              </div>
+              <div class="box-strategy">
+                <div class="box-title">&#127919; Box 2 &bull; How to Prepare &amp; Deliver (Role-Specific Strategy)</div>
+                <div class="box-body">${item.strat}</div>
+                ${kwHtml}
+              </div>
+              ${cmdHtml}
+            </div>
+          `;
+
+          card.querySelector('input[type="checkbox"]').addEventListener("change", (e) => {
+            if (e.target.checked) { masteredMap[item.id] = true; showToast("Marked practiced!"); }
+            else { delete masteredMap[item.id]; }
+            saveProgress(masteredMap);
+            updateOverallProgress();
+            renderTabs();
+            renderCards();
+          });
+
+          const toggleBtn = card.querySelector(".toggle-btn");
+          const panel = card.querySelector(".answer-panel");
+          toggleBtn.addEventListener("click", () => {
+            const open = panel.classList.toggle("open");
+            toggleBtn.textContent = open ? "Hide Strategic Answer" : "Show Strategic Answer";
+            if (open) openAnswers[item.id] = true; else delete openAnswers[item.id];
+          });
+
+          card.querySelector(".copy-btn").addEventListener("click", function () {
+            const text = `Q: ${item.q}\n\n[Box 1 - Strategic Answer]\n${item.ans}\n\n[Box 2 - How to Prepare & Deliver]\n${item.strat}${item.cmds ? "\n\n[Commands / Logs]\n" + item.cmds.join("\n") : ""}`;
+            copyToClipboard(text, this);
+          });
+
+          qaList.appendChild(card);
+        });
+      }
+
+      searchInput.addEventListener("input", e => { searchTerm = e.target.value; renderCards(); });
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          statusFilter = btn.dataset.filter;
+          renderCards();
+        });
+      });
+
+      expandAllBtn.addEventListener("click", () => {
+        DATA.find(t => t.id === activeTabId).items.forEach(i => openAnswers[i.id] = true);
+        renderCards();
+      });
+      collapseAllBtn.addEventListener("click", () => {
+        DATA.find(t => t.id === activeTabId).items.forEach(i => delete openAnswers[i.id]);
+        renderCards();
+      });
+
+      randomMockBtn.addEventListener("click", () => {
+        const tab = DATA.find(t => t.id === activeTabId);
+        const pool = tab.items.filter(i => !masteredMap[i.id]);
+        const targetList = pool.length ? pool : tab.items;
+        const pick = targetList[Math.floor(Math.random() * targetList.length)];
+        statusFilter = "all";
+        searchTerm = "";
+        searchInput.value = "";
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+        delete openAnswers[pick.id]; // keep closed so user practices aloud first
+        renderCards();
+        const el = document.getElementById(`card-${pick.id}`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.classList.add("highlight-mock");
+          setTimeout(() => el.classList.remove("highlight-mock"), 2600);
+          showToast("Random mock question ready—answer aloud first!");
+        }
+      });
+
+      printBtn.addEventListener("click", () => window.print());
+
+      resetProgressBtn.addEventListener("click", () => {
+        masteredMap = {};
+        saveProgress(masteredMap);
+        updateOverallProgress();
+        renderTabs();
+        renderCards();
+        showToast("All progress reset.");
+      });
+
+      updateOverallProgress();
+      renderTabs();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
