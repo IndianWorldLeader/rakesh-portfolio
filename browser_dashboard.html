@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canopy — Personal Workspace</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+      color: #1d2925;
+      background-color: #f5f7f6;
+      overflow-x: hidden;
+    }
+
+    /* Hero Sunlit Green Tree Backdrop */
+    #hero-section {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background-image 0.9s ease-in-out, transform 18s ease-out;
+      z-index: 0;
+    }
+
+    /* Bright, airy sunlit mist overlay so dark forest typography stays ultra-crisp */
+    #hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(244, 250, 246, 0.56) 0%,
+        rgba(238, 247, 241, 0.42) 45%,
+        rgba(245, 247, 246, 0.92) 96%,
+        #f5f7f6 100%
+      );
+      z-index: 1;
+    }
+
+    /* Light Frosted Glassmorphism */
+    .glass-light {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 28px rgba(18, 48, 34, 0.08);
+    }
+
+    .glass-light-strong {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 48px rgba(18, 48, 34, 0.14);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 10px rgba(18, 48, 34, 0.06);
+      transition: all 0.18s ease;
+    }
+    .glass-pill:hover {
+      background: rgba(255, 255, 255, 0.95);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(18, 48, 34, 0.10);
+    }
+
+    /* Left Hover Rail & Drawer */
+    #left-hover-zone {
+      position: fixed;
+      top: 0; left: 0;
+      width: 14px; height: 100vh;
+      z-index: 45;
+    }
+
+    #left-rail {
+      position: fixed;
+      top: 0; left: 0;
+      height: 100vh;
+      width: 56px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-right: 1px solid rgba(20, 60, 40, 0.08);
+      box-shadow: 4px 0 20px rgba(18, 48, 34, 0.05);
+    }
+
+    #left-drawer {
+      position: fixed;
+      top: 0; left: 56px;
+      height: 100vh;
+      width: 300px;
+      max-width: calc(100vw - 56px);
+      z-index: 49;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      border-right: 1px solid rgba(20, 60, 40, 0.10);
+      box-shadow: 16px 0 42px rgba(18, 48, 34, 0.12);
+      transform: translateX(-105%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    #left-drawer.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Apple-style compact favorite card */
+    .fav-tile {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(20, 60, 40, 0.07);
+      box-shadow: 0 2px 10px rgba(18, 48, 34, 0.04);
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .fav-tile:hover {
+      background: #ffffff;
+      border-color: rgba(20, 90, 56, 0.18);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(18, 48, 34, 0.09);
+    }
+    .fav-tile .tile-actions {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+    .fav-tile:hover .tile-actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Hide Scrollbars Cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(20, 60, 40, 0.18); border-radius: 999px; }
+
+    .search-shell:focus-within {
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22), 0 14px 36px rgba(18, 48, 34, 0.12);
+    }
+
+    @keyframes subtleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+    .bounce-slow { animation: subtleBounce 2.2s ease-in-out infinite; }
+
+    @media (max-width: 640px) {
+      #left-rail { width: 46px; }
+      #left-drawer { left: 46px; width: calc(100vw - 46px); }
+      .page-pad { padding-left: 58px !important; padding-right: 16px !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Far-left hover trigger zone -->
+  <div id="left-hover-zone" aria-hidden="true"></div>
+
+  <!-- Slim Light-Frosted Left Navigation Rail -->
+  <aside id="left-rail" class="flex flex-col items-center justify-between py-4 select-none" aria-label="Navigation Rail">
+    <div class="flex flex-col items-center gap-2.5 w-full">
+      <button id="btn-toggle-drawer" title="Open Quick Navigator" class="w-9 h-9 rounded-xl flex items-center justify-center text-emerald-950/80 hover:bg-emerald-900/10 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <line x1="9" y1="4" x2="9" y2="20" />
+        </svg>
+      </button>
+
+      <div class="w-6 h-px bg-emerald-950/10 my-0.5"></div>
+
+      <!-- Quick jump to Hero -->
+      <a href="#hero-section" title="Top / Hero" class="w-9 h-9 rounded-xl flex items-center justify-center text-base hover:bg-emerald-900/10 transition">🌿</a>
+
+      <!-- Dynamic Section Jump Icons -->
+      <div id="rail-section-icons" class="flex flex-col items-center gap-1.5 w-full"></div>
+    </div>
+
+    <div class="flex flex-col items-center gap-2">
+      <button id="btn-rail-add-link" title="Add Sidebar Link" class="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center shadow hover:bg-emerald-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+      </button>
+      <button id="btn-rail-next-bg" title="Next Light Green Backdrop" class="w-8 h-8 rounded-xl flex items-center justify-center text-emerald-950/75 hover:bg-emerald-900/10 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Slide-Out Quick Navigator Drawer -->
+  <div id="left-drawer" class="flex flex-col h-full text-slate-800" aria-label="Quick Navigator Drawer">
+    <div class="flex items-center justify-between px-4 py-4 border-b border-emerald-950/10">
+      <div>
+        <h2 class="text-sm font-semibold text-emerald-950">Quick Navigator</h2>
+        <p class="text-[11px] text-slate-500">Jump to sections & sidebar links</p>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="btn-pin-drawer" title="Pin / Unpin Panel" class="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-emerald-900/10 text-slate-600 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.75l3.75 3.75-2.25 2.25-1.5-.75-3.75 3.75 1.5 4.5-1.5 1.5-4.5-4.5-4.5 4.5-1.5-1.5 4.5-4.5-4.5-4.5 1.5-1.5 4.5 1.5 3.75-3.75-.75-1.5L16.5 3.75z" />
+          </svg>
+        </button>
+        <button id="btn-close-drawer" title="Close Panel" class="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-emerald-900/10 text-slate-600 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Section Jump List -->
+    <div class="px-3 py-3 border-b border-emerald-950/10">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 px-2 mb-1.5">Page Sections</div>
+      <div id="drawer-section-jumps" class="flex flex-col gap-0.5 max-h-40 overflow-y-auto custom-scroll"></div>
+    </div>
+
+    <!-- Sidebar Quick Links with < / > Category Switcher -->
+    <div class="flex items-center gap-1 px-2 py-2 border-b border-emerald-950/10">
+      <button id="btn-sidecat-prev" class="w-6 h-6 rounded-lg flex items-center justify-center hover:bg-emerald-900/10 text-slate-600" title="Previous">‹</button>
+      <div id="drawer-sidecat-tabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar flex-1"></div>
+      <button id="btn-sidecat-next" class="w-6 h-6 rounded-lg flex items-center justify-center hover:bg-emerald-900/10 text-slate-600" title="Next">›</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto custom-scroll px-3 py-3">
+      <div class="flex items-center justify-between px-1 mb-2">
+        <span id="drawer-sidecat-name" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Quick Links</span>
+        <button id="btn-drawer-add-link" class="text-xs font-medium text-emerald-700 hover:text-emerald-900">+ Add</button>
+      </div>
+      <div id="drawer-links-list" class="flex flex-col gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================================================
+       SECTION 1: HERO (Sunlit Light Green Trees)
+       ================================================== -->
+  <section id="hero-section" class="flex flex-col justify-between page-pad pl-[72px] pr-6 sm:pr-10">
+    <div id="hero-bg"></div>
+    <div id="hero-overlay"></div>
+
+    <!-- Top Header Bar -->
+    <header class="relative z-10 w-full pt-5 pb-2 flex items-center justify-between gap-3">
+      <button id="btn-next-bg-top" class="glass-pill px-3 py-1.5 rounded-full text-xs font-medium text-emerald-950 flex items-center gap-2" title="Next bright green nature backdrop (auto-rotates every 24h)">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span id="bg-caption-short" class="hidden sm:inline max-w-[190px] truncate">Sunlit Forest Canopy</span>
+        <svg class="w-3.5 h-3.5 text-emerald-800/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+        </svg>
+      </button>
+
+      <!-- Top-Right Weather + Notes + Settings -->
+      <div class="flex items-center gap-2 relative">
+        <!-- Multi-Location Weather Widget -->
+        <div class="relative">
+          <button id="btn-weather-toggle" class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-2 text-xs font-medium text-slate-800">
+            <span id="weather-icon" class="text-sm leading-none">☀️</span>
+            <span id="weather-temp" class="font-semibold">--°C</span>
+            <span class="text-slate-300 hidden sm:inline">|</span>
+            <span id="weather-city" class="text-slate-700 truncate max-w-[90px] sm:max-w-[120px]">Bengaluru</span>
+            <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+
+          <!-- Weather Dropdown -->
+          <div id="weather-dropdown" class="hidden absolute right-0 mt-2 w-72 rounded-2xl glass-light-strong p-4 z-50 text-slate-800">
+            <div class="flex items-start justify-between mb-3 pb-3 border-b border-slate-200">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="wd-icon" class="text-2xl">☀️</span>
+                  <span id="wd-temp" class="text-2xl font-bold text-slate-900">--°C</span>
+                </div>
+                <p id="wd-city" class="text-sm font-semibold text-slate-800 mt-0.5">Bengaluru</p>
+                <p id="wd-desc" class="text-xs text-slate-500">Loading weather...</p>
+              </div>
+              <div class="text-right text-[11px] text-slate-600 space-y-0.5">
+                <p>Humidity: <span id="wd-humidity" class="font-semibold">--%</span></p>
+                <p>Wind: <span id="wd-wind" class="font-semibold">-- km/h</span></p>
+                <button id="btn-refresh-weather" class="text-emerald-700 font-medium hover:underline mt-1 inline-block">Refresh</button>
+              </div>
+            </div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Saved Locations</div>
+            <div id="weather-cities-list" class="flex flex-col gap-1 max-h-40 overflow-y-auto custom-scroll mb-2.5"></div>
+            <form id="form-add-city" class="flex items-center gap-1.5 pt-2 border-t border-slate-200">
+              <input id="input-new-city" type="text" placeholder="Add city (e.g. Delhi)..." class="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:border-emerald-500" />
+              <button type="submit" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Add</button>
+            </form>
+            <p id="weather-error" class="text-[11px] text-rose-600 mt-1 hidden"></p>
+          </div>
+        </div>
+
+        <!-- Notes Button -->
+        <button id="btn-notes-toggle" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-slate-700" title="Quick Notes">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+          </svg>
+        </button>
+
+        <!-- Settings Button -->
+        <button id="btn-settings-toggle" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-slate-700" title="Settings & Backup">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Hero Content -->
+    <div class="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center justify-center flex-1 py-8">
+      <!-- Top Pinned Priority Bar -->
+      <div id="pinned-bar" class="flex items-center justify-center flex-wrap gap-1.5 mb-7"></div>
+
+      <!-- Crisp Live Clock & Date -->
+      <div class="text-center mb-3 select-none">
+        <div id="live-clock" class="text-5xl sm:text-6xl font-light tracking-tight text-emerald-950 leading-none">12:00</div>
+        <div id="live-date" class="text-xs sm:text-sm font-medium text-emerald-900/75 mt-1.5">Sunday, December 27, 2026</div>
+      </div>
+
+      <!-- Greeting -->
+      <h1 id="greeting-text" class="text-lg sm:text-2xl font-medium text-emerald-950/90 text-center mb-6 tracking-tight">
+        Good afternoon — what would you like to explore?
+      </h1>
+
+      <!-- Apple-style Search Bar -->
+      <form id="search-form" class="w-full max-w-xl mb-5">
+        <div class="search-shell flex items-center w-full h-13 sm:h-14 rounded-full bg-white/95 border border-emerald-900/10 shadow-xl px-2.5 transition">
+          <!-- Engine Switcher -->
+          <div class="relative shrink-0">
+            <button type="button" id="btn-engine-select" class="h-9 px-2.5 rounded-full flex items-center gap-1.5 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+              <span id="active-engine-badge" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold text-white bg-blue-600">G</span>
+              <span id="active-engine-name" class="hidden sm:inline">Google</span>
+              <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </button>
+            <div id="engine-dropdown" class="hidden absolute left-0 top-11 w-44 rounded-2xl bg-white shadow-xl border border-slate-200/80 p-1.5 z-40"></div>
+          </div>
+
+          <input id="search-input" type="text" autocomplete="off" placeholder="Search the web or press '/' ..." class="flex-1 bg-transparent px-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none" />
+
+          <button type="submit" class="w-9 h-9 shrink-0 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center transition shadow">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- Subtle Section Quick-Jump Chips -->
+      <div id="hero-section-chips" class="flex items-center justify-center flex-wrap gap-1.5 mt-2"></div>
+    </div>
+
+    <!-- Scroll-Down Indicator -->
+    <div class="relative z-10 w-full pb-6 flex flex-col items-center">
+      <a href="#sections-container" class="flex flex-col items-center gap-1 text-emerald-950/70 hover:text-emerald-950 transition text-xs font-medium">
+        <span>Scroll down to explore your workspace</span>
+        <svg class="w-4 h-4 bounce-slow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================================================
+       SECTIONS 2+: APPLE.COM-STYLE COLORED BANDS
+       ================================================== -->
+  <div id="sections-container" class="w-full"></div>
+
+  <!-- Add New Category Section Footer Band -->
+  <div class="w-full bg-[#f5f7f6] border-t border-slate-200/70 py-14 page-pad pl-[72px] pr-6 sm:pr-10">
+    <div class="max-w-6xl mx-auto flex flex-col items-center justify-center text-center gap-3">
+      <h3 class="text-lg font-semibold text-slate-800">Want another section?</h3>
+      <p class="text-xs text-slate-500 max-w-md">Add unlimited titled favorite bands with your own pastel color theme—ideal for Projects, Finance, Travel, or Reading.</p>
+      <button id="btn-add-section-modal" class="mt-2 px-5 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-md transition">
+        + Add New Category Section
+      </button>
+      <p class="text-[11px] text-slate-400 mt-6">Canopy Personal Workspace • Stored locally in your browser • Export JSON backup in Settings anytime</p>
+    </div>
+  </div>
+
+  <!-- Quick Notes Slide-Over Drawer (Right Side) -->
+  <div id="notes-drawer" class="fixed top-0 right-0 h-full w-80 max-w-[90vw] glass-light-strong z-50 transform translate-x-full transition-transform duration-300 flex flex-col text-slate-800">
+    <div class="flex items-center justify-between px-4 py-4 border-b border-slate-200">
+      <div>
+        <h3 class="text-sm font-semibold">Quick Notes</h3>
+        <p class="text-[11px] text-slate-500">Auto-saves in your browser</p>
+      </div>
+      <button id="btn-close-notes" class="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-slate-200/70 text-slate-600">✕</button>
+    </div>
+    <div class="flex-1 p-4 flex flex-col">
+      <textarea id="quick-notes-area" placeholder="Write daily notes, reminders, or URLs..." class="flex-1 w-full bg-white/80 border border-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:outline-none focus:border-emerald-500 resize-none custom-scroll"></textarea>
+      <div class="flex items-center justify-between mt-3 text-[11px] text-slate-500">
+        <span id="notes-status">Saved locally</span>
+        <button id="btn-clear-notes" class="hover:text-rose-600 font-medium">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-900/35 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
+    <!-- Add/Edit Link Modal -->
+    <div id="link-modal" class="hidden w-full max-w-md glass-light-strong rounded-2xl p-5 text-slate-800">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="link-modal-title" class="text-sm font-semibold">Add Link</h3>
+        <button class="btn-close-modal w-7 h-7 rounded-lg hover:bg-slate-200/70 text-slate-500">✕</button>
+      </div>
+      <form id="form-link-modal" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Display Name</label>
+          <input id="lm-name" type="text" required placeholder="e.g. GitHub" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Website URL</label>
+          <input id="lm-url" type="text" required placeholder="https://github.com" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div id="lm-emoji-wrap" class="hidden">
+          <label class="block text-xs font-medium text-slate-600 mb-1">Icon / Emoji (optional)</label>
+          <input id="lm-emoji" type="text" maxlength="4" placeholder="🔗" class="w-24 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-center focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" class="btn-close-modal px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white">Save Link</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Add/Edit Section Modal -->
+    <div id="section-modal" class="hidden w-full max-w-md glass-light-strong rounded-2xl p-5 text-slate-800">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="section-modal-title" class="text-sm font-semibold">Add Category Section</h3>
+        <button class="btn-close-modal w-7 h-7 rounded-lg hover:bg-slate-200/70 text-slate-500">✕</button>
+      </div>
+      <form id="form-section-modal" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Section Title</label>
+          <input id="sm-title" type="text" required placeholder="e.g. Cloud & DevOps" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Short Subtitle</label>
+          <input id="sm-subtitle" type="text" placeholder="e.g. Quick links for everyday tools" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="flex gap-3">
+          <div class="w-24">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Icon</label>
+            <input id="sm-icon" type="text" maxlength="4" value="✨" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-center focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div class="flex-1">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Pastel Band Color</label>
+            <select id="sm-color" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500">
+              <option value="#f5f7f6">Frost White (#f5f7f6)</option>
+              <option value="#eef5fc">Sky Crystal Blue (#eef5fc)</option>
+              <option value="#eff7f2">Mint Sage (#eff7f2)</option>
+              <option value="#f7f3fa">Pearl Lavender (#f7f3fa)</option>
+              <option value="#edf6f7">Crystal Teal (#edf6f7)</option>
+              <option value="#faf6f0">Warm Sunlit Cream (#faf6f0)</option>
+              <option value="#fdf2f4">Soft Blossom (#fdf2f4)</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" class="btn-close-modal px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white">Save Section</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Settings & Backup Modal -->
+    <div id="settings-modal" class="hidden w-full max-w-lg glass-light-strong rounded-2xl p-5 sm:p-6 text-slate-800 max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-200">
+        <div>
+          <h3 class="text-sm font-semibold">Workspace Settings</h3>
+          <p class="text-[11px] text-slate-500">Personalize your light green backdrop & sync across browsers</p>
+        </div>
+        <button class="btn-close-modal w-7 h-7 rounded-lg hover:bg-slate-200/70 text-slate-500">✕</button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Your Name (Greeting)</label>
+          <input id="setting-name" type="text" placeholder="Rakesh" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">24-Hour Light Green Backdrop</label>
+            <label class="flex items-center gap-1.5 text-xs cursor-pointer">
+              <input id="setting-auto-bg" type="checkbox" class="accent-emerald-600" />
+              <span>Auto-rotate daily</span>
+            </label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="setting-custom-bg" type="text" placeholder="Paste custom light green image URL..." class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+            <button type="button" id="btn-apply-custom-bg" class="px-3 py-2 rounded-xl bg-emerald-700 text-white text-xs font-medium">Apply</button>
+            <button type="button" id="btn-reset-custom-bg" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs">Reset</button>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-200">
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Backup & Sync (Any Browser)</label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-export-json" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Export JSON Backup</button>
+            <label class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-medium cursor-pointer">
+              Import JSON Backup
+              <input id="input-import-json" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button type="button" id="btn-factory-reset" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium ml-auto">Reset Defaults</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end mt-5 pt-3 border-t border-slate-200">
+        <button type="button" id="btn-save-settings" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-emerald-950/90 text-white text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
+
+  <script>
+    const STORAGE_KEY = 'canopy_apple_dashboard_v2';
+
+    // 10+ Bright, airy, sunlit natural green tree / botanical foliage backdrops
+    const LIGHT_GREEN_BACKGROUNDS = [
+      { url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2070&q=80', title: 'Sunlit Green Forest Canopy' },
+      { url: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=2070&q=80', title: 'Bright Emerald Valley & Hills' },
+      { url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2070&q=80', title: 'Morning Sunlight Through Green Trees' },
+      { url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=2070&q=80', title: 'Fresh Botanical Green Leaves' },
+      { url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2070&q=80', title: 'Soft Mist Over Green Highlands' },
+      { url: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=2070&q=80', title: 'Sunlit Rolling Green Meadows' },
+      { url: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=2070&q=80', title: 'Bright Green Tree Canopy Light' },
+      { url: 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=2070&q=80', title: 'Lush Green Tea Plantations' },
+      { url: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=2070&q=80', title: 'Calm Green Pine Woods' },
+      { url: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=2070&q=80', title: 'Sunlit Young Green Foliage' },
+      { url: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=2070&q=80', title: 'Looking Up Through Bright Trees' }
+    ];
+
+    const SEARCH_ENGINES = [
+      { id: 'google', name: 'Google', badge: 'G', color: '#2563eb', url: 'https://www.google.com/search?q=' },
+      { id: 'bing', name: 'Bing', badge: 'B', color: '#0284c7', url: 'https://www.bing.com/search?q=' },
+      { id: 'duckduckgo', name: 'DuckDuckGo', badge: 'D', color: '#ea580c', url: 'https://duckduckgo.com/?q=' },
+      { id: 'youtube', name: 'YouTube', badge: 'Y', color: '#dc2626', url: 'https://www.youtube.com/results?search_query=' },
+      { id: 'perplexity', name: 'Perplexity', badge: 'P', color: '#0f766e', url: 'https://www.perplexity.ai/search?q=' },
+      { id: 'chatgpt', name: 'ChatGPT', badge: 'AI', color: '#111827', url: 'https://chatgpt.com/?q=' }
+    ];
+
+    function getDefaultState() {
+      return {
+        userName: '',
+        searchEngine: 'google',
+        bgIndex: 0,
+        bgDayStamp: new Date().toISOString().slice(0, 10),
+        autoRotateBg: true,
+        customBgUrl: '',
+        drawerPinned: false,
+        activeSideCatId: 'sc-work',
+        notes: '',
+        pinnedLinks: [
+          { id: 'p-1', name: 'Gmail', url: 'https://mail.google.com', emoji: '✉️' },
+          { id: 'p-2', name: 'Outlook', url: 'https://outlook.live.com', emoji: '📨' },
+          { id: 'p-3', name: 'Drive', url: 'https://drive.google.com', emoji: '📁' },
+          { id: 'p-4', name: 'ChatGPT', url: 'https://chatgpt.com', emoji: '✨' }
+        ],
+        sections: [
+          {
+            id: 'sec-search',
+            title: 'Search Engines',
+            subtitle: 'Fast access to web, research, and privacy-first search tools.',
+            icon: '🔍',
+            color: '#f5f7f6',
+            links: [
+              { id: 's-1', name: 'Google', url: 'https://www.google.com' },
+              { id: 's-2', name: 'Bing', url: 'https://www.bing.com' },
+              { id: 's-3', name: 'DuckDuckGo', url: 'https://duckduckgo.com' },
+              { id: 's-4', name: 'Brave Search', url: 'https://search.brave.com' },
+              { id: 's-5', name: 'Google Scholar', url: 'https://scholar.google.com' },
+              { id: 's-6', name: 'Wikipedia', url: 'https://www.wikipedia.org' }
+            ]
+          },
+          {
+            id: 'sec-ai',
+            title: 'AI & Chat',
+            subtitle: 'Your everyday assistants for thinking, coding, and productivity.',
+            icon: '🤖',
+            color: '#eef5fc',
+            links: [
+              { id: 'a-1', name: 'ChatGPT', url: 'https://chatgpt.com' },
+              { id: 'a-2', name: 'Google Gemini', url: 'https://gemini.google.com' },
+              { id: 'a-3', name: 'Microsoft Copilot', url: 'https://copilot.microsoft.com' },
+              { id: 'a-4', name: 'Perplexity', url: 'https://www.perplexity.ai' },
+              { id: 'a-5', name: 'Claude', url: 'https://claude.ai' },
+              { id: 'a-6', name: 'NotebookLM', url: 'https://notebooklm.google.com' }
+            ]
+          },
+          {
+            id: 'sec-email',
+            title: 'Email & Communication',
+            subtitle: 'Stay connected with mail, messaging, calendars, and meetings.',
+            icon: '✉️',
+            color: '#eff7f2',
+            links: [
+              { id: 'e-1', name: 'Outlook', url: 'https://outlook.live.com' },
+              { id: 'e-2', name: 'Gmail', url: 'https://mail.google.com' },
+              { id: 'e-3', name: 'Microsoft Teams', url: 'https://teams.microsoft.com' },
+              { id: 'e-4', name: 'LinkedIn', url: 'https://www.linkedin.com' },
+              { id: 'e-5', name: 'WhatsApp Web', url: 'https://web.whatsapp.com' },
+              { id: 'e-6', name: 'Google Calendar', url: 'https://calendar.google.com' }
+            ]
+          },
+          {
+            id: 'sec-ent',
+            title: 'Entertainment & Media',
+            subtitle: 'Unwind with video, music, streaming, and daily headlines.',
+            icon: '🎬',
+            color: '#f7f3fa',
+            links: [
+              { id: 'en-1', name: 'YouTube', url: 'https://www.youtube.com' },
+              { id: 'en-2', name: 'Disney+ Hotstar', url: 'https://www.hotstar.com' },
+              { id: 'en-3', name: 'Spotify', url: 'https://open.spotify.com' },
+              { id: 'en-4', name: 'Netflix', url: 'https://www.netflix.com' },
+              { id: 'en-5', name: 'Google News', url: 'https://news.google.com' },
+              { id: 'en-6', name: 'YouTube Music', url: 'https://music.youtube.com' }
+            ]
+          },
+          {
+            id: 'sec-learn',
+            title: 'Learning & Upskilling',
+            subtitle: 'Documentation, cloud courses, repositories, and career growth.',
+            icon: '🎓',
+            color: '#edf6f7',
+            links: [
+              { id: 'l-1', name: 'Microsoft Learn', url: 'https://learn.microsoft.com' },
+              { id: 'l-2', name: 'Udemy', url: 'https://www.udemy.com' },
+              { id: 'l-3', name: 'GitHub', url: 'https://github.com' },
+              { id: 'l-4', name: 'Intune Docs', url: 'https://learn.microsoft.com/mem/intune/' },
+              { id: 'l-5', name: 'Coursera', url: 'https://www.coursera.org' },
+              { id: 'l-6', name: 'MDN Web Docs', url: 'https://developer.mozilla.org' }
+            ]
+          }
+        ],
+        sidebarCategories: [
+          {
+            id: 'sc-work',
+            name: 'Work',
+            links: [
+              { id: 'sw-1', name: 'Google Sheets', url: 'https://sheets.google.com' },
+              { id: 'sw-2', name: 'Microsoft 365', url: 'https://www.office.com' },
+              { id: 'sw-3', name: 'Naukri', url: 'https://www.naukri.com' }
+            ]
+          },
+          {
+            id: 'sc-tools',
+            name: 'Tools',
+            links: [
+              { id: 'st-1', name: 'Canva', url: 'https://www.canva.com' },
+              { id: 'st-2', name: 'iLovePDF', url: 'https://www.ilovepdf.com' },
+              { id: 'st-3', name: 'Translate', url: 'https://translate.google.com' }
+            ]
+          }
+        ],
+        weatherCities: [
+          { name: 'Bengaluru', lat: 12.9716, lon: 77.5946 },
+          { name: 'Janjgir', lat: 22.0094, lon: 82.5764 },
+          { name: 'Raipur', lat: 21.2514, lon: 81.6296 },
+          { name: 'Hyderabad', lat: 17.3850, lon: 78.4867 },
+          { name: 'Mumbai', lat: 19.0760, lon: 72.8777 }
+        ],
+        activeWeatherCity: 'Bengaluru'
+      };
+    }
+
+    let state = loadState();
+    let linkModalCtx = null; // { mode: 'pinned' | 'section' | 'sidebar', sectionId?, id? }
+    let sectionModalEditId = null;
+    let drawerHoverTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        return { ...getDefaultState(), ...JSON.parse(raw) };
+      } catch {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none'), 2200);
+    }
+
+    function normalizeUrl(url) {
+      const t = (url || '').trim();
+      if (!t || t === '#') return '#';
+      return /^https?:\/\//i.test(t) ? t : 'https://' + t;
+    }
+
+    function getDomain(url) {
+      try {
+        if (!url || url === '#') return '';
+        return new URL(normalizeUrl(url)).hostname.replace(/^www\./, '');
+      } catch { return ''; }
+    }
+
+    function getFaviconUrl(url) {
+      const d = getDomain(url);
+      return d ? `https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(d)}` : '';
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    /* ===========================
+       BACKDROP & CLOCK
+       =========================== */
+    function checkDailyBgRotation() {
+      if (!state.autoRotateBg || state.customBgUrl) return;
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.bgDayStamp !== today) {
+        state.bgIndex = (state.bgIndex + 1) % LIGHT_GREEN_BACKGROUNDS.length;
+        state.bgDayStamp = today;
+        saveState();
+      }
+    }
+
+    function applyBackground() {
+      const bgEl = document.getElementById('hero-bg');
+      const cap = document.getElementById('bg-caption-short');
+      if (state.customBgUrl) {
+        bgEl.style.backgroundImage = `url("${state.customBgUrl}")`;
+        cap.textContent = 'Custom Backdrop';
+      } else {
+        const bg = LIGHT_GREEN_BACKGROUNDS[state.bgIndex % LIGHT_GREEN_BACKGROUNDS.length];
+        bgEl.style.backgroundImage = `url("${bg.url}")`;
+        cap.textContent = bg.title;
+      }
+    }
+
+    function nextBackground() {
+      state.customBgUrl = '';
+      state.bgIndex = (state.bgIndex + 1) % LIGHT_GREEN_BACKGROUNDS.length;
+      state.bgDayStamp = new Date().toISOString().slice(0, 10);
+      saveState();
+      applyBackground();
+      showToast('Updated light green backdrop');
+    }
+
+    function updateClockAndGreeting() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true }).replace(/\s?(AM|PM)$/i, '');
+      const dateStr = now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      document.getElementById('live-clock').textContent = timeStr;
+      document.getElementById('live-date').textContent = dateStr;
+
+      const hr = now.getHours();
+      const greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+      const who = state.userName ? `, ${state.userName}` : '';
+      document.getElementById('greeting-text').textContent = `${greet}${who} — what would you like to explore?`;
+    }
+
+    /* ===========================
+       SEARCH ENGINES
+       =========================== */
+    function renderSearchEngines() {
+      const active = SEARCH_ENGINES.find(e => e.id === state.searchEngine) || SEARCH_ENGINES[0];
+      const badge = document.getElementById('active-engine-badge');
+      badge.textContent = active.badge;
+      badge.style.backgroundColor = active.color;
+      document.getElementById('active-engine-name').textContent = active.name;
+
+      const dd = document.getElementById('engine-dropdown');
+      dd.innerHTML = SEARCH_ENGINES.map(e => `
+        <button type="button" data-engine="${e.id}" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-left text-xs font-medium ${e.id === active.id ? 'bg-emerald-700 text-white' : 'text-slate-700 hover:bg-slate-100'}">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold text-white" style="background:${e.color}">${e.badge}</span>
+          <span>${e.name}</span>
+        </button>
+      `).join('');
+      dd.querySelectorAll('button').forEach(b => b.onclick = () => {
+        state.searchEngine = b.dataset.engine;
+        saveState();
+        renderSearchEngines();
+        dd.classList.add('hidden');
+        document.getElementById('search-input').focus();
+      });
+    }
+
+    /* ===========================
+       TOP PINNED PRIORITY BAR
+       =========================== */
+    function renderPinnedBar() {
+      const bar = document.getElementById('pinned-bar');
+      bar.innerHTML = '';
+      state.pinnedLinks.forEach((p, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'group relative flex items-center';
+        wrap.innerHTML = `
+          <a href="${esc(normalizeUrl(p.url))}" target="_blank" rel="noopener noreferrer"
+             class="glass-pill px-3 py-1 rounded-full text-xs font-medium text-emerald-950 flex items-center gap-1.5">
+            <span>${esc(p.emoji || '🔗')}</span>
+            <span class="max-w-[110px] truncate">${esc(p.name)}</span>
+          </a>
+          <div class="hidden group-hover:flex items-center gap-0.5 absolute -top-5 left-1/2 -translate-x-1/2 bg-white border border-slate-200 rounded-full px-1.5 py-0.5 shadow-md text-slate-600 z-20">
+            <button data-act="l" class="text-[10px] px-1 hover:text-emerald-700">‹</button>
+            <button data-act="r" class="text-[10px] px-1 hover:text-emerald-700">›</button>
+            <button data-act="e" class="text-[10px] px-1 hover:text-amber-600">✎</button>
+            <button data-act="d" class="text-[10px] px-1 hover:text-rose-600">×</button>
+          </div>
+        `;
+        wrap.querySelector('[data-act="l"]').onclick = e => { e.preventDefault(); if (idx > 0) { [state.pinnedLinks[idx-1], state.pinnedLinks[idx]] = [state.pinnedLinks[idx], state.pinnedLinks[idx-1]]; saveState(); renderPinnedBar(); } };
+        wrap.querySelector('[data-act="r"]').onclick = e => { e.preventDefault(); if (idx < state.pinnedLinks.length-1) { [state.pinnedLinks[idx+1], state.pinnedLinks[idx]] = [state.pinnedLinks[idx], state.pinnedLinks[idx+1]]; saveState(); renderPinnedBar(); } };
+        wrap.querySelector('[data-act="e"]').onclick = e => { e.preventDefault(); openLinkModal('pinned', null, p.id); };
+        wrap.querySelector('[data-act="d"]').onclick = e => { e.preventDefault(); state.pinnedLinks.splice(idx, 1); saveState(); renderPinnedBar(); };
+        bar.appendChild(wrap);
+      });
+
+      const add = document.createElement('button');
+      add.className = 'glass-pill px-2.5 py-1 rounded-full text-xs font-medium text-emerald-800';
+      add.textContent = '+ Pin';
+      add.onclick = () => openLinkModal('pinned');
+      bar.appendChild(add);
+    }
+
+    /* ===========================
+       APPLE.COM MULTI-SECTION BANDS
+       =========================== */
+    function renderSections() {
+      const container = document.getElementById('sections-container');
+      const heroChips = document.getElementById('hero-section-chips');
+      const railIcons = document.getElementById('rail-section-icons');
+      const drawerJumps = document.getElementById('drawer-section-jumps');
+
+      container.innerHTML = '';
+      heroChips.innerHTML = '';
+      railIcons.innerHTML = '';
+      drawerJumps.innerHTML = '';
+
+      state.sections.forEach((sec, sIdx) => {
+        // Hero quick-jump chips
+        const chip = document.createElement('a');
+        chip.href = `#${sec.id}`;
+        chip.className = 'glass-pill px-2.5 py-1 rounded-full text-[11px] font-medium text-emerald-950/85 hover:text-emerald-950';
+        chip.textContent = `${sec.icon} ${sec.title}`;
+        heroChips.appendChild(chip);
+
+        // Rail icon jump
+        const rIcon = document.createElement('a');
+        rIcon.href = `#${sec.id}`;
+        rIcon.title = sec.title;
+        rIcon.className = 'w-9 h-9 rounded-xl flex items-center justify-center text-sm hover:bg-emerald-900/10 transition';
+        rIcon.textContent = sec.icon || '📁';
+        railIcons.appendChild(rIcon);
+
+        // Drawer jump list
+        const dJump = document.createElement('a');
+        dJump.href = `#${sec.id}`;
+        dJump.className = 'flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-emerald-900/10 transition';
+        dJump.innerHTML = `<span>${esc(sec.icon)}</span><span class="truncate">${esc(sec.title)}</span>`;
+        dJump.onclick = () => { if (!state.drawerPinned) document.getElementById('left-drawer').classList.remove('open'); };
+        drawerJumps.appendChild(dJump);
+
+        // Full-width Apple-style pastel band
+        const band = document.createElement('section');
+        band.id = sec.id;
+        band.style.backgroundColor = sec.color || '#f5f7f6';
+        band.className = 'w-full py-14 sm:py-16 border-t border-slate-200/60 page-pad pl-[72px] pr-6 sm:pr-10';
+
+        const inner = document.createElement('div');
+        inner.className = 'max-w-6xl mx-auto';
+
+        // Section Header
+        const hdr = document.createElement('div');
+        hdr.className = 'flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7';
+        hdr.innerHTML = `
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${esc(sec.icon)}</span>
+              <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">${esc(sec.title)}</h2>
+            </div>
+            ${sec.subtitle ? `<p class="text-xs sm:text-sm text-slate-500 mt-1">${esc(sec.subtitle)}</p>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button data-sact="up" class="px-2 py-1 rounded-lg bg-white/80 hover:bg-white border border-slate-200 text-xs text-slate-600" title="Move Section Up">↑</button>
+            <button data-sact="down" class="px-2 py-1 rounded-lg bg-white/80 hover:bg-white border border-slate-200 text-xs text-slate-600" title="Move Section Down">↓</button>
+            <button data-sact="edit" class="px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white border border-slate-200 text-xs font-medium text-slate-600">Rename</button>
+            <button data-sact="del" class="px-2 py-1 rounded-lg bg-white/80 hover:bg-rose-50 border border-slate-200 text-xs text-slate-500 hover:text-rose-600" title="Delete Section">×</button>
+            <button data-sact="addlink" class="px-3 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-sm transition">+ Add Link</button>
+          </div>
+        `;
+        hdr.querySelector('[data-sact="up"]').onclick = () => {
+          if (sIdx > 0) { [state.sections[sIdx-1], state.sections[sIdx]] = [state.sections[sIdx], state.sections[sIdx-1]]; saveState(); renderSections(); }
+        };
+        hdr.querySelector('[data-sact="down"]').onclick = () => {
+          if (sIdx < state.sections.length-1) { [state.sections[sIdx+1], state.sections[sIdx]] = [state.sections[sIdx], state.sections[sIdx+1]]; saveState(); renderSections(); }
+        };
+        hdr.querySelector('[data-sact="edit"]').onclick = () => openSectionModal(sec.id);
+        hdr.querySelector('[data-sact="del"]').onclick = () => {
+          if (state.sections.length <= 1) { showToast('Keep at least one section'); return; }
+          state.sections.splice(sIdx, 1); saveState(); renderSections(); showToast('Section removed');
+        };
+        hdr.querySelector('[data-sact="addlink"]').onclick = () => openLinkModal('section', sec.id);
+
+        // Multi-Row Compact Responsive Grid
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3';
+
+        sec.links.forEach((lnk, lIdx) => {
+          const fav = getFaviconUrl(lnk.url);
+          const letter = (lnk.name || '?').charAt(0).toUpperCase();
+          const card = document.createElement('div');
+          card.className = 'fav-tile relative rounded-2xl p-3 flex items-center gap-3 group';
+          card.innerHTML = `
+            <a href="${esc(normalizeUrl(lnk.url))}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 flex-1 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center shrink-0 overflow-hidden">
+                ${fav
+                  ? `<img src="${fav}" class="w-5 h-5 object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                     <span style="display:none" class="text-xs font-bold text-emerald-800">${esc(letter)}</span>`
+                  : `<span class="text-xs font-bold text-emerald-800">${esc(letter)}</span>`
+                }
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-800 truncate">${esc(lnk.name)}</div>
+                <div class="text-[10px] text-slate-400 truncate">${esc(getDomain(lnk.url))}</div>
+              </div>
+            </a>
+            <div class="tile-actions absolute -top-2 right-2 flex items-center gap-0.5 bg-white border border-slate-200 rounded-full px-1.5 py-0.5 shadow-sm text-slate-500">
+              <button data-act="l" class="text-[10px] px-0.5 hover:text-emerald-700" title="Move Left">‹</button>
+              <button data-act="r" class="text-[10px] px-0.5 hover:text-emerald-700" title="Move Right">›</button>
+              <button data-act="e" class="text-[10px] px-0.5 hover:text-amber-600" title="Edit">✎</button>
+              <button data-act="d" class="text-[10px] px-0.5 hover:text-rose-600" title="Delete">×</button>
+            </div>
+          `;
+          card.querySelector('[data-act="l"]').onclick = () => { if (lIdx > 0) { [sec.links[lIdx-1], sec.links[lIdx]] = [sec.links[lIdx], sec.links[lIdx-1]]; saveState(); renderSections(); } };
+          card.querySelector('[data-act="r"]').onclick = () => { if (lIdx < sec.links.length-1) { [sec.links[lIdx+1], sec.links[lIdx]] = [sec.links[lIdx], sec.links[lIdx+1]]; saveState(); renderSections(); } };
+          card.querySelector('[data-act="e"]').onclick = () => openLinkModal('section', sec.id, lnk.id);
+          card.querySelector('[data-act="d"]').onclick = () => { sec.links.splice(lIdx, 1); saveState(); renderSections(); };
+          grid.appendChild(card);
+        });
+
+        // Inline compact "+ Add" tile inside the grid
+        const addTile = document.createElement('button');
+        addTile.className = 'rounded-2xl p-3 border border-dashed border-slate-300 hover:border-emerald-500 hover:bg-white/70 flex items-center justify-center gap-1.5 text-xs font-medium text-slate-500 hover:text-emerald-800 transition min-h-[60px]';
+        addTile.innerHTML = '<span>+ Add Link</span>';
+        addTile.onclick = () => openLinkModal('section', sec.id);
+        grid.appendChild(addTile);
+
+        inner.appendChild(hdr);
+        inner.appendChild(grid);
+        band.appendChild(inner);
+        container.appendChild(band);
+      });
+    }
+
+    /* ===========================
+       LEFT DRAWER SIDEBAR LINKS
+       =========================== */
+    function renderSidebarDrawer() {
+      const tabs = document.getElementById('drawer-sidecat-tabs');
+      tabs.innerHTML = state.sidebarCategories.map(c => `
+        <button data-cid="${c.id}" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium transition ${c.id === state.activeSideCatId ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${esc(c.name)}</button>
+      `).join('');
+      tabs.querySelectorAll('button').forEach(b => b.onclick = () => {
+        state.activeSideCatId = b.dataset.cid;
+        saveState(); renderSidebarDrawer();
+      });
+
+      const cat = state.sidebarCategories.find(c => c.id === state.activeSideCatId) || state.sidebarCategories[0];
+      if (!cat) return;
+      document.getElementById('drawer-sidecat-name').textContent = cat.name;
+      const list = document.getElementById('drawer-links-list');
+      list.innerHTML = '';
+
+      cat.links.forEach((lnk, idx) => {
+        const fav = getFaviconUrl(lnk.url);
+        const row = document.createElement('div');
+        row.className = 'group flex items-center gap-2 p-2 rounded-xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200/70 transition';
+        row.innerHTML = `
+          <a href="${esc(normalizeUrl(lnk.url))}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 flex-1 min-w-0">
+            <img src="${fav}" class="w-4 h-4 rounded shrink-0" onerror="this.style.visibility='hidden'" />
+            <span class="text-xs font-medium text-slate-700 truncate">${esc(lnk.name)}</span>
+          </a>
+          <button data-act="d" class="opacity-0 group-hover:opacity-100 text-xs text-slate-400 hover:text-rose-600 px-1">×</button>
+        `;
+        row.querySelector('[data-act="d"]').onclick = () => { cat.links.splice(idx, 1); saveState(); renderSidebarDrawer(); };
+        list.appendChild(row);
+      });
+
+      const pinBtn = document.getElementById('btn-pin-drawer');
+      pinBtn.classList.toggle('bg-emerald-700', state.drawerPinned);
+      pinBtn.classList.toggle('text-white', state.drawerPinned);
+    }
+
+    /* ===========================
+       MULTI-LOCATION WEATHER
+       =========================== */
+    function weatherCodeInfo(code) {
+      if (code === 0) return { icon: '☀️', text: 'Clear Sky' };
+      if (code <= 3) return { icon: '⛅', text: 'Partly Cloudy' };
+      if (code <= 48) return { icon: '🌫️', text: 'Foggy' };
+      if (code <= 67) return { icon: '🌧️', text: 'Rainy' };
+      if (code <= 77) return { icon: '❄️', text: 'Snowy' };
+      if (code <= 82) return { icon: '🌦️', text: 'Showers' };
+      return { icon: '⛈️', text: 'Thunderstorm' };
+    }
+
+    async function fetchWeather() {
+      const city = state.weatherCities.find(c => c.name === state.activeWeatherCity) || state.weatherCities[0];
+      if (!city) return;
+      document.getElementById('weather-city').textContent = city.name;
+      document.getElementById('wd-city').textContent = city.name;
+      try {
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m`);
+        const d = await res.json();
+        const cur = d.current;
+        const info = weatherCodeInfo(cur.weather_code);
+        const temp = Math.round(cur.temperature_2m);
+        document.getElementById('weather-icon').textContent = info.icon;
+        document.getElementById('weather-temp').textContent = `${temp}°C`;
+        document.getElementById('wd-icon').textContent = info.icon;
+        document.getElementById('wd-temp').textContent = `${temp}°C`;
+        document.getElementById('wd-desc').textContent = info.text;
+        document.getElementById('wd-humidity').textContent = `${cur.relative_humidity_2m}%`;
+        document.getElementById('wd-wind').textContent = `${cur.wind_speed_10m} km/h`;
+      } catch {
+        document.getElementById('wd-desc').textContent = 'Offline';
+      }
+    }
+
+    function renderWeatherCities() {
+      const list = document.getElementById('weather-cities-list');
+      list.innerHTML = state.weatherCities.map((c, idx) => `
+        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs ${c.name === state.activeWeatherCity ? 'bg-emerald-50 text-emerald-900 font-semibold' : 'hover:bg-slate-100 text-slate-700'}">
+          <button type="button" data-sel="${esc(c.name)}" class="flex-1 text-left truncate">${esc(c.name)}</button>
+          ${state.weatherCities.length > 1 ? `<button type="button" data-rem="${idx}" class="text-slate-400 hover:text-rose-600 px-1">×</button>` : ''}
+        </div>
+      `).join('');
+      list.querySelectorAll('[data-sel]').forEach(b => b.onclick = () => {
+        state.activeWeatherCity = b.dataset.sel;
+        saveState(); renderWeatherCities(); fetchWeather();
+      });
+      list.querySelectorAll('[data-rem]').forEach(b => b.onclick = () => {
+        const i = Number(b.dataset.rem);
+        const rem = state.weatherCities.splice(i, 1)[0];
+        if (rem && rem.name === state.activeWeatherCity) state.activeWeatherCity = state.weatherCities[0].name;
+        saveState(); renderWeatherCities(); fetchWeather();
+      });
+    }
+
+    /* ===========================
+       MODALS
+       =========================== */
+    function openLinkModal(mode, sectionId = null, id = null) {
+      linkModalCtx = { mode, sectionId, id };
+      document.getElementById('lm-emoji-wrap').classList.toggle('hidden', mode !== 'pinned');
+      const nameEl = document.getElementById('lm-name');
+      const urlEl = document.getElementById('lm-url');
+      const emEl = document.getElementById('lm-emoji');
+      nameEl.value = ''; urlEl.value = ''; emEl.value = '🔗';
+
+      let existing = null;
+      if (id) {
+        if (mode === 'pinned') existing = state.pinnedLinks.find(x => x.id === id);
+        if (mode === 'section') {
+          const sec = state.sections.find(s => s.id === sectionId);
+          if (sec) existing = sec.links.find(x => x.id === id);
+        }
+      }
+      if (existing) {
+        document.getElementById('link-modal-title').textContent = 'Edit Link';
+        nameEl.value = existing.name; urlEl.value = existing.url;
+        if (existing.emoji) emEl.value = existing.emoji;
+      } else {
+        document.getElementById('link-modal-title').textContent = mode === 'pinned' ? 'Pin Priority Link' : 'Add Link';
+      }
+      document.getElementById('section-modal').classList.add('hidden');
+      document.getElementById('settings-modal').classList.add('hidden');
+      document.getElementById('link-modal').classList.remove('hidden');
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      nameEl.focus();
+    }
+
+    function openSectionModal(editId = null) {
+      sectionModalEditId = editId;
+      const t = document.getElementById('sm-title');
+      const sub = document.getElementById('sm-subtitle');
+      const ic = document.getElementById('sm-icon');
+      const col = document.getElementById('sm-color');
+      if (editId) {
+        const sec = state.sections.find(s => s.id === editId);
+        document.getElementById('section-modal-title').textContent = 'Edit Section';
+        t.value = sec.title; sub.value = sec.subtitle || ''; ic.value = sec.icon || '✨'; col.value = sec.color || '#f5f7f6';
+      } else {
+        document.getElementById('section-modal-title').textContent = 'Add New Category Section';
+        t.value = ''; sub.value = ''; ic.value = '✨'; col.value = '#eef5fc';
+      }
+      document.getElementById('link-modal').classList.add('hidden');
+      document.getElementById('settings-modal').classList.add('hidden');
+      document.getElementById('section-modal').classList.remove('hidden');
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      t.focus();
+    }
+
+    function closeModals() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      document.getElementById('link-modal').classList.add('hidden');
+      document.getElementById('section-modal').classList.add('hidden');
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    /* ===========================
+       EVENT BINDINGS
+       =========================== */
+    function bindEvents() {
+      // Hover drawer
+      const hoverZone = document.getElementById('left-hover-zone');
+      const rail = document.getElementById('left-rail');
+      const drawer = document.getElementById('left-drawer');
+      const openD = () => { clearTimeout(drawerHoverTimer); drawer.classList.add('open'); };
+      const closeD = () => { drawerHoverTimer = setTimeout(() => { if (!state.drawerPinned) drawer.classList.remove('open'); }, 240); };
+      hoverZone.addEventListener('mouseenter', openD);
+      rail.addEventListener('mouseenter', openD);
+      drawer.addEventListener('mouseenter', openD);
+      rail.addEventListener('mouseleave', closeD);
+      drawer.addEventListener('mouseleave', closeD);
+
+      document.getElementById('btn-toggle-drawer').onclick = () => {
+        if (drawer.classList.contains('open')) { state.drawerPinned = false; saveState(); renderSidebarDrawer(); drawer.classList.remove('open'); }
+        else drawer.classList.add('open');
+      };
+      document.getElementById('btn-pin-drawer').onclick = () => {
+        state.drawerPinned = !state.drawerPinned; saveState(); renderSidebarDrawer();
+        if (state.drawerPinned) drawer.classList.add('open');
+      };
+      document.getElementById('btn-close-drawer').onclick = () => {
+        state.drawerPinned = false; saveState(); renderSidebarDrawer(); drawer.classList.remove('open');
+      };
+      document.getElementById('btn-sidecat-prev').onclick = () => {
+        const i = state.sidebarCategories.findIndex(c => c.id === state.activeSideCatId);
+        state.activeSideCatId = state.sidebarCategories[(i - 1 + state.sidebarCategories.length) % state.sidebarCategories.length].id;
+        saveState(); renderSidebarDrawer();
+      };
+      document.getElementById('btn-sidecat-next').onclick = () => {
+        const i = state.sidebarCategories.findIndex(c => c.id === state.activeSideCatId);
+        state.activeSideCatId = state.sidebarCategories[(i + 1) % state.sidebarCategories.length].id;
+        saveState(); renderSidebarDrawer();
+      };
+      document.getElementById('btn-rail-add-link').onclick = () => openLinkModal('sidebar');
+      document.getElementById('btn-drawer-add-link').onclick = () => openLinkModal('sidebar');
+
+      // Backdrops
+      document.getElementById('btn-next-bg-top').onclick = nextBackground;
+      document.getElementById('btn-rail-next-bg').onclick = nextBackground;
+
+      // Search
+      const engBtn = document.getElementById('btn-engine-select');
+      const engDd = document.getElementById('engine-dropdown');
+      engBtn.onclick = e => { e.stopPropagation(); engDd.classList.toggle('hidden'); };
+      document.getElementById('search-form').onsubmit = e => {
+        e.preventDefault();
+        const q = document.getElementById('search-input').value.trim();
+        if (!q) return;
+        const active = SEARCH_ENGINES.find(x => x.id === state.searchEngine) || SEARCH_ENGINES[0];
+        window.open(active.url + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+      };
+
+      // Weather
+      const wBtn = document.getElementById('btn-weather-toggle');
+      const wDd = document.getElementById('weather-dropdown');
+      wBtn.onclick = e => { e.stopPropagation(); wDd.classList.toggle('hidden'); };
+      document.getElementById('btn-refresh-weather').onclick = () => { fetchWeather(); showToast('Weather refreshed'); };
+      document.getElementById('form-add-city').onsubmit = async e => {
+        e.preventDefault();
+        const inp = document.getElementById('input-new-city');
+        const err = document.getElementById('weather-error');
+        const q = inp.value.trim();
+        if (!q) return;
+        err.classList.add('hidden');
+        try {
+          const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&format=json`);
+          const data = await res.json();
+          if (!data.results || !data.results.length) { err.textContent = 'City not found'; err.classList.remove('hidden'); return; }
+          const p = data.results[0];
+          if (!state.weatherCities.some(c => c.name.toLowerCase() === p.name.toLowerCase())) {
+            state.weatherCities.push({ name: p.name, lat: p.latitude, lon: p.longitude });
+          }
+          state.activeWeatherCity = p.name;
+          inp.value = '';
+          saveState(); renderWeatherCities(); fetchWeather();
+          showToast(`Added ${p.name}`);
+        } catch { err.textContent = 'Network error'; err.classList.remove('hidden'); }
+      };
+
+      document.addEventListener('click', e => {
+        if (!wDd.contains(e.target) && !wBtn.contains(e.target)) wDd.classList.add('hidden');
+        if (!engDd.contains(e.target) && !engBtn.contains(e.target)) engDd.classList.add('hidden');
+      });
+
+      document.addEventListener('keydown', e => {
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (e.key === '/' && tag !== 'input' && tag !== 'textarea') { e.preventDefault(); document.getElementById('search-input').focus(); }
+        if (e.key === 'Escape') { closeModals(); wDd.classList.add('hidden'); engDd.classList.add('hidden'); document.getElementById('notes-drawer').classList.add('translate-x-full'); }
+      });
+
+      // Notes
+      const notesDrawer = document.getElementById('notes-drawer');
+      const notesArea = document.getElementById('quick-notes-area');
+      notesArea.value = state.notes || '';
+      document.getElementById('btn-notes-toggle').onclick = () => notesDrawer.classList.toggle('translate-x-full');
+      document.getElementById('btn-close-notes').onclick = () => notesDrawer.classList.add('translate-x-full');
+      notesArea.oninput = () => { state.notes = notesArea.value; saveState(); document.getElementById('notes-status').textContent = 'Saved just now'; };
+      document.getElementById('btn-clear-notes').onclick = () => { notesArea.value = ''; state.notes = ''; saveState(); };
+
+      // Section & Link Modals
+      document.getElementById('btn-add-section-modal').onclick = () => openSectionModal();
+      document.querySelectorAll('.btn-close-modal').forEach(b => b.onclick = closeModals);
+      document.getElementById('modal-backdrop').onclick = e => { if (e.target.id === 'modal-backdrop') closeModals(); };
+
+      document.getElementById('form-link-modal').onsubmit = e => {
+        e.preventDefault();
+        const name = document.getElementById('lm-name').value.trim();
+        const url = normalizeUrl(document.getElementById('lm-url').value.trim());
+        const emoji = document.getElementById('lm-emoji').value.trim() || '🔗';
+        if (!name || !url) return;
+
+        if (linkModalCtx.mode === 'pinned') {
+          if (linkModalCtx.id) {
+            const it = state.pinnedLinks.find(x => x.id === linkModalCtx.id);
+            if (it) { it.name = name; it.url = url; it.emoji = emoji; }
+          } else state.pinnedLinks.push({ id: 'p-' + Date.now(), name, url, emoji });
+          renderPinnedBar();
+        } else if (linkModalCtx.mode === 'section') {
+          const sec = state.sections.find(s => s.id === linkModalCtx.sectionId);
+          if (sec) {
+            if (linkModalCtx.id) {
+              const it = sec.links.find(x => x.id === linkModalCtx.id);
+              if (it) { it.name = name; it.url = url; }
+            } else sec.links.push({ id: 'lk-' + Date.now(), name, url });
+          }
+          renderSections();
+        } else if (linkModalCtx.mode === 'sidebar') {
+          const cat = state.sidebarCategories.find(c => c.id === state.activeSideCatId);
+          if (cat) cat.links.push({ id: 'sl-' + Date.now(), name, url });
+          renderSidebarDrawer();
+        }
+        saveState(); closeModals(); showToast('Saved');
+      };
+
+      document.getElementById('form-section-modal').onsubmit = e => {
+        e.preventDefault();
+        const title = document.getElementById('sm-title').value.trim();
+        const subtitle = document.getElementById('sm-subtitle').value.trim();
+        const icon = document.getElementById('sm-icon').value.trim() || '✨';
+        const color = document.getElementById('sm-color').value;
+        if (!title) return;
+        if (sectionModalEditId) {
+          const sec = state.sections.find(s => s.id === sectionModalEditId);
+          if (sec) { sec.title = title; sec.subtitle = subtitle; sec.icon = icon; sec.color = color; }
+        } else {
+          state.sections.push({ id: 'sec-' + Date.now(), title, subtitle, icon, color, links: [] });
+        }
+        saveState(); renderSections(); closeModals(); showToast('Section saved');
+      };
+
+      // Settings & Backup
+      document.getElementById('btn-settings-toggle').onclick = () => {
+        document.getElementById('setting-name').value = state.userName || '';
+        document.getElementById('setting-auto-bg').checked = state.autoRotateBg;
+        document.getElementById('setting-custom-bg').value = state.customBgUrl || '';
+        document.getElementById('link-modal').classList.add('hidden');
+        document.getElementById('section-modal').classList.add('hidden');
+        document.getElementById('settings-modal').classList.remove('hidden');
+        document.getElementById('modal-backdrop').classList.remove('hidden');
+      };
+      document.getElementById('setting-auto-bg').onchange = e => { state.autoRotateBg = e.target.checked; saveState(); };
+      document.getElementById('btn-apply-custom-bg').onclick = () => {
+        state.customBgUrl = document.getElementById('setting-custom-bg').value.trim();
+        saveState(); applyBackground(); showToast('Backdrop updated');
+      };
+      document.getElementById('btn-reset-custom-bg').onclick = () => {
+        state.customBgUrl = ''; document.getElementById('setting-custom-bg').value = '';
+        saveState(); applyBackground(); showToast('Using sunlit green gallery');
+      };
+      document.getElementById('btn-save-settings').onclick = () => {
+        state.userName = document.getElementById('setting-name').value.trim();
+        saveState(); updateClockAndGreeting(); closeModals(); showToast('Settings saved');
+      };
+      document.getElementById('btn-export-json').onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `canopy-workspace-backup-${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('JSON backup exported');
+      };
+      document.getElementById('input-import-json').onchange = e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { state = { ...getDefaultState(), ...JSON.parse(r.result) }; saveState(); init(); closeModals(); showToast('Backup restored'); }
+          catch { showToast('Invalid JSON file'); }
+        };
+        r.readAsText(file);
+      };
+      document.getElementById('btn-factory-reset').onclick = () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = getDefaultState();
+        saveState(); init(); closeModals(); showToast('Reset to defaults');
+      };
+    }
+
+    function init() {
+      checkDailyBgRotation();
+      applyBackground();
+      updateClockAndGreeting();
+      renderSearchEngines();
+      renderPinnedBar();
+      renderSections();
+      renderSidebarDrawer();
+      renderWeatherCities();
+      fetchWeather();
+      if (state.drawerPinned) document.getElementById('left-drawer').classList.add('open');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      init();
+      bindEvents();
+      setInterval(updateClockAndGreeting, 30000);
+    });
+  </script>
+</body>
+</html>
